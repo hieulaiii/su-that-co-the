@@ -1,0 +1,45 @@
+# Cấu hình chung. Giá trị mặc định chỉ dành cho máy local (docker compose).
+# Trên Render/Neon, biến môi trường ghi đè các giá trị này (Spring tự map
+# SPRING_DATASOURCE_URL → spring.datasource.url, v.v.). Không bao giờ ghi secret thật ở đây.
+
+spring:
+  application:
+    name: bodyatlas
+  threads:
+    virtual:
+      enabled: true # Java 21 virtual threads: mỗi request một thread ảo, rẻ hơn thread pool truyền thống
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bodyatlas
+    username: bodyatlas
+    password: bodyatlas # chỉ là mật khẩu DB local, production lấy từ SPRING_DATASOURCE_PASSWORD
+  jpa:
+    open-in-view: false # không giữ kết nối DB suốt request; mọi truy vấn nằm trong service/transaction
+    hibernate:
+      ddl-auto: validate # schema do Flyway quản lý, Hibernate chỉ kiểm tra khớp
+  flyway:
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true # lỗi trả về theo chuẩn RFC 9457 (ProblemDetail)
+
+server:
+  port: ${PORT:8080} # Render cấp cổng qua biến PORT
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info # chỉ mở đúng những gì cần
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true # /actuator/health/liveness và /readiness
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
