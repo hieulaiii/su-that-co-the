@@ -1,0 +1,39 @@
+name: backend-ci
+
+on:
+  # PR: luôn chạy (không lọc paths). Nếu lọc paths, PR chỉ sửa docs/ sẽ không có check nào
+  # chạy → bị kẹt khi bật "bắt buộc CI xanh mới được merge".
+  pull_request:
+  # Push lên main: chỉ chạy khi backend đổi (M0.5 sẽ thêm job deploy ở đây).
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+
+# Push commit mới vào cùng PR → huỷ lượt chạy cũ, tiết kiệm phút CI
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read # quyền tối thiểu cho GITHUB_TOKEN
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # verify = compile + unit test (surefire) + package + integration test (failsafe).
+      # Testcontainers dùng Docker có sẵn trên runner ubuntu-latest.
+      - name: Build & test
+        run: mvn -B -ntp verify
