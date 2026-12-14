@@ -1,0 +1,44 @@
+# Chạy toàn bộ hệ thống ở máy local:  docker compose up --build
+#   Frontend: http://localhost:4200   (nginx, proxy /api và /actuator sang backend)
+#   Backend : http://localhost:8080/actuator/health
+#   Postgres: localhost:5432
+# Giá trị mặc định chỉ dành cho local. Có thể ghi đè bằng file .env (xem .env.example).
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bodyatlas
+      POSTGRES_USER: ${POSTGRES_USER:-bodyatlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bodyatlas}
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bodyatlas
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-bodyatlas}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-bodyatlas}
+    ports:
+      - '8080:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy # chờ DB sẵn sàng rồi mới chạy Flyway
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '4200:8080'
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
