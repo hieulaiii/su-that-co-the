@@ -1,0 +1,29 @@
+# --- Secrets: KHÔNG BAO GIỜ commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Backend (Maven/Java) ---
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# --- Frontend (Angular/Node) ---
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+npm-debug.log*
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db

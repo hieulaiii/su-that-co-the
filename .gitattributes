@@ -1,0 +1,4 @@
+# Chuẩn hoá xuống dòng LF trong repo (tránh lỗi script/Dockerfile khi người khác dùng Windows)
+* text=auto eol=lf
+*.ico binary
+*.png binary

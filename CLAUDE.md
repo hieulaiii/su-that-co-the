@@ -1,0 +1,25 @@
+# CLAUDE.md
+
+- Đọc docs/SPEC.md (và docs/CICD.md cho M0.5) trước khi làm. Làm đúng một milestone mỗi lần.
+- Trước khi sửa nhiều file: đưa kế hoạch ngắn, chờ tôi duyệt.
+- Mỗi thay đổi đi kèm test. Chạy test và build trước khi báo xong.
+- Không dùng eval. Không commit secret. Dữ liệu mẫu phải là dữ liệu giả.
+- Nội dung y khoa: không tự bịa số liệu. Chỗ nào chưa có nguồn thì ghi TODO(nguồn), không tự điền.
+- Giải thích ngắn gọn quyết định thiết kế quan trọng vào docs/adr/ để tôi học.
+
+## Backend (Java 21, Spring Boot 4.2) — xem docs/adr/0002
+
+- Package gốc `dev.laihieudev.bodyatlas`. Mỗi tính năng là một module con: `topic`, `lesson`, `auth`, `quiz`, `review`.
+  - API public của module: class ở package gốc của module. Phần nội bộ đặt trong `<module>.internal`.
+  - `ModularityTest` (Spring Modulith) phải luôn xanh. Module nói chuyện với nhau qua API public hoặc event.
+- Controller mỏng, logic ở service, DTO là `record`, tách khỏi entity. Không trả entity ra API.
+- Constructor injection (không `@Autowired` field). `@Transactional` đặt ở service.
+- Lỗi trả về `ProblemDetail`. Validation bằng Bean Validation trên record request.
+- Schema chỉ đổi qua Flyway migration mới; không sửa migration cũ.
+- Test: unit test `*Test` (không Spring nếu được), integration test `*IT` dùng `TestcontainersConfiguration`.
+- Null-safety: package có `@NullMarked`, chỗ nullable ghi `@Nullable` (JSpecify).
+
+## Frontend (Angular 22) — xem frontend/CLAUDE.md và docs/adr/0003
+
+- Hook style `injectXxx()`, signals, `httpResource`, zoneless, OnPush mặc định, Signal Forms.
+- Component tổng quát nhận cấu hình, không hard-code nội dung bài vào code.
