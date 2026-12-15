@@ -4,10 +4,12 @@ on:
   # PR: luôn chạy (không lọc paths). Nếu lọc paths, PR chỉ sửa docs/ sẽ không có check nào
   # chạy → bị kẹt khi bật "bắt buộc CI xanh mới được merge".
   pull_request:
-  # Push lên main: chỉ chạy khi backend đổi (M0.5 sẽ thêm job deploy ở đây).
+  # Push lên main: chỉ chạy (và deploy) khi backend đổi.
   push:
     branches: [main]
-    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+    paths: ['backend/**', 'scripts/smoke-test.sh', '.github/workflows/backend-ci.yml']
+  # Cho phép bấm "Run workflow" trên GitHub để deploy lại bằng tay.
+  workflow_dispatch:
 
 # Push commit mới vào cùng PR → huỷ lượt chạy cũ, tiết kiệm phút CI
 concurrency:
@@ -37,3 +39,31 @@ jobs:
       # Testcontainers dùng Docker có sẵn trên runner ubuntu-latest.
       - name: Build & test
         run: mvn -B -ntp verify
+
+  # ---------- CD: chỉ chạy khi push lên main, SAU KHI job verify xanh ----------
+  deploy:
+    needs: verify
+    # DEPLOY_ENABLED là "repository variable" (Settings → Secrets and variables → Actions → Variables).
+    # Chưa tạo service trên Render thì chưa đặt biến này → job tự bỏ qua, CI không đỏ.
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Hai lần deploy không chạy chồng lên nhau; lần sau xếp hàng chờ lần trước xong.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Gọi deploy hook của Render
+        env:
+          # Secret: GitHub tự che giá trị trong log. Không bao giờ echo biến này.
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
+
+      - name: Smoke test
+        env:
+          BE_URL: ${{ vars.BE_URL }}
+          FE_URL: ${{ vars.FE_URL }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: bash scripts/smoke-test.sh
