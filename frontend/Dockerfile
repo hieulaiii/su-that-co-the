@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+RUN npx ng build --configuration production,docker
 
 # --- Tầng 2: nginx phục vụ file tĩnh, chạy bằng user không phải root (cổng 8080) ---
 FROM nginxinc/nginx-unprivileged:stable-alpine

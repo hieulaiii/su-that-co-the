@@ -1,0 +1,13 @@
+// Cấu hình Cloudflare Workers (Static Assets) để host frontend.
+// Cloudflare build bằng `npm run build`, rồi `npx wrangler deploy` đọc file này.
+{
+  "name": "bodyatlas",
+  // Phiên bản hành vi runtime của Cloudflare; giữ cố định, chỉ đổi khi chủ động nâng cấp.
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    // Thư mục output của `ng build`
+    "directory": "./dist/bodyatlas/browser",
+    // SPA: URL không khớp file nào (ví dụ /mat/can-thi) → trả index.html để Angular router xử lý
+    "not_found_handling": "single-page-application",
+  },
+}
