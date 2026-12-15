@@ -1,7 +1,7 @@
 # BodyAtlas
 
 Web tiếng Việt giải thích cơ chế cơ thể người bằng mô hình tương tác.
-Đặc tả: [docs/SPEC.md](docs/SPEC.md) · CI/CD: [docs/CICD.md](docs/CICD.md) · Quyết định thiết kế: [docs/adr/](docs/adr/)
+Đặc tả: [docs/SPEC.md](docs/SPEC.md) · CI/CD: [docs/CICD.md](docs/CICD.md) · Deploy: [docs/DEPLOY.md](docs/DEPLOY.md) · Quyết định thiết kế: [docs/adr/](docs/adr/)
 
 | Phần | Công nghệ |
 |---|---|
