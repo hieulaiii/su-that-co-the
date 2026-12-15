@@ -21,6 +21,7 @@
         <java.version>21</java.version>
         <!-- Spring Modulith không nằm trong BOM của Boot nên phải tự khai báo phiên bản -->
         <spring-modulith.version>2.2.0</spring-modulith.version>
+        <spotless.version>3.2.0</spotless.version>
     </properties>
 
     <dependencies>
@@ -123,6 +124,33 @@
                         <!-- Ghi thông tin phiên bản vào /actuator/info (dùng cho smoke test ở M0.5) -->
                         <goals>
                             <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--
+                Spotless = "Prettier của Java".
+                - `mvn spotless:apply` : tự format code
+                - `mvn spotless:check` : chỉ kiểm tra (chạy tự động trong `mvn verify` → CI đỏ nếu sai format)
+                palantir-java-format: biến thể của google-java-format, thụt lề 4 dấu cách, dễ đọc hơn với lambda.
+            -->
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.version}</version>
+                <configuration>
+                    <java>
+                        <palantirJavaFormat/>
+                        <removeUnusedImports/>
+                        <importOrder/>
+                        <trimTrailingWhitespace/>
+                        <endWithNewline/>
+                    </java>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
                         </goals>
                     </execution>
                 </executions>

@@ -26,11 +26,19 @@ server:
   port: ${PORT:8080} # Render cấp cổng qua biến PORT
   shutdown: graceful
 
+app:
+  cors:
+    # Domain FE được phép gọi API. Production: đặt CORS_ALLOWED_ORIGINS trên Render.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
 management:
   endpoints:
     web:
       exposure:
         include: health, info # chỉ mở đúng những gì cần
+      cors: # Actuator có cấu hình CORS riêng, dùng chung danh sách domain với API
+        allowed-origins: ${app.cors.allowed-origins}
+        allowed-methods: GET
   endpoint:
     health:
       show-details: never
@@ -43,3 +51,6 @@ management:
 info:
   app:
     name: ${spring.application.name}
+    # Render tự đặt RENDER_GIT_COMMIT = SHA của commit đang chạy.
+    # Smoke test so sánh giá trị này để biết bản mới đã thật sự lên chưa.
+    commit: ${RENDER_GIT_COMMIT:local}

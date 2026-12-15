@@ -35,6 +35,16 @@ class ApplicationIT {
     }
 
     @Test
+    void infoEndpointExposesDeployedCommit() {
+        // Ở máy local không có RENDER_GIT_COMMIT nên giá trị mặc định là "local"
+        assertThat(mvc.get().uri("/actuator/info"))
+                .hasStatusOk()
+                .bodyJson()
+                .extractingPath("$.app.commit")
+                .isEqualTo("local");
+    }
+
+    @Test
     void flywayMigrationsAreApplied(@Autowired Flyway flyway) {
         assertThat(flyway.info().applied()).isNotEmpty();
     }
