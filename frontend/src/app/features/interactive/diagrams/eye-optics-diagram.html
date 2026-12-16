@@ -1,0 +1,135 @@
+<svg
+  class="bench"
+  [attr.viewBox]="'0 0 ' + W + ' ' + H"
+  role="img"
+  [attr.aria-label]="summary()"
+  preserveAspectRatio="xMidYMid meet"
+>
+  <defs>
+    <pattern id="mm-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" class="grid-minor" />
+    </pattern>
+    <pattern id="mm-grid-major" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#mm-grid)" />
+      <path d="M 80 0 L 0 0 0 80" class="grid-major" />
+    </pattern>
+  </defs>
+
+  <rect [attr.width]="W" [attr.height]="H" fill="url(#mm-grid-major)" />
+  <line x1="0" [attr.y1]="CY" [attr.x2]="W" [attr.y2]="CY" class="axis" />
+
+  <!-- Nhãn cầu -->
+  <ellipse
+    class="sclera"
+    [attr.cx]="sclera().cx"
+    [attr.cy]="CY"
+    [attr.rx]="sclera().rx"
+    [attr.ry]="sclera().ry"
+  />
+  <path class="retina" [class.retina-sharp]="sharp()" [attr.d]="retinaArc()" />
+  <path
+    class="optic-nerve"
+    [attr.d]="'M ' + (retinaX() - 6) + ' ' + (CY + 26) + ' L ' + (retinaX() + 40) + ' ' + (CY + 58)"
+  />
+  <path
+    class="cornea"
+    [attr.d]="
+      'M ' +
+      (CORNEA_X + 14) +
+      ' ' +
+      (CY - 64) +
+      ' Q ' +
+      (CORNEA_X - 12) +
+      ' ' +
+      CY +
+      ' ' +
+      (CORNEA_X + 14) +
+      ' ' +
+      (CY + 64)
+    "
+  />
+  <rect class="iris" [attr.x]="CORNEA_X + 30" [attr.y]="CY - 62" width="5" height="26" />
+  <rect class="iris" [attr.x]="CORNEA_X + 30" [attr.y]="CY + 36" width="5" height="26" />
+  <ellipse class="crystalline" [attr.cx]="CORNEA_X + 50" [attr.cy]="CY" rx="10" ry="34" />
+
+  <!-- Kính -->
+  @if (glasses()) {
+    <path class="glass" [attr.d]="lensShape()" />
+    <text class="label label-glass" [attr.x]="GLASSES_X" [attr.y]="CY + 98" text-anchor="middle">
+      {{ lensLabel() }}
+    </text>
+  }
+
+  <!-- Tia sáng -->
+  @for (ray of rays(); track $index) {
+    <path class="ray" [attr.d]="ray.d" />
+    @if (ray.ghost) {
+      <path class="ray-ghost" [attr.d]="ray.ghost" />
+    }
+  }
+
+  <!-- Vệt sáng trên võng mạc / điểm hội tụ -->
+  @if (!sharp()) {
+    <line
+      class="blur-spot"
+      [attr.x1]="retinaX() - 3"
+      [attr.x2]="retinaX() - 3"
+      [attr.y1]="CY - blurSpread() / 2"
+      [attr.y2]="CY + blurSpread() / 2"
+    />
+  }
+  @if (focusVisible()) {
+    <circle
+      class="focus"
+      [class.focus-sharp]="sharp()"
+      [attr.cx]="focusX()"
+      [attr.cy]="CY"
+      r="4.5"
+    />
+    <text class="label" [attr.x]="focusX()" [attr.y]="CY - 132" text-anchor="middle">
+      Điểm hội tụ
+    </text>
+    <line
+      class="leader"
+      [attr.x1]="focusX()"
+      [attr.x2]="focusX()"
+      [attr.y1]="CY - 126"
+      [attr.y2]="CY - 8"
+    />
+  }
+
+  <text class="label label-retina" [attr.x]="retinaX() + 10" [attr.y]="CY - 100">Võng mạc</text>
+  <text class="label label-muted" [attr.x]="CORNEA_X - 10" [attr.y]="CY + 84" text-anchor="end">
+    Giác mạc
+  </text>
+  <text class="label label-muted" x="8" [attr.y]="CY - 104">Ánh sáng từ vật ở xa</text>
+
+  <!-- Thước đo trục nhãn cầu -->
+  <g class="dimension">
+    <line [attr.x1]="CORNEA_X" [attr.x2]="retinaX()" [attr.y1]="CY + 140" [attr.y2]="CY + 140" />
+    <line [attr.x1]="CORNEA_X" [attr.x2]="CORNEA_X" [attr.y1]="CY + 133" [attr.y2]="CY + 147" />
+    <line [attr.x1]="retinaX()" [attr.x2]="retinaX()" [attr.y1]="CY + 133" [attr.y2]="CY + 147" />
+    <text [attr.x]="(CORNEA_X + retinaX()) / 2" [attr.y]="CY + 132" text-anchor="middle">
+      Trục nhãn cầu {{ axialLabel() }}
+    </text>
+  </g>
+  <g class="scale-bar">
+    <line x1="12" x2="92" [attr.y1]="H - 14" [attr.y2]="H - 14" />
+    <text x="12" [attr.y]="H - 20">5 mm</text>
+  </g>
+</svg>
+
+<figure class="preview" aria-label="Ảnh mô phỏng mắt này nhìn thấy">
+  <div class="sign" [style.filter]="'blur(' + previewBlur() + 'px)'" aria-hidden="true">
+    <span class="sign-arrow">↑</span>
+    <span class="sign-text">Hồ Gươm</span>
+    <span class="sign-dist">2 km</span>
+  </div>
+  <figcaption>
+    @if (sharp()) {
+      Biển chỉ đường ở xa trông rõ nét.
+    } @else {
+      Biển chỉ đường ở xa trông nhoè, vì ảnh trên võng mạc là một vệt chứ không phải một điểm.
+    }
+  </figcaption>
+</figure>

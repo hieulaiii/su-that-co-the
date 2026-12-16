@@ -1,0 +1,82 @@
+@let definition = model.definition();
+
+<div class="stage">
+  @if (definition) {
+    <ng-container *ngComponentOutlet="definition.component; inputs: diagramInputs()" />
+  } @else {
+    <p class="missing">Chưa có sơ đồ “{{ config().diagram }}”.</p>
+  }
+</div>
+
+<div class="console">
+  @if (model.activeState(); as state) {
+    <p class="state" [attr.data-tone]="state.tone" aria-live="polite">{{ state.label }}</p>
+  }
+
+  <div class="controls">
+    @for (p of model.visibleParameters(); track p.id) {
+      <label class="slider">
+        <span class="slider-head">
+          <span>{{ p.label }}</span>
+          <output>{{ format(model.values()[p.id], p.step) }} {{ p.unit }}</output>
+        </span>
+        <input
+          type="range"
+          [min]="p.min"
+          [max]="p.max"
+          [step]="p.step"
+          [value]="model.values()[p.id]"
+          (input)="onSlide(p.id, $event)"
+        />
+      </label>
+    }
+
+    @for (t of config().toggles ?? []; track t.id) {
+      <label class="toggle">
+        <input
+          type="checkbox"
+          role="switch"
+          [checked]="model.values()[t.id] === 1"
+          (change)="onToggle(t.id, $event)"
+        />
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span>{{ t.label }}</span>
+      </label>
+    }
+  </div>
+
+  @if (config().presets?.length || config().actions?.length) {
+    <div class="buttons" role="group" aria-label="Thử nhanh">
+      @for (preset of config().presets ?? []; track preset.label) {
+        <button
+          type="button"
+          class="preset"
+          [attr.aria-pressed]="isActivePreset(preset.values)"
+          (click)="model.set(preset.values)"
+        >
+          {{ preset.label }}
+        </button>
+      }
+      @for (action of config().actions ?? []; track action.label) {
+        <button type="button" class="action" (click)="model.runAction(action.set)">
+          {{ action.label }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (model.readouts().length) {
+    <dl class="readouts">
+      @for (r of model.readouts(); track r.label) {
+        <div>
+          <dt>{{ r.label }}</dt>
+          <dd>{{ r.text }}</dd>
+        </div>
+      }
+    </dl>
+  }
+
+  @if (config().note; as note) {
+    <p class="note">{{ note }}</p>
+  }
+</div>
