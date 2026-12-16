@@ -1,0 +1,40 @@
+<ol class="questions">
+  @for (q of questions(); track $index; let qi = $index) {
+    <li>
+      <fieldset>
+        <legend>{{ q.text }}</legend>
+        @for (option of q.options; track $index; let oi = $index) {
+          <label
+            class="option"
+            [class.correct]="submitted() && oi === q.correctIndex"
+            [class.wrong]="submitted() && answers()[qi] === oi && oi !== q.correctIndex"
+          >
+            <input
+              type="radio"
+              [name]="'quiz-' + qi"
+              [checked]="answers()[qi] === oi"
+              [disabled]="submitted()"
+              (change)="choose(qi, oi)"
+            />
+            <span>{{ option }}</span>
+          </label>
+        }
+        @if (submitted()) {
+          <p class="explanation">{{ q.explanation }}</p>
+        }
+      </fieldset>
+    </li>
+  }
+</ol>
+
+<div class="footer" aria-live="polite">
+  @if (submitted()) {
+    <p class="result">Đúng {{ score() }}/{{ questions().length }} câu.</p>
+    <button type="button" class="secondary" (click)="retry()">Làm lại</button>
+  } @else {
+    <button type="button" class="primary" (click)="submit()">Nộp bài</button>
+    @if (showMissing()) {
+      <p class="missing">Còn câu chưa chọn đáp án.</p>
+    }
+  }
+</div>

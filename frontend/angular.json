@@ -31,7 +31,15 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "@fontsource/alegreya/400.css",
+              "@fontsource/alegreya/500.css",
+              "@fontsource/alegreya/400-italic.css",
+              "@fontsource/be-vietnam-pro/400.css",
+              "@fontsource/be-vietnam-pro/500.css",
+              "@fontsource/be-vietnam-pro/600.css",
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {
@@ -43,7 +51,7 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                  "maximumWarning": "6kB",
                   "maximumError": "8kB"
                 }
               ],

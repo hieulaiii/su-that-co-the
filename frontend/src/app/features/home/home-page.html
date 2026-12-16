@@ -1,0 +1,99 @@
+<section class="ask">
+  <h1>
+    <label for="ask-input">Vì sao</label>
+    <span class="ask-field">
+      <input
+        #searchBox
+        id="ask-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="bị cận thị"
+        [value]="q() ?? ''"
+        (input)="onType($event)"
+      />
+    </span>
+    <span aria-hidden="true">?</span>
+  </h1>
+  <p class="ask-hint">
+    Gõ điều bạn tò mò về cơ thể. Gõ không dấu cũng được, nhấn <kbd>/</kbd> để tìm nhanh.
+  </p>
+
+  @if (recent.items()[0]; as last) {
+    <p class="resume">
+      Đọc tiếp: <a [routerLink]="['/hoi', last.slug]">{{ last.question }}</a>
+    </p>
+  }
+</section>
+
+@if (catalog.resource.value(); as cat) {
+  <div class="explore">
+    <nav class="systems" aria-label="Lọc theo cơ thể">
+      <h2>Theo cơ thể</h2>
+      <ul>
+        @for (s of cat.systems; track s.slug) {
+          <li>
+            <button
+              type="button"
+              [attr.aria-pressed]="he() === s.slug"
+              (click)="search.toggleSystem(s.slug)"
+            >
+              <span>{{ s.name }}</span>
+              <span class="count">{{ search.countsBySystem().get(s.slug) ?? 0 }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="contexts" role="group" aria-label="Lọc theo tình huống đời sống">
+        @for (c of cat.contexts; track c.slug) {
+          <button
+            type="button"
+            [attr.aria-pressed]="tinhhuong() === c.slug"
+            (click)="search.toggleContext(c.slug)"
+          >
+            {{ c.name }}
+          </button>
+        }
+      </div>
+
+      <h2 id="results-title" class="visually-hidden">Câu hỏi</h2>
+      <p class="result-count" aria-live="polite">
+        {{ search.results().length }} câu hỏi
+        @if (search.hasFilters()) {
+          <button type="button" class="clear" (click)="search.clear()">Bỏ lọc</button>
+        }
+      </p>
+
+      @if (search.results().length) {
+        <ul class="question-list">
+          @for (item of search.results(); track item.slug) {
+            <li [class.published]="item.status === 'published'">
+              <span class="system">{{ catalog.systemNames().get(item.system) }}</span>
+              @if (item.status === 'published') {
+                <a class="question" [routerLink]="['/hoi', item.slug]">{{ item.question }}</a>
+                @if (item.teaser) {
+                  <p class="teaser">{{ item.teaser }}</p>
+                }
+              } @else {
+                <span class="question">{{ item.question }}</span>
+                <span class="badge">Đang soạn</span>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty">
+          <p>Chưa có câu hỏi nào khớp. Thử từ khoá ngắn hơn, hoặc bỏ bộ lọc.</p>
+          <button type="button" class="clear" (click)="search.clear()">Xem tất cả câu hỏi</button>
+        </div>
+      }
+    </section>
+  </div>
+} @else if (catalog.resource.error()) {
+  <p class="error">Không tải được danh sách câu hỏi. Kiểm tra kết nối mạng rồi tải lại trang.</p>
+} @else {
+  <p class="loading">Đang tải danh sách câu hỏi…</p>
+}

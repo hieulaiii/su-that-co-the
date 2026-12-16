@@ -1,0 +1,90 @@
+@if (lesson.value(); as l) {
+  <article class="lesson">
+    <nav class="crumb" aria-label="Vị trí">
+      <a routerLink="/">Câu hỏi</a>
+      <span aria-hidden="true">/</span>
+      @if (systemName(); as name) {
+        <a routerLink="/" [queryParams]="{ he: l.system }">{{ name }}</a>
+      }
+    </nav>
+
+    <header class="lesson-head">
+      <h1>{{ l.question }}</h1>
+      <p class="short-answer">{{ l.shortAnswer }}</p>
+    </header>
+
+    <section class="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title" class="lab-title">{{ l.interactive.title }}</h2>
+      <app-slider-model [config]="l.interactive" />
+    </section>
+
+    <div class="body">
+      @for (section of l.sections; track section.id) {
+        <details class="section" open>
+          <summary>
+            <h2>{{ section.title }}</h2>
+          </summary>
+          @for (p of section.paragraphs ?? []; track $index) {
+            <p>{{ p }}</p>
+          }
+          @if (section.bullets?.length) {
+            <ul>
+              @for (b of section.bullets; track $index) {
+                <li>{{ b }}</li>
+              }
+            </ul>
+          }
+        </details>
+      }
+
+      <section class="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Nguồn tham khảo</h2>
+        <ol>
+          @for (s of l.sources; track s.url) {
+            <li>
+              <a [href]="s.url" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>
+              <span class="publisher">{{ s.publisher }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <p class="disclaimer" role="note">
+        Nội dung mang tính giáo dục, không thay thế tư vấn của bác sĩ.
+      </p>
+
+      @if (l.quiz.length) {
+        <section class="quiz-block" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Kiểm tra nhanh</h2>
+          <app-quiz [questions]="l.quiz" />
+        </section>
+      }
+
+      @if (related().length) {
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Câu hỏi khác về {{ systemName()?.toLowerCase() }}</h2>
+          <ul>
+            @for (q of related(); track q.slug) {
+              <li>
+                @if (q.status === 'published') {
+                  <a [routerLink]="['/hoi', q.slug]">{{ q.question }}</a>
+                } @else {
+                  <span class="planned">{{ q.question }}</span>
+                  <span class="badge">Đang soạn</span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </article>
+} @else if (lesson.error()) {
+  <section class="empty">
+    <h1>Chưa có câu trả lời cho câu hỏi này</h1>
+    <p>Có thể bài đang được soạn hoặc đường dẫn bị sai.</p>
+    <a routerLink="/">Xem các câu hỏi đã có</a>
+  </section>
+} @else {
+  <p class="loading" aria-live="polite">Đang mở bài học…</p>
+}
