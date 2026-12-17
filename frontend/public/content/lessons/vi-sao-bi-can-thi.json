@@ -1,0 +1,201 @@
+{
+  "slug": "vi-sao-bi-can-thi",
+  "question": "Vì sao bị cận thị?",
+  "system": "mat",
+  "shortAnswer": "Ở dạng cận thị phổ biến nhất, nhãn cầu dài hơn mức mà giác mạc và thủy tinh thể có thể hội tụ vừa khít. Ánh sáng từ vật ở xa hội tụ ở phía trước võng mạc, nên khi chạm tới võng mạc thì ảnh đã nhoè.",
+  "interactive": {
+    "type": "slider-model",
+    "diagram": "eye-optics",
+    "title": "Trục nhãn cầu, độ kính và điểm hội tụ",
+    "parameters": [
+      {
+        "id": "axialLength",
+        "label": "Trục nhãn cầu",
+        "unit": "mm",
+        "min": 21,
+        "max": 28,
+        "step": 0.1,
+        "default": 24
+      },
+      {
+        "id": "lensPower",
+        "label": "Độ kính",
+        "unit": "D",
+        "min": -10,
+        "max": 6,
+        "step": 0.25,
+        "default": -3,
+        "visibleWhen": "glasses"
+      }
+    ],
+    "toggles": [{ "id": "glasses", "label": "Đeo kính trước mắt", "default": false }],
+    "presets": [
+      { "label": "Mắt chuẩn của mô hình", "values": { "axialLength": 24, "glasses": 0 } },
+      { "label": "Dài hơn một chút", "values": { "axialLength": 25.5, "glasses": 0 } },
+      { "label": "Dài nhiều", "values": { "axialLength": 27.5, "glasses": 0 } },
+      { "label": "Ngắn hơn", "values": { "axialLength": 22.5, "glasses": 0 } }
+    ],
+    "actions": [
+      {
+        "label": "Chọn độ kính vừa khít",
+        "set": { "glasses": "1", "lensPower": "round(idealLens * 4) / 4" }
+      }
+    ],
+    "readouts": [
+      {
+        "label": "Điểm hội tụ so với võng mạc",
+        "expr": "focusShift",
+        "unit": "mm",
+        "digits": 2,
+        "signed": true
+      },
+      {
+        "label": "Độ khúc xạ của mắt (theo mô hình)",
+        "expr": "refraction",
+        "unit": "D",
+        "digits": 2,
+        "signed": true
+      },
+      {
+        "label": "Độ kính vừa khít (theo mô hình)",
+        "expr": "idealLens",
+        "unit": "D",
+        "digits": 2,
+        "signed": true
+      }
+    ],
+    "states": [
+      {
+        "when": "abs(focusShift) <= 0.08",
+        "tone": "ok",
+        "label": "Ảnh hội tụ đúng trên võng mạc: nhìn xa rõ nét."
+      },
+      {
+        "when": "glasses && focusShift < 0",
+        "tone": "warn",
+        "label": "Kính chưa đủ độ: ảnh vẫn hội tụ trước võng mạc."
+      },
+      {
+        "when": "glasses && focusShift > 0",
+        "tone": "warn",
+        "label": "Kính quá độ: ảnh bị đẩy ra sau võng mạc."
+      },
+      {
+        "when": "focusShift < 0",
+        "tone": "warn",
+        "label": "Ảnh hội tụ trước võng mạc: nhìn xa bị mờ, giống mắt cận."
+      },
+      {
+        "when": "focusShift > 0",
+        "tone": "warn",
+        "label": "Ảnh hội tụ sau võng mạc: nhìn xa bị mờ khi mắt không tự điều chỉnh, giống mắt viễn."
+      }
+    ],
+    "note": "Mô hình mắt rút gọn: coi giác mạc và thủy tinh thể như một mặt khúc xạ duy nhất, mắt không điều tiết, kính đặt cách mắt 12 mm. Hình phóng đại theo chiều dọc. Con số chỉ để minh hoạ cơ chế, không dùng để tự đo mắt."
+  },
+  "sections": [
+    {
+      "id": "mat-nhin-ro",
+      "title": "Mắt nhìn rõ như thế nào?",
+      "paragraphs": [
+        "Ánh sáng đi qua giác mạc (lớp trong suốt phía trước) rồi qua thủy tinh thể. Hai bộ phận này bẻ cong ánh sáng để các tia từ cùng một điểm của vật gặp lại nhau đúng trên võng mạc, lớp tế bào cảm nhận ánh sáng ở đáy mắt.",
+        "Khi điểm gặp nhau nằm đúng trên võng mạc, ảnh sắc nét. Nằm lệch về phía trước hay phía sau, ảnh trên võng mạc thành một vệt mờ."
+      ]
+    },
+    {
+      "id": "nhan-cau-dai",
+      "title": "Điều gì xảy ra khi nhãn cầu dài ra?",
+      "paragraphs": [
+        "Kéo thanh trượt trục nhãn cầu lên trên 24 mm. Độ hội tụ của mắt giữ nguyên, nhưng võng mạc lùi ra xa. Điểm hội tụ giờ nằm phía trước võng mạc; các tia sáng gặp nhau rồi lại toả ra, đến võng mạc thì thành một vệt.",
+        "Đó là cận thị do trục (axial myopia), dạng phổ biến nhất. Chỉ cần dài thêm rất ít: theo StatPearls, khoảng 0,35 mm dài thêm tương ứng với khoảng 1 điốp cận.",
+        "Cận thị cũng có thể do giác mạc cong hơn hoặc thủy tinh thể hội tụ mạnh hơn bình thường; kết quả giống nhau là ánh sáng hội tụ quá sớm."
+      ]
+    },
+    {
+      "id": "kinh-cau-lom",
+      "title": "Vì sao đeo kính cầu lõm lại nhìn rõ?",
+      "paragraphs": [
+        "Bật “Đeo kính trước mắt”. Kính cầu lõm (thấu kính phân kỳ, độ âm) làm chùm tia song song loe ra một chút trước khi vào mắt, giống như ánh sáng đến từ một điểm gần hơn.",
+        "Mắt cận vốn nhìn rõ được vật ở gần. Khi ánh sáng “trông như” đến từ gần, mắt hội tụ nó lùi về phía sau, và nếu độ kính vừa khít thì điểm hội tụ rơi đúng lên võng mạc.",
+        "Thử chỉnh độ kính: độ âm chưa đủ thì ảnh vẫn ở trước võng mạc, quá nhiều thì ảnh bị đẩy ra sau. Nút “Chọn độ kính vừa khít” tính sẵn độ kính theo mô hình."
+      ]
+    },
+    {
+      "id": "vien-thi",
+      "title": "Còn viễn thị thì ngược lại",
+      "paragraphs": [
+        "Kéo trục nhãn cầu xuống dưới 24 mm. Nhãn cầu ngắn hơn nên điểm hội tụ nằm sau võng mạc. Lúc này cần kính cầu lồi (thấu kính hội tụ, độ dương) để hội tụ ánh sáng sớm hơn."
+      ]
+    },
+    {
+      "id": "ghi-nho",
+      "title": "Ghi nhớ nhanh",
+      "bullets": [
+        "Cận thị: ánh sáng hội tụ trước võng mạc, thường do nhãn cầu dài.",
+        "Kính cầu lõm (độ âm) làm tia sáng loe ra để mắt hội tụ chúng xa hơn, đúng lên võng mạc.",
+        "Viễn thị: hội tụ sau võng mạc, thường do nhãn cầu ngắn; sửa bằng kính cầu lồi (độ dương).",
+        "Độ kính thật phải do bác sĩ hoặc chuyên viên khúc xạ đo."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nearsightedness (Myopia)",
+      "publisher": "National Eye Institute (NIH)",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/nearsightedness-myopia"
+    },
+    {
+      "title": "A Blurry Worldview",
+      "publisher": "NIH News in Health",
+      "url": "https://newsinhealth.nih.gov/node/306"
+    },
+    {
+      "title": "Myopia and the Human Eye: A Primer (2024)",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "url": "https://www.nationalacademies.org/read/27734/chapter/4"
+    },
+    {
+      "title": "Myopia — StatPearls",
+      "publisher": "NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK587350/"
+    },
+    {
+      "title": "Myopia",
+      "publisher": "EyeWiki, American Academy of Ophthalmology",
+      "url": "https://eyewiki.aao.org/Myopia"
+    },
+    {
+      "title": "Nearsightedness: Symptoms and causes",
+      "publisher": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org/diseases-conditions/myopia/symptoms-causes/syc-20375556"
+    }
+  ],
+  "quiz": [
+    {
+      "text": "Ở mắt cận thị do trục, ảnh của vật ở xa hội tụ ở đâu?",
+      "options": ["Đúng trên võng mạc", "Phía trước võng mạc", "Phía sau võng mạc"],
+      "correctIndex": 1,
+      "explanation": "Nhãn cầu dài hơn nên võng mạc nằm xa hơn điểm hội tụ; ảnh hội tụ trước võng mạc rồi toả ra thành vệt mờ."
+    },
+    {
+      "text": "Kính cầu lõm giúp mắt cận nhìn rõ bằng cách nào?",
+      "options": [
+        "Làm tia sáng hội tụ sớm hơn",
+        "Làm tia sáng loe ra trước khi vào mắt, để mắt hội tụ chúng xa hơn",
+        "Làm nhãn cầu ngắn lại"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thấu kính phân kỳ làm chùm tia loe ra như thể đến từ gần; mắt cận hội tụ chùm tia đó lùi về phía sau, đúng lên võng mạc."
+    },
+    {
+      "text": "Trong mô hình, nếu đeo kính có độ âm lớn hơn mức cần, điều gì xảy ra?",
+      "options": [
+        "Ảnh vẫn rõ nét",
+        "Ảnh bị đẩy ra sau võng mạc",
+        "Ảnh hội tụ trước võng mạc nhiều hơn"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kính quá độ làm tia loe ra quá nhiều, điểm hội tụ bị đẩy ra sau võng mạc nên ảnh lại mờ."
+    }
+  ]
+}

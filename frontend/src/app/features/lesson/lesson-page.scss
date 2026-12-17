@@ -1,0 +1,161 @@
+:host {
+  display: block;
+}
+
+.lesson {
+  display: grid;
+  gap: 2rem;
+}
+
+.crumb {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.crumb a {
+  color: inherit;
+}
+
+.lesson-head h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  max-width: 18ch;
+}
+.short-answer {
+  margin: 0;
+  font-family: var(--font-display);
+  max-width: 60ch;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Bàn quang học: phần duy nhất được "phô trương" trên trang */
+.lab {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.lab-title {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.body {
+  max-width: 66ch;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.section summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.section summary::-webkit-details-marker {
+  display: none;
+}
+.section summary::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: rotate(-45deg) translateY(-0.1rem);
+  transition: transform 150ms ease;
+}
+.section[open] summary::before {
+  transform: rotate(45deg) translateY(-0.2rem);
+}
+.section h2,
+.sources h2,
+.quiz-block h2,
+.related h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  margin: 0;
+}
+.section p,
+.section ul {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+.section li + li {
+  margin-top: 0.35rem;
+}
+
+.sources ol {
+  margin: 0.8rem 0 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+.publisher {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.disclaimer {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  background: var(--note-wash);
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.quiz-block {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.quiz-block h2 {
+  margin-bottom: 1rem;
+}
+
+.related ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.planned {
+  color: var(--ink-soft);
+}
+.badge {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--ink-soft);
+}
+
+.empty h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.loading {
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section summary::before {
+    transition: none;
+  }
+}

@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * Hệ thống thiết kế BodyAtlas — "atlas có bàn thí nghiệm".
+ * - Giấy: xám xanh nhạt, mát (như giấy vẽ kỹ thuật), không dùng nền kem ấm.
+ * - Hai họ chữ, vai trò tách bạch:
+ *     Alegreya (serif nhân văn)  → câu hỏi, tiêu đề, văn bản để đọc
+ *     Be Vietnam Pro (sans)      → giao diện: nút, nhãn, số liệu
+ * - Màu tươi chỉ dành cho vật lý trong sơ đồ: tia sáng (hổ phách), võng mạc (đỏ san hô), kính (xanh kính).
+ */
+:root {
+  --paper: #eef1ec;
+  --surface: #f8faf7;
+  --ink: #17262e;
+  --ink-soft: #52626a;
+  --placeholder: #a4b0b3;
+  --rule: #d3dbd6;
+  --rule-strong: #afbdb7;
+
+  --accent: #1f6f8b;
+  --accent-ink: #165469;
+  --focus: #1f6f8b;
+
+  --ok: #2e8a5f;
+  --ok-wash: #e1f0e7;
+  --ok-light: #6fd39c;
+  --warn: #b5562a;
+  --warn-wash: #f6e7dd;
+  --note-wash: #e3eaed;
+
+  /* Bàn quang học */
+  --bench: #162a33;
+  --bench-grid: rgba(160, 200, 210, 0.08);
+  --bench-grid-major: rgba(160, 200, 210, 0.17);
+  --bench-line: #5e7c88;
+  --bench-tissue: #203b46;
+  --bench-cornea: #8fd3c5;
+  --bench-iris: #7a8e6a;
+  --bench-label: #dce6e8;
+  --bench-label-muted: #8fa4ab;
+  --ray: #f2b544;
+  --retina: #e8706a;
+  --glass: #8bc0ee;
+
+  --font-display: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

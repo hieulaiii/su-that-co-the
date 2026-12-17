@@ -8,6 +8,14 @@
 - Ví dụ chủ đề đầu tiên: **Mắt**. Kéo trục nhãn cầu dài ra để thấy võng mạc bị đẩy ra sau điểm hội tụ (cận thị). Tương tự cho viễn thị, loạn thị, vai trò giác mạc, thủy tinh thể.
 - Mục tiêu thứ hai của chủ nhân dự án: **học fullstack** (Angular + Java Spring Boot + PostgreSQL) và tận dụng AI agent. Ưu tiên kiến trúc rõ ràng, có test, dễ giải thích hơn là làm nhiều tính năng.
 
+## 1b. Định hướng nội dung: câu hỏi "Vì sao…?" (cập nhật 2026-12-16, xem docs/adr/0005)
+
+- Mỗi bài học là **một câu hỏi đời thường** dạng "Vì sao…?" (ví dụ: Vì sao bị cận thị? Vì sao đứng dậy nhanh bị choáng? Vì sao bị nấc?), không giới hạn ở mắt.
+- Phân loại theo hai trục: **hệ cơ quan** (Mắt, Tai, Tim mạch, Hô hấp, Tiêu hoá, Cơ–xương, Thần kinh, Da; mỗi câu thuộc một hệ) và **tình huống đời sống** (Màn hình, Ăn uống, Giấc ngủ, Vận động, Di chuyển, Thời tiết; mỗi câu có thể thuộc nhiều tình huống).
+- Trang chủ: tiêu đề "Vì sao ___?" đồng thời là ô tìm kiếm (không dấu), lọc theo hai trục; câu hỏi chưa có bài hiện nhãn "Đang soạn".
+- URL bài học: `/hoi/<slug>`. Dữ liệu M1: `frontend/public/content/` (catalog.json, lessons/*.json).
+- Mô hình dữ liệu M2 bổ sung: `context` (id, slug, name) và `lesson_context` (lesson_id, context_id); `topic` đóng vai trò hệ cơ quan; `lesson_version` có `question` thay cho `title`.
+
 ## 2. Quy tắc nội dung y khoa (bắt buộc)
 
 - Chỉ giải thích cơ chế và kiến thức phổ thông. **Không chẩn đoán, không khuyên điều trị, không kê thuốc.**

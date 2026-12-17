@@ -1,8 +1,16 @@
+<a class="skip" href="#main">Bỏ qua, tới nội dung</a>
+
 <header class="app-header">
-  <a routerLink="/" class="logo">BodyAtlas</a>
+  <a routerLink="/" class="logo" aria-label="BodyAtlas, trang chủ">BodyAtlas</a>
   <app-backend-status-badge />
 </header>
 
-<main class="app-main">
+<main id="main" class="app-main">
   <router-outlet />
 </main>
+
+<footer class="app-footer">
+  <p>
+    Nội dung mang tính giáo dục, không thay thế tư vấn của bác sĩ. Mỗi bài đều ghi nguồn tham khảo.
+  </p>
+</footer>
