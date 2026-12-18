@@ -22,7 +22,7 @@ export default class HomePage {
 
   protected readonly catalog = injectCatalog();
   protected readonly recent = injectRecentLessons();
-  protected readonly search = injectQuestionSearch(this.catalog.resource.value, {
+  protected readonly search = injectQuestionSearch(this.catalog.value, {
     q: this.q,
     he: this.he,
     tinhhuong: this.tinhhuong,

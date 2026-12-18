@@ -9,7 +9,8 @@
 
 ## Backend (Java 21, Spring Boot 4.2) — xem docs/adr/0002
 
-- Package gốc `dev.laihieudev.bodyatlas`. Mỗi tính năng là một module con: `topic`, `lesson`, `auth`, `quiz`, `review`.
+- Package gốc `dev.laihieudev.bodyatlas`. Module chia theo lý do thay đổi (ADR 0006): `content` (nội dung + soạn/duyệt), `identity` (M3), `learning` (M3, quiz attempt/tiến độ), `shared` (kiểu dùng chung).
+  - Đường đọc công khai: `JdbcClient` + SQL viết tay trả record DTO. Đường ghi (M4): JPA.
   - API public của module: class ở package gốc của module. Phần nội bộ đặt trong `<module>.internal`.
   - `ModularityTest` (Spring Modulith) phải luôn xanh. Module nói chuyện với nhau qua API public hoặc event.
 - Controller mỏng, logic ở service, DTO là `record`, tách khỏi entity. Không trả entity ra API.

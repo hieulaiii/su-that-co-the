@@ -1,26 +1,27 @@
 <ol class="questions">
-  @for (q of questions(); track $index; let qi = $index) {
+  @for (q of questions(); track q.id; let qi = $index) {
+    @let result = resultById().get(q.id);
     <li>
       <fieldset>
         <legend>{{ q.text }}</legend>
         @for (option of q.options; track $index; let oi = $index) {
           <label
             class="option"
-            [class.correct]="submitted() && oi === q.correctIndex"
-            [class.wrong]="submitted() && answers()[qi] === oi && oi !== q.correctIndex"
+            [class.correct]="result && oi === result.correctIndex"
+            [class.wrong]="result && answers()[qi] === oi && oi !== result.correctIndex"
           >
             <input
               type="radio"
-              [name]="'quiz-' + qi"
+              [name]="'quiz-' + q.id"
               [checked]="answers()[qi] === oi"
-              [disabled]="submitted()"
+              [disabled]="submitted() || checker.pending()"
               (change)="choose(qi, oi)"
             />
             <span>{{ option }}</span>
           </label>
         }
-        @if (submitted()) {
-          <p class="explanation">{{ q.explanation }}</p>
+        @if (result) {
+          <p class="explanation">{{ result.explanation }}</p>
         }
       </fieldset>
     </li>
@@ -28,13 +29,18 @@
 </ol>
 
 <div class="footer" aria-live="polite">
-  @if (submitted()) {
-    <p class="result">Đúng {{ score() }}/{{ questions().length }} câu.</p>
+  @if (checker.result(); as r) {
+    <p class="result">Đúng {{ r.score }}/{{ r.total }} câu.</p>
     <button type="button" class="secondary" (click)="retry()">Làm lại</button>
   } @else {
-    <button type="button" class="primary" (click)="submit()">Nộp bài</button>
+    <button type="button" class="primary" [disabled]="checker.pending()" (click)="submit()">
+      {{ checker.pending() ? 'Đang chấm…' : 'Nộp bài' }}
+    </button>
     @if (showMissing()) {
       <p class="missing">Còn câu chưa chọn đáp án.</p>
+    }
+    @if (checker.error(); as message) {
+      <p class="missing">{{ message }}</p>
     }
   }
 </div>
