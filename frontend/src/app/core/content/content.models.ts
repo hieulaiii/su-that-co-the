@@ -1,6 +1,6 @@
 /**
- * Kiểu dữ liệu nội dung. Ở M1 đọc từ file JSON tĩnh (public/content), từ M2 sẽ đến từ API backend
- * với cùng hình dạng — component không cần đổi, chỉ hook đọc dữ liệu đổi nguồn.
+ * Kiểu dữ liệu nội dung — khớp 1-1 với JSON do backend trả về (module `content`, xem ContentApiIT).
+ * M1 đọc file tĩnh; từ M2 đọc API. Component không đổi, chỉ hook đọc dữ liệu đổi nguồn.
  */
 
 export interface CatalogEntry {
@@ -8,15 +8,35 @@ export interface CatalogEntry {
   readonly name: string;
 }
 
+export interface TopicEntry extends CatalogEntry {
+  readonly questionCount: number;
+}
+
+/** GET /api/catalog */
+export interface CatalogResponse {
+  readonly systems: readonly TopicEntry[];
+  readonly contexts: readonly CatalogEntry[];
+}
+
+/** Hình dạng chung của danh sách phân trang (PageResponse.java) */
+export interface PageResponse<T> {
+  readonly items: readonly T[];
+  readonly page: number;
+  readonly size: number;
+  readonly totalItems: number;
+  readonly totalPages: number;
+}
+
 export interface QuestionSummary {
   readonly slug: string;
   readonly question: string;
-  readonly teaser?: string;
+  readonly teaser?: string | null;
   readonly system: string;
   readonly contexts: readonly string[];
   readonly status: 'published' | 'planned';
 }
 
+/** Danh mục đầy đủ mà trang chủ cần = /api/catalog + /api/questions, ghép ở phía client. */
 export interface Catalog {
   readonly systems: readonly CatalogEntry[];
   readonly contexts: readonly CatalogEntry[];
@@ -96,19 +116,50 @@ export interface Source {
   readonly url: string;
 }
 
+/** Câu hỏi quiz KHÔNG kèm đáp án: đáp án chỉ trả về sau khi nộp bài (server chấm). */
 export interface QuizQuestion {
+  readonly id: number;
   readonly text: string;
   readonly options: readonly string[];
+}
+
+/** POST /api/questions/{slug}/quiz/check */
+export interface QuizSubmission {
+  readonly versionId: number;
+  readonly answers: readonly { readonly questionId: number; readonly optionIndex: number }[];
+}
+
+export interface QuizQuestionResult {
+  readonly questionId: number;
+  readonly chosenIndex: number | null;
   readonly correctIndex: number;
+  readonly correct: boolean;
   readonly explanation: string;
 }
 
+export interface QuizResult {
+  readonly score: number;
+  readonly total: number;
+  readonly results: readonly QuizQuestionResult[];
+}
+
+/** Lỗi theo chuẩn RFC 9457 mà backend trả (application/problem+json) */
+export interface ProblemDetail {
+  readonly type?: string;
+  readonly title?: string;
+  readonly status?: number;
+  readonly detail?: string;
+}
+
 export interface Lesson {
+  /** Phiên bản đang xuất bản; gửi kèm khi nộp quiz để server phát hiện bài vừa được cập nhật */
+  readonly versionId: number;
+  readonly publishedAt: string;
   readonly slug: string;
   readonly question: string;
   readonly system: string;
   readonly shortAnswer: string;
-  readonly interactive: InteractiveConfig;
+  readonly interactive: InteractiveConfig | null;
   readonly sections: readonly LessonSection[];
   readonly sources: readonly Source[];
   readonly quiz: readonly QuizQuestion[];

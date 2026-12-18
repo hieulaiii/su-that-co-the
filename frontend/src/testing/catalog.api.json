@@ -1,0 +1,70 @@
+{
+  "systems": [
+    {
+      "slug": "mat",
+      "name": "Mắt và thị giác",
+      "questionCount": 3
+    },
+    {
+      "slug": "tai",
+      "name": "Tai và thăng bằng",
+      "questionCount": 2
+    },
+    {
+      "slug": "tim-mach",
+      "name": "Tim và tuần hoàn",
+      "questionCount": 1
+    },
+    {
+      "slug": "ho-hap",
+      "name": "Hô hấp",
+      "questionCount": 1
+    },
+    {
+      "slug": "tieu-hoa",
+      "name": "Tiêu hoá",
+      "questionCount": 1
+    },
+    {
+      "slug": "co-xuong",
+      "name": "Cơ, xương, khớp",
+      "questionCount": 2
+    },
+    {
+      "slug": "than-kinh",
+      "name": "Thần kinh và giấc ngủ",
+      "questionCount": 1
+    },
+    {
+      "slug": "da",
+      "name": "Da và thân nhiệt",
+      "questionCount": 1
+    }
+  ],
+  "contexts": [
+    {
+      "slug": "man-hinh",
+      "name": "Học tập, màn hình"
+    },
+    {
+      "slug": "an-uong",
+      "name": "Ăn uống"
+    },
+    {
+      "slug": "giac-ngu",
+      "name": "Giấc ngủ"
+    },
+    {
+      "slug": "van-dong",
+      "name": "Vận động"
+    },
+    {
+      "slug": "di-chuyen",
+      "name": "Đi lại, di chuyển"
+    },
+    {
+      "slug": "thoi-tiet",
+      "name": "Thời tiết"
+    }
+  ]
+}

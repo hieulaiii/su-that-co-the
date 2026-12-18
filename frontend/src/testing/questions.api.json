@@ -1,29 +1,11 @@
 {
-  "systems": [
-    { "slug": "mat", "name": "Mắt và thị giác" },
-    { "slug": "tai", "name": "Tai và thăng bằng" },
-    { "slug": "tim-mach", "name": "Tim và tuần hoàn" },
-    { "slug": "ho-hap", "name": "Hô hấp" },
-    { "slug": "tieu-hoa", "name": "Tiêu hoá" },
-    { "slug": "co-xuong", "name": "Cơ, xương, khớp" },
-    { "slug": "than-kinh", "name": "Thần kinh và giấc ngủ" },
-    { "slug": "da", "name": "Da và thân nhiệt" }
-  ],
-  "contexts": [
-    { "slug": "man-hinh", "name": "Học tập, màn hình" },
-    { "slug": "an-uong", "name": "Ăn uống" },
-    { "slug": "giac-ngu", "name": "Giấc ngủ" },
-    { "slug": "van-dong", "name": "Vận động" },
-    { "slug": "di-chuyen", "name": "Đi lại, di chuyển" },
-    { "slug": "thoi-tiet", "name": "Thời tiết" }
-  ],
-  "questions": [
+  "items": [
     {
       "slug": "vi-sao-bi-can-thi",
       "question": "Vì sao bị cận thị?",
-      "teaser": "Kéo dài nhãn cầu để thấy ảnh rơi trước võng mạc, rồi đeo thử kính để kéo nó về đúng chỗ.",
       "system": "mat",
       "contexts": ["man-hinh"],
+      "teaser": "Kéo dài nhãn cầu để thấy ảnh rơi trước võng mạc, rồi đeo thử kính để kéo nó về đúng chỗ.",
       "status": "published"
     },
     {
@@ -31,6 +13,7 @@
       "question": "Vì sao nhìn màn hình lâu bị mỏi mắt?",
       "system": "mat",
       "contexts": ["man-hinh"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -38,6 +21,7 @@
       "question": "Vì sao ra nắng gắt lại hay nheo mắt?",
       "system": "mat",
       "contexts": ["thoi-tiet"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -45,6 +29,7 @@
       "question": "Vì sao tai bị ù khi máy bay hạ cánh?",
       "system": "tai",
       "contexts": ["di-chuyen"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -52,6 +37,7 @@
       "question": "Vì sao bị say xe?",
       "system": "tai",
       "contexts": ["di-chuyen"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -59,6 +45,7 @@
       "question": "Vì sao đứng dậy nhanh bị choáng?",
       "system": "tim-mach",
       "contexts": ["van-dong"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -66,6 +53,7 @@
       "question": "Vì sao bị nấc?",
       "system": "ho-hap",
       "contexts": ["an-uong"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -73,6 +61,7 @@
       "question": "Vì sao thấy người khác ngáp mình cũng ngáp?",
       "system": "than-kinh",
       "contexts": ["giac-ngu"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -80,6 +69,7 @@
       "question": "Vì sao ăn no lại buồn ngủ?",
       "system": "tieu-hoa",
       "contexts": ["an-uong", "giac-ngu"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -87,6 +77,7 @@
       "question": "Vì sao bị chuột rút?",
       "system": "co-xuong",
       "contexts": ["van-dong", "giac-ngu"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -94,6 +85,7 @@
       "question": "Vì sao tập xong hôm sau mới đau cơ?",
       "system": "co-xuong",
       "contexts": ["van-dong"],
+      "teaser": null,
       "status": "planned"
     },
     {
@@ -101,7 +93,12 @@
       "question": "Vì sao lạnh lại nổi da gà?",
       "system": "da",
       "contexts": ["thoi-tiet"],
+      "teaser": null,
       "status": "planned"
     }
-  ]
+  ],
+  "page": 0,
+  "size": 100,
+  "totalItems": 12,
+  "totalPages": 1
 }

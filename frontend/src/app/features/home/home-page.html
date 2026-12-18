@@ -26,7 +26,7 @@
   }
 </section>
 
-@if (catalog.resource.value(); as cat) {
+@if (catalog.value(); as cat) {
   <div class="explore">
     <nav class="systems" aria-label="Lọc theo cơ thể">
       <h2>Theo cơ thể</h2>
@@ -92,8 +92,10 @@
       }
     </section>
   </div>
-} @else if (catalog.resource.error()) {
+} @else if (catalog.error()) {
   <p class="error">Không tải được danh sách câu hỏi. Kiểm tra kết nối mạng rồi tải lại trang.</p>
 } @else {
-  <p class="loading">Đang tải danh sách câu hỏi…</p>
+  <p class="loading">
+    Đang tải danh sách câu hỏi… Lần đầu có thể mất khoảng 1 phút nếu máy chủ đang thức dậy.
+  </p>
 }

@@ -1,4 +1,4 @@
-@if (lesson.value(); as l) {
+@if (current(); as l) {
   <article class="lesson">
     <nav class="crumb" aria-label="Vị trí">
       <a routerLink="/">Câu hỏi</a>
@@ -13,10 +13,12 @@
       <p class="short-answer">{{ l.shortAnswer }}</p>
     </header>
 
-    <section class="lab" aria-labelledby="lab-title">
-      <h2 id="lab-title" class="lab-title">{{ l.interactive.title }}</h2>
-      <app-slider-model [config]="l.interactive" />
-    </section>
+    @if (l.interactive; as interactive) {
+      <section class="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title" class="lab-title">{{ interactive.title }}</h2>
+        <app-slider-model [config]="interactive" />
+      </section>
+    }
 
     <div class="body">
       @for (section of l.sections; track section.id) {
@@ -56,7 +58,7 @@
       @if (l.quiz.length) {
         <section class="quiz-block" aria-labelledby="quiz-title">
           <h2 id="quiz-title">Kiểm tra nhanh</h2>
-          <app-quiz [questions]="l.quiz" />
+          <app-quiz [slug]="l.slug" [versionId]="l.versionId" [questions]="l.quiz" />
         </section>
       }
 
