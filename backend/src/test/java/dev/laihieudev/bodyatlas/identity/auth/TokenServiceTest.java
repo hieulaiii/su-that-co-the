@@ -20,6 +20,7 @@ class TokenServiceTest {
      * chuỗi dạng "secret = <ký tự lộn xộn>" bị gitleaks báo là lộ secret (dù chỉ là dữ liệu test).
      */
     private static final String SECRET = "test-key-".repeat(5);
+
     private static final Instant NOW = Instant.parse("2026-12-21T08:00:00Z");
 
     private final AuthProperties properties = new AuthProperties(SECRET, Duration.ofDays(7), true);
