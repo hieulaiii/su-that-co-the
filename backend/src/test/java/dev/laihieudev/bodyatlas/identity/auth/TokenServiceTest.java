@@ -15,7 +15,11 @@ import org.springframework.test.util.ReflectionTestUtils;
 /** Unit test thuần cho JWT: không Spring context, không DB. */
 class TokenServiceTest {
 
-    private static final String SECRET = "test-secret-0123456789-0123456789-abcdef";
+    /**
+     * Khoá giả cho test, ghép bằng repeat() thay vì viết thành một chuỗi dài ngẫu nhiên:
+     * chuỗi dạng "secret = <ký tự lộn xộn>" bị gitleaks báo là lộ secret (dù chỉ là dữ liệu test).
+     */
+    private static final String SECRET = "test-key-".repeat(5);
     private static final Instant NOW = Instant.parse("2026-12-21T08:00:00Z");
 
     private final AuthProperties properties = new AuthProperties(SECRET, Duration.ofDays(7), true);
@@ -59,7 +63,7 @@ class TokenServiceTest {
     @Test
     void tokenKýBằngKhoáKhác_bịTừChối() {
         var other = new TokenService(
-                new AuthProperties("another-secret-0123456789-0123456789-xyz", Duration.ofDays(7), true),
+                new AuthProperties("other-key-".repeat(5), Duration.ofDays(7), true),
                 Clock.fixed(NOW, ZoneOffset.UTC),
                 new MockEnvironment());
 
