@@ -1,6 +1,7 @@
 package dev.laihieudev.bodyatlas;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.Test;
@@ -49,9 +50,17 @@ class ApplicationIT {
         assertThat(flyway.info().applied()).isNotEmpty();
     }
 
+    /**
+     * Endpoint nhạy cảm (env chứa biến môi trường, beans lộ cấu trúc app) bị chặn bởi HAI lớp:
+     * 1. application.yml chỉ expose health, info (trước M3, lớp này cho ra 404).
+     * 2. Từ M3, Spring Security chặn trước cả lớp 1: quy tắc cuối {@code anyRequest().denyAll()}
+     *    → khách nhận 401, kể cả ADMIN cũng nhận 403. Lỡ ai đó expose thêm endpoint thì vẫn không lộ.
+     */
     @Test
     void sensitiveActuatorEndpointsAreNotExposed() {
-        assertThat(mvc.get().uri("/actuator/env")).hasStatus(HttpStatus.NOT_FOUND);
-        assertThat(mvc.get().uri("/actuator/beans")).hasStatus(HttpStatus.NOT_FOUND);
+        for (String uri : new String[] {"/actuator/env", "/actuator/beans"}) {
+            assertThat(mvc.get().uri(uri)).hasStatus(HttpStatus.UNAUTHORIZED);
+            assertThat(mvc.get().uri(uri).with(user("admin").roles("ADMIN"))).hasStatus(HttpStatus.FORBIDDEN);
+        }
     }
 }

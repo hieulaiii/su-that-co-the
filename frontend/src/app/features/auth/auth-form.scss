@@ -1,0 +1,105 @@
+/* Dùng chung cho trang đăng nhập và đăng ký. */
+:host {
+  display: grid;
+  justify-items: center;
+}
+
+.card {
+  width: min(100%, 26rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.15;
+}
+
+.lead {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+input[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.hint,
+.field-error {
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.hint {
+  color: var(--ink-soft);
+}
+.field-error {
+  color: var(--warn);
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 6px;
+  background: var(--warn-wash);
+  color: var(--warn);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--accent-ink);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.switch {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.switch a {
+  color: var(--accent-ink);
+}

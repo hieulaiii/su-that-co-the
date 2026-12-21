@@ -2,12 +2,14 @@
 
 Tài liệu này đủ để dựng lại môi trường chạy thật từ đầu. Lý do chọn nền tảng: [ADR 0004](adr/0004-ha-tang-deploy.md).
 
+Từ M3, trình duyệt chỉ nói chuyện với **một domain** (lý do: [ADR 0007](adr/0007-dang-nhap-cookie-httponly.md)):
+
 ```
-Trình duyệt ──► Cloudflare Workers (FE tĩnh)  bodyatlas.<tài-khoản>.workers.dev
-     │
-     └────────► Render (BE Docker)            bodyatlas-api.onrender.com
-                     │
-                     └──► Neon (PostgreSQL)
+Trình duyệt ──► Cloudflare Workers   bodyatlas.<tài-khoản>.workers.dev
+                 ├─ /, /hoi/...        → file tĩnh Angular
+                 └─ /api/*, /actuator/* → Worker chuyển tiếp ──► Render (BE Docker)  bodyatlas-api.onrender.com
+                                                                     │
+                                                                     └──► Neon (PostgreSQL)
 ```
 
 | Biến / secret | Đặt ở đâu | Giá trị |
@@ -15,7 +17,8 @@ Trình duyệt ──► Cloudflare Workers (FE tĩnh)  bodyatlas.<tài-khoản>
 | `SPRING_DATASOURCE_URL` | Render → Environment | `jdbc:postgresql://<host-neon>/<db>?sslmode=require` |
 | `SPRING_DATASOURCE_USERNAME` | Render → Environment | user Neon |
 | `SPRING_DATASOURCE_PASSWORD` | Render → Environment | mật khẩu Neon |
-| `CORS_ALLOWED_ORIGINS` | Render → Environment | URL frontend, ví dụ `https://bodyatlas.abc.workers.dev` |
+| `JWT_SECRET` | Render → Environment | chuỗi ngẫu nhiên ≥ 32 byte, tạo bằng `openssl rand -base64 48` (M3) |
+| `CORS_ALLOWED_ORIGINS` | Render → Environment | URL frontend (từ M3 không bắt buộc nữa vì cùng domain; giữ cũng không sao) |
 | `RENDER_DEPLOY_HOOK_URL` | GitHub → Secrets | URL deploy hook của Render |
 | `BE_URL` | GitHub → Variables | `https://bodyatlas-api.onrender.com` |
 | `FE_URL` | GitHub → Variables | URL frontend |
@@ -80,18 +83,22 @@ Không cần đặt `PORT`: Render tự cấp, `application.yml` đã đọc `${
    | Root directory (Path) | `frontend` |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` |
+   | Non-production branch deploy command | `npx wrangler preview` (cần khối `"previews": {}` trong `wrangler.jsonc`, đã có) |
 4. Deploy. URL dạng `https://bodyatlas.<tài-khoản>.workers.dev`.
 5. (Nên làm) **Settings → Build → Build watch paths**: chỉ `frontend/*` → sửa backend không làm FE build lại.
 
-Cấu hình nằm trong `frontend/wrangler.jsonc`: thư mục `dist/bodyatlas/browser` và chế độ SPA (URL lạ trả `index.html`).
+Cấu hình nằm trong `frontend/wrangler.jsonc`: thư mục `dist/bodyatlas/browser`, chế độ SPA (URL lạ trả `index.html`),
+Worker `worker/index.ts` chỉ chạy cho `/api/*` và `/actuator/*` (`run_worker_first`), biến `BACKEND_ORIGIN` = URL Render.
+Nếu tên service Render khác `bodyatlas-api`, sửa `BACKEND_ORIGIN` trong `wrangler.jsonc`.
 
 Cloudflare tự build lại mỗi khi `main` đổi. Vì `main` chỉ nhận code qua PR có CI xanh (bước 6), FE cũng chỉ deploy code đã qua CI.
 
 ## Bước 4 — Nối FE và BE
 
-1. Render → `bodyatlas-api` → Environment → sửa `CORS_ALLOWED_ORIGINS` = URL FE ở bước 3 (không có `/` ở cuối). Render tự khởi động lại.
+1. Render → `bodyatlas-api` → Environment → thêm `JWT_SECRET` (tạo trên máy: `openssl rand -base64 48`, dán thẳng vào Render, không lưu vào file nào trong repo). Thiếu biến này, backend **cố ý từ chối khởi động** trên Render.
 2. Mở URL FE → góc phải hiện "Máy chủ: hoạt động". Lần đầu sau khi BE ngủ sẽ thấy "Đang đánh thức máy chủ…" khoảng 1 phút — bình thường với gói Free.
-3. Nếu thấy lỗi CORS trong DevTools Console: kiểm tra `CORS_ALLOWED_ORIGINS` khớp chính xác URL FE (https, không `/` cuối).
+3. DevTools → Network: request phải là `https://bodyatlas.<...>.workers.dev/api/...` (cùng domain), không còn gọi thẳng `onrender.com`.
+4. Đăng ký thử một tài khoản → DevTools → Application → Cookies: có `bodyatlas_session` (HttpOnly, Secure, Path=/api) và `XSRF-TOKEN`.
 
 ## Bước 5 — GitHub: secret và variable cho CD
 
@@ -169,6 +176,9 @@ git push origin v0.1.0
 | Render deploy thất bại vì health check | Spring khởi động quá lâu trên CPU 0.1; xem log thời gian `Started ... in N seconds` |
 | `FlywayValidateException ... checksum mismatch` | Đã sửa file migration cũ → hoàn tác, tạo file migration mới |
 | `Connection refused` / `SSL` khi kết nối DB | Sai `SPRING_DATASOURCE_URL`, thiếu `?sslmode=require` |
-| Console FE: `blocked by CORS policy` | `CORS_ALLOWED_ORIGINS` không khớp URL FE |
+| Console FE: `blocked by CORS policy` | FE vẫn gọi thẳng onrender.com → bản FE cũ (trước M3) hoặc `apiBaseUrl` không rỗng |
+| Render log: `JWT_SECRET` ... từ chối khởi động | Chưa đặt `JWT_SECRET` trên Render (bước 4) |
+| POST trả 403 `/problems/csrf` | Thiếu cookie `XSRF-TOKEN`; xoá cookie site rồi tải lại trang |
+| Cloudflare build: `missing a previews block` | `wrangler.jsonc` thiếu `"previews": {}` (đã thêm ở M3) |
 | Job `deploy` bị bỏ qua (skipped) | Chưa đặt variable `DEPLOY_ENABLED=true`, hoặc commit không đổi `backend/` |
 | Smoke test hết thời gian ở bước "đúng commit" | Render build lỗi (xem tab Logs của Render) hoặc build lâu hơn 10 phút |

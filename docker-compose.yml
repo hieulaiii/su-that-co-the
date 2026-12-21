@@ -27,6 +27,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bodyatlas
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-bodyatlas}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-bodyatlas}
+      # Local chạy http://localhost (không HTTPS) → cookie đăng nhập không được gắn cờ Secure
+      AUTH_COOKIE_SECURE: 'false'
     ports:
       - '8080:8080'
     depends_on:
