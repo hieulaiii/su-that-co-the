@@ -174,11 +174,5 @@ class AuthApiIT {
         assertThat(sessionSetCookie(result)).contains("Max-Age=0");
     }
 
-    @Test
-    void lấyCsrf_đặtCookieXsrfToken() {
-        var result = mvc.get().uri("/api/auth/csrf").exchange();
-
-        assertThat(result).hasStatus(HttpStatus.NO_CONTENT);
-        assertThat(result.getResponse().getCookie("XSRF-TOKEN")).isNotNull();
-    }
+    // Luồng CSRF thật (cookie XSRF-TOKEN → header X-XSRF-TOKEN) nằm ở CsrfCookieFlowIT, xem lý do ở đó.
 }
