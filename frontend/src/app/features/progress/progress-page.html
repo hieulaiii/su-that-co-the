@@ -1,0 +1,49 @@
+<section class="page" aria-labelledby="progress-title">
+  <h1 id="progress-title">Tiến độ của tôi</h1>
+
+  @switch (auth.status()) {
+    @case ('checking') {
+      <p class="muted" aria-live="polite">Đang kiểm tra đăng nhập…</p>
+    }
+    @case ('guest') {
+      <p class="lead">Đăng nhập để lưu các bài đã đọc và điểm quiz, dùng được trên mọi thiết bị.</p>
+      <a class="cta" routerLink="/dang-nhap" [queryParams]="{ tiep: '/tien-do' }">Đăng nhập</a>
+    }
+    @default {
+      @if (progress.overview.error()) {
+        <p class="error" role="alert">
+          Không tải được tiến độ. Máy chủ miễn phí có thể đang khởi động, hãy thử lại sau ít phút.
+        </p>
+        <button type="button" class="ghost" (click)="progress.overview.reload()">Thử lại</button>
+      } @else if (progress.overview.isLoading() && !lessons().length) {
+        <p class="muted" aria-live="polite">Đang tải…</p>
+      } @else if (!lessons().length) {
+        <p class="lead">Bạn chưa đọc bài nào. Mở một câu hỏi bất kỳ, bài sẽ tự được ghi vào đây.</p>
+        <a class="cta" routerLink="/">Xem các câu hỏi</a>
+      } @else {
+        <p class="summary">
+          Đã đọc <strong>{{ lessons().length }}</strong> bài · làm quiz
+          <strong>{{ quizzed() }}</strong> bài
+        </p>
+        <ul class="list">
+          @for (l of lessons(); track l.slug) {
+            <li class="item">
+              <a class="question" [routerLink]="['/hoi', l.slug]">{{ l.question }}</a>
+              <span class="meta">
+                Đọc lần đầu {{ date(l.firstReadAt) }} · gần nhất {{ date(l.lastReadAt) }}
+              </span>
+              @if (l.bestScore !== null && l.bestTotal !== null) {
+                <span class="score" [class.full]="l.bestScore === l.bestTotal">
+                  Quiz tốt nhất {{ l.bestScore }}/{{ l.bestTotal }}
+                  <span class="attempts">({{ l.quizAttempts }} lần làm)</span>
+                </span>
+              } @else {
+                <span class="score pending">Chưa làm quiz</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

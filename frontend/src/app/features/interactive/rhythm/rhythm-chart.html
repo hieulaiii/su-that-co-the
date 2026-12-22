@@ -1,0 +1,84 @@
+@let s = schedule();
+
+<div class="picker" role="radiogroup" aria-label="Chọn lịch ăn">
+  @for (option of config().schedules; track option.id) {
+    <button
+      type="button"
+      role="radio"
+      class="option"
+      [attr.data-id]="option.id"
+      [attr.aria-checked]="option.id === s?.id"
+      [attr.tabindex]="option.id === s?.id ? 0 : -1"
+      (click)="select(option.id)"
+      (keydown)="onKey($event)"
+    >
+      <span class="option-label">{{ option.label }}</span>
+      @if (option.hint) {
+        <span class="option-hint">{{ option.hint }}</span>
+      }
+    </button>
+  }
+</div>
+
+<figure class="figure">
+  <svg class="bench" [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" [attr.aria-label]="summary()">
+    @for (t of ticks; track t.label) {
+      <line
+        class="grid"
+        [attr.x1]="t.x"
+        [attr.x2]="t.x"
+        [attr.y1]="plot.top"
+        [attr.y2]="plot.bottom"
+      />
+      <text class="tick" [attr.x]="t.x" [attr.y]="plot.bottom + 22" text-anchor="middle">
+        {{ t.label }}
+      </text>
+    }
+    <line
+      class="axis"
+      [attr.x1]="plot.left"
+      [attr.x2]="plot.right"
+      [attr.y1]="plot.bottom"
+      [attr.y2]="plot.bottom"
+    />
+    <text class="axis-label" [attr.x]="plot.left" y="24">
+      {{ config().signal }} (cao hơn = đói hơn)
+    </text>
+
+    <!-- các lịch khác, mờ phía sau -->
+    @if (compare()) {
+      @for (o of others(); track o.id) {
+        <path class="other" [attr.d]="o.path" />
+      }
+    }
+
+    @for (m of meals(); track m.hour) {
+      <line
+        class="meal"
+        [attr.x1]="m.x"
+        [attr.x2]="m.x"
+        [attr.y1]="plot.top - 4"
+        [attr.y2]="plot.bottom"
+      />
+      <text class="meal-label" [attr.x]="m.x" [attr.y]="plot.top - 10" text-anchor="middle">
+        Ăn {{ m.label }}
+      </text>
+    }
+
+    <path class="area" [attr.d]="curve().area" />
+    <path class="line" [attr.d]="curve().line" />
+  </svg>
+  <figcaption class="caption">{{ config().caption }}</figcaption>
+</figure>
+
+<label class="toggle">
+  <input type="checkbox" [checked]="compare()" (change)="compare.set(!compare())" />
+  So sánh với các lịch khác (đường mờ)
+</label>
+
+@if (s) {
+  <p class="note" aria-live="polite">
+    <strong>{{ s.label }}:</strong>
+    {{ s.note }}
+  </p>
+}

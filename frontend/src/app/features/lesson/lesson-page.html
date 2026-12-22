@@ -16,7 +16,21 @@
     @if (l.interactive; as interactive) {
       <section class="lab" aria-labelledby="lab-title">
         <h2 id="lab-title" class="lab-title">{{ interactive.title }}</h2>
-        <app-slider-model [config]="interactive" />
+        <!-- union phân biệt theo type: trong mỗi nhánh TypeScript biết chính xác kiểu cấu hình -->
+        @switch (interactive.type) {
+          @case ('slider-model') {
+            <app-slider-model [config]="interactive" />
+          }
+          @case ('route-stepper') {
+            <app-route-stepper [config]="interactive" />
+          }
+          @case ('state-panel') {
+            <app-state-panel [config]="interactive" />
+          }
+          @case ('rhythm-chart') {
+            <app-rhythm-chart [config]="interactive" />
+          }
+        }
       </section>
     }
 

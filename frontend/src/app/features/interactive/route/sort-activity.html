@@ -1,0 +1,80 @@
+@let b = board;
+
+<h3 class="title">Tự kiểm tra</h3>
+<p class="prompt">{{ config().prompt }}</p>
+
+<div class="pool" role="group" aria-label="Các chất chưa xếp">
+  @for (item of b.pool(); track item.id) {
+    <button
+      type="button"
+      class="chip"
+      draggable="true"
+      [attr.aria-pressed]="b.selected() === item.id"
+      (click)="b.select(item.id)"
+      (dragstart)="onDragStart($event, item.id)"
+    >
+      {{ item.label }}
+    </button>
+  } @empty {
+    @if (!b.checked()) {
+      <p class="pool-empty">Đã xếp hết. Bấm “Chấm bài” để xem kết quả.</p>
+    }
+  }
+</div>
+
+<div class="bins">
+  @for (bin of config().bins; track bin.id) {
+    <section
+      class="bin"
+      [attr.data-bin]="bin.id"
+      [attr.aria-label]="bin.label"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event, bin.id)"
+    >
+      <header class="bin-head">
+        <h4>{{ bin.label }}</h4>
+        @if (!b.checked()) {
+          <button type="button" class="place" [disabled]="!b.selected()" (click)="b.place(bin.id)">
+            Đặt vào đây
+          </button>
+        }
+      </header>
+      <ul class="placed">
+        @for (item of b.itemsIn(bin.id); track item.id) {
+          <li [attr.data-result]="b.checked() ? (b.isCorrect(item) ? 'ok' : 'wrong') : null">
+            @if (b.checked()) {
+              <span class="mark" aria-hidden="true">{{ b.isCorrect(item) ? '✓' : '✗' }}</span>
+              <span>
+                <strong>{{ item.label }}</strong>
+                <span class="sr-only">{{ b.isCorrect(item) ? ': đúng.' : ': chưa đúng.' }}</span>
+                <span class="why">{{ item.why }}</span>
+              </span>
+            } @else {
+              <button
+                type="button"
+                class="chip placed-chip"
+                (click)="b.unplace(item.id)"
+                [attr.aria-label]="item.label + ', bấm để bỏ ra'"
+              >
+                {{ item.label }}
+              </button>
+            }
+          </li>
+        } @empty {
+          <li class="placeholder">Thả vào đây</li>
+        }
+      </ul>
+    </section>
+  }
+</div>
+
+<div class="actions">
+  @if (b.checked()) {
+    <p class="score" aria-live="polite">Đúng {{ b.score() }} / {{ config().items.length }}</p>
+    <button type="button" class="ghost" (click)="b.reset()">Làm lại</button>
+  } @else {
+    <button type="button" class="primary" [disabled]="!b.allPlaced()" (click)="b.check()">
+      Chấm bài
+    </button>
+  }
+</div>

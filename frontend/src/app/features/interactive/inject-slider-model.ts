@@ -1,5 +1,5 @@
 import { Signal, assertInInjectionContext, computed, linkedSignal } from '@angular/core';
-import { InteractiveConfig, ParameterConfig, StateConfig } from '../../core/content/content.models';
+import { SliderModelConfig, ParameterConfig, StateConfig } from '../../core/content/content.models';
 import { CompiledExpression, Scope, compileExpression } from '../../shared/expression/expression';
 import { DIAGRAMS } from './diagrams/diagram-registry';
 
@@ -27,7 +27,7 @@ function safeEvaluate(expression: CompiledExpression | null, scope: Scope): numb
   }
 }
 
-function initialValues(config: InteractiveConfig): Record<string, number> {
+function initialValues(config: SliderModelConfig): Record<string, number> {
   const values: Record<string, number> = {};
   for (const p of config.parameters) values[p.id] = p.default;
   for (const t of config.toggles ?? []) values[t.id] = t.default ? 1 : 0;
@@ -45,7 +45,7 @@ function clampToParameter(parameter: ParameterConfig, value: number): number {
  * Hook trạng thái của mô hình tương tác dạng thanh trượt — toàn bộ logic, không có HTML.
  * Component chỉ việc hiển thị những signal trả về.
  */
-export function injectSliderModel(config: Signal<InteractiveConfig>) {
+export function injectSliderModel(config: Signal<SliderModelConfig>) {
   assertInInjectionContext(injectSliderModel);
 
   // linkedSignal: giá trị có thể sửa được, nhưng tự reset về mặc định khi đổi sang bài khác.

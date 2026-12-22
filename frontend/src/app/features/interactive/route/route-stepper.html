@@ -1,0 +1,85 @@
+@let t = tracer();
+@let m = map();
+
+<div class="tracers" role="radiogroup" aria-label="Chọn thành phần của bữa ăn để đi theo">
+  @for (option of config().tracers; track option.id; let i = $index) {
+    <button
+      type="button"
+      role="radio"
+      class="tracer"
+      [attr.data-id]="option.id"
+      [attr.data-route]="option.route"
+      [attr.aria-checked]="option.id === t?.id"
+      [attr.tabindex]="option.id === t?.id ? 0 : -1"
+      (click)="select(option.id)"
+      (keydown)="onTracerKey($event, i)"
+    >
+      <span class="swatch" aria-hidden="true"></span>
+      <span class="tracer-text">
+        <span class="tracer-label">{{ option.label }}</span>
+        @if (option.example) {
+          <span class="tracer-example">{{ option.example }}</span>
+        }
+      </span>
+    </button>
+  }
+</div>
+
+@if (m && t) {
+  <div class="layout">
+    <app-route-map [map]="m" [nodes]="nodes()" [step]="stepper.index()" [route]="t.route" />
+
+    <section
+      class="panel"
+      [attr.data-route]="t.route"
+      aria-roledescription="trình chiếu từng chặng"
+    >
+      <p class="route-name">{{ routeName() }}</p>
+
+      <ol class="dots" aria-label="Các chặng">
+        @for (s of t.steps; track $index; let i = $index) {
+          <li>
+            <button
+              type="button"
+              class="dot"
+              [class.done]="i < stepper.index()"
+              [attr.aria-current]="i === stepper.index() ? 'step' : null"
+              [attr.aria-label]="'Chặng ' + (i + 1) + ': ' + s.title"
+              (click)="stepper.goTo(i)"
+            ></button>
+          </li>
+        }
+      </ol>
+
+      @if (step(); as s) {
+        <div class="step" aria-live="polite">
+          <p class="counter">Chặng {{ stepper.index() + 1 }} / {{ t.steps.length }}</p>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+
+      <div class="nav">
+        <button type="button" class="ghost" [disabled]="stepper.isFirst()" (click)="stepper.prev()">
+          Chặng trước
+        </button>
+        @if (stepper.isLast()) {
+          <span class="arrived">Đã tới đích</span>
+        } @else {
+          <button type="button" class="primary" (click)="stepper.next()">Chặng tiếp</button>
+        }
+      </div>
+      <p class="hint">Mẹo: dùng phím mũi tên trái, phải để chuyển chặng.</p>
+    </section>
+  </div>
+} @else {
+  <p class="missing">Chưa có bản đồ “{{ config().diagram }}”.</p>
+}
+
+@if (config().note; as note) {
+  <p class="note">{{ note }}</p>
+}
+
+@if (config().sort; as sort) {
+  <app-sort-activity [config]="sort" />
+}

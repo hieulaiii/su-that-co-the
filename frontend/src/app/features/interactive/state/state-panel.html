@@ -1,0 +1,116 @@
+@let s = state();
+@let prev = previous();
+
+<div class="picker" role="radiogroup" aria-label="Chọn trạng thái của cơ thể">
+  @for (g of groups(); track g.id) {
+    <div class="group">
+      <span class="group-label">{{ g.label }}</span>
+      <div class="options">
+        @for (option of g.states; track option.id) {
+          <button
+            type="button"
+            role="radio"
+            class="option"
+            [attr.data-id]="option.id"
+            [attr.aria-checked]="option.id === s?.id"
+            [attr.tabindex]="option.id === s?.id ? 0 : -1"
+            (click)="select(option.id)"
+            (keydown)="onKey($event)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            @if (option.hint) {
+              <span class="option-hint">{{ option.hint }}</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (s) {
+  <div class="board">
+    <header class="board-head">
+      <div class="headline" aria-live="polite">
+        <h3>{{ s.label }}</h3>
+        <p>{{ s.summary }}</p>
+      </div>
+
+      <ul class="hormones" aria-label="Hormone">
+        @for (h of config().hormones; track h.id) {
+          @let t = trendKey(s.hormones[h.id]);
+          <li class="hormone" [attr.data-trend]="t" [class.changed]="changedHormones().has(h.id)">
+            <span class="trend" aria-hidden="true">{{
+              t === 'up' ? '▲' : t === 'down' ? '▼' : '–'
+            }}</span>
+            <span class="hormone-text">
+              <span class="hormone-name">{{ h.label }}</span>
+              <span class="hormone-role">{{ h.role }}</span>
+            </span>
+            <span class="sr-only">: {{ trendText[t] }}</span>
+          </li>
+        }
+      </ul>
+    </header>
+
+    @for (section of sections(); track section.label) {
+      <section class="section" [attr.aria-label]="section.label">
+        <h4 class="section-label">{{ section.label }}</h4>
+        <div class="organs">
+          @for (o of section.organs; track o.id) {
+            <article class="organ">
+              <h5>{{ o.label }}</h5>
+              @for (lane of lanes; track lane.id) {
+                @let chips = chipsIn(o.id, lane.id);
+                @if (chips.length) {
+                  <div class="lane">
+                    <span class="lane-label">{{ lane.label }}</span>
+                    <span class="chips">
+                      @for (c of chips; track c.key) {
+                        <span
+                          class="chip"
+                          [attr.data-fuel]="c.fuel"
+                          [class.minor]="!c.main"
+                          [class.changed]="changed().has(c.key)"
+                        >
+                          {{ fuelName(c.fuel) }}
+                          <span class="sr-only">
+                            {{ c.main ? '(nguồn chính)' : '(một phần)'
+                            }}{{ changed().has(c.key) ? ', vừa thay đổi' : '' }}
+                          </span>
+                        </span>
+                      }
+                    </span>
+                  </div>
+                }
+              }
+              <p class="organ-note">{{ s.organs[o.id]?.note }}</p>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <footer class="legend">
+      <span class="legend-item"><span class="chip sample">Đậm</span> nguồn chính</span>
+      <span class="legend-item"><span class="chip sample minor">Viền</span> có dùng một phần</span>
+      <label class="legend-item toggle">
+        <input type="checkbox" [checked]="highlight()" (change)="highlight.set(!highlight())" />
+        <span class="spark" aria-hidden="true"></span>
+        @if (prev) {
+          Đánh dấu thay đổi so với “{{ prev.label }}”
+        } @else {
+          Đánh dấu thay đổi khi đổi trạng thái
+        }
+      </label>
+    </footer>
+  </div>
+}
+
+@if (config().note; as note) {
+  <p class="note">{{ note }}</p>
+}
+
+@if (config().sort; as sort) {
+  <app-sort-activity [config]="sort" />
+}

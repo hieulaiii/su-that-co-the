@@ -1,0 +1,58 @@
+@let m = map();
+<svg
+  class="bench"
+  [attr.viewBox]="'0 0 ' + m.width + ' ' + m.height"
+  role="img"
+  [attr.aria-label]="m.summary"
+  preserveAspectRatio="xMidYMid meet"
+  [attr.data-route]="route()"
+>
+  <defs>
+    <pattern id="route-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" class="grid" />
+    </pattern>
+  </defs>
+  <rect [attr.width]="m.width" [attr.height]="m.height" fill="url(#route-grid)" />
+
+  <!-- Lớp 1: mạng lưới nền, cho thấy cả hai tuyến cùng lúc -->
+  @for (e of network(); track e.key) {
+    <path class="net" [attr.data-kind]="e.kind" [class.dashed]="e.dashed" [attr.d]="e.path" />
+  }
+
+  <!-- Lớp 2: hành trình của chất đang theo dõi; đoạn mới nhất được "vẽ" ra bằng CSS -->
+  @for (e of traveled(); track e.key; let last = $last) {
+    <path
+      class="trail"
+      [class.dashed]="e.dashed"
+      [class.fresh]="last"
+      pathLength="1"
+      [attr.d]="e.path"
+    />
+  }
+
+  <!-- Lớp 3: trạm -->
+  @for (s of stations(); track s.id) {
+    <g class="station" [class.visited]="visited().has(s.id)" [class.current]="current() === s.id">
+      @if (current() === s.id) {
+        <circle class="halo" [attr.cx]="s.x" [attr.cy]="s.y" r="16" />
+      }
+      @if (s.hub) {
+        <rect class="stop" [attr.x]="s.x - 13" [attr.y]="s.y - 8" width="26" height="16" rx="8" />
+      } @else {
+        <circle class="stop" [attr.cx]="s.x" [attr.cy]="s.y" r="7" />
+      }
+      <text class="label" [attr.x]="s.pos.x" [attr.y]="s.pos.y" [attr.text-anchor]="s.pos.anchor">
+        {{ s.label }}
+      </text>
+    </g>
+  }
+
+  <circle class="token" [attr.cx]="token().x" [attr.cy]="token().y" r="5" />
+
+  <g class="legend" aria-hidden="true">
+    <line x1="40" y1="372" x2="68" y2="372" class="legend-blood" />
+    <text x="76" y="376" class="legend-text">Máu: qua gan trước</text>
+    <line x1="40" y1="398" x2="68" y2="398" class="legend-lymph" />
+    <text x="76" y="402" class="legend-text">Bạch huyết: vòng qua gan</text>
+  </g>
+</svg>

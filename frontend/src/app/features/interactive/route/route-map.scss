@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  /* container query: cỡ chữ theo bề rộng THẬT của bản đồ, không theo màn hình */
+  container-type: inline-size;
+}
+
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+  /* màu nét theo tuyến của chất đang theo dõi */
+  --trail: var(--bench-cornea);
+}
+.bench[data-route='lymph'] {
+  --trail: var(--ray);
+}
+
+.grid {
+  fill: none;
+  stroke: var(--bench-grid);
+  stroke-width: 0.5;
+}
+
+/* Lớp 1: mạng lưới nền */
+.net {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: var(--bench-tissue);
+}
+.net[data-kind='blood'] {
+  stroke: color-mix(in srgb, var(--bench-cornea) 22%, var(--bench-tissue));
+}
+.net[data-kind='lymph'] {
+  stroke: color-mix(in srgb, var(--ray) 22%, var(--bench-tissue));
+}
+.net.dashed {
+  stroke-dasharray: 2 10;
+}
+
+/* Lớp 2: hành trình */
+.trail {
+  fill: none;
+  stroke: var(--trail);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trail.dashed {
+  stroke-dasharray: 0.015 0.025;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail.fresh:not(.dashed) {
+    stroke-dasharray: 1;
+    animation: draw 650ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+  .halo {
+    animation: pulse 1.8s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* Lớp 3: trạm */
+.stop {
+  fill: var(--bench);
+  stroke: var(--bench-line);
+  stroke-width: 2.5;
+}
+.visited .stop {
+  stroke: var(--trail);
+}
+.current .stop {
+  fill: var(--trail);
+  stroke: var(--trail);
+}
+.halo {
+  fill: none;
+  stroke: var(--trail);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+.label {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.visited .label {
+  fill: var(--bench-label);
+}
+.current .label {
+  fill: #fff;
+  font-weight: 600;
+}
+
+.token {
+  fill: #fff;
+  stroke: var(--trail);
+  stroke-width: 3;
+}
+
+.legend line {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.legend-blood {
+  stroke: var(--bench-cornea);
+}
+.legend-lymph {
+  stroke: var(--ray);
+}
+.legend-text {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* Bản đồ hẹp (điện thoại): SVG bị thu nhỏ cả cụm, nên tăng cỡ chữ trong hệ toạ độ SVG để chữ thật
+   vẫn đọc được; ẩn chú thích màu vì thẻ chọn chất và dòng tên tuyến đã nói điều đó. */
+@container (max-width: 480px) {
+  .label {
+    font-size: 25px;
+  }
+  .legend {
+    display: none;
+  }
+  .stop {
+    stroke-width: 3.5;
+  }
+  .token {
+    r: 7;
+  }
+}

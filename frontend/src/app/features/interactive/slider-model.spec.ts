@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import lesson from '../../../testing/lesson.api.json';
-import { InteractiveConfig } from '../../core/content/content.models';
+import { SliderModelConfig } from '../../core/content/content.models';
 import { SliderModel } from './slider-model';
 
 describe('SliderModel + sơ đồ mắt', () => {
   it('render với cấu hình bài cận thị và phản hồi khi kéo thanh trượt', () => {
     const fixture = TestBed.createComponent(SliderModel);
-    fixture.componentRef.setInput('config', lesson.interactive as unknown as InteractiveConfig);
+    fixture.componentRef.setInput('config', lesson.interactive as unknown as SliderModelConfig);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 

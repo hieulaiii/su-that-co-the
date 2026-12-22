@@ -1,15 +1,20 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { injectCatalog, injectLesson } from '../../core/content/inject-content';
 import { injectRecentLessons } from '../../core/progress/inject-recent-lessons';
+import { injectLearningProgress } from '../../core/progress/learning-progress';
+import { injectAuth } from '../../core/auth/auth-store';
+import { RouteStepper } from '../interactive/route/route-stepper';
+import { StatePanel } from '../interactive/state/state-panel';
+import { RhythmChart } from '../interactive/rhythm/rhythm-chart';
 import { SliderModel } from '../interactive/slider-model';
 import { Quiz } from './quiz';
 
 /** Trang bài học: /hoi/:slug — `slug` đến thẳng từ route nhờ withComponentInputBinding. */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, SliderModel, Quiz],
+  imports: [RouterLink, SliderModel, RouteStepper, StatePanel, RhythmChart, Quiz],
   templateUrl: './lesson-page.html',
   styleUrl: './lesson-page.scss',
 })
@@ -24,6 +29,8 @@ export default class LessonPage {
   protected readonly catalog = injectCatalog();
   private readonly recent = injectRecentLessons();
   private readonly title = inject(Title);
+  private readonly auth = injectAuth();
+  private readonly progress = injectLearningProgress();
 
   protected readonly systemName = computed(() => {
     const system = this.current()?.system;
@@ -45,6 +52,14 @@ export default class LessonPage {
       if (!lesson) return;
       this.title.setTitle(`${lesson.question} | BodyAtlas`);
       this.recent.remember({ slug: lesson.slug, question: lesson.question });
+    });
+
+    // Ghi "đã đọc" lên server. Chạy lại khi đổi bài hoặc khi vừa đăng nhập; gọi lặp không sao (PUT idempotent).
+    effect(() => {
+      const slug = this.current()?.slug;
+      if (slug && this.auth.status() === 'signed-in') {
+        untracked(() => this.progress.markRead(slug));
+      }
     });
   }
 }

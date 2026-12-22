@@ -8,6 +8,7 @@ import dev.laihieudev.bodyatlas.content.query.QuestionSummary;
 import dev.laihieudev.bodyatlas.content.quiz.QuizResult;
 import dev.laihieudev.bodyatlas.content.quiz.QuizService;
 import dev.laihieudev.bodyatlas.content.quiz.QuizSubmission;
+import dev.laihieudev.bodyatlas.identity.AuthenticatedUser;
 import dev.laihieudev.bodyatlas.shared.PageResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -17,6 +18,7 @@ import java.time.Duration;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -77,11 +79,14 @@ class ContentController {
 
     /**
      * POST /api/questions/{slug}/quiz/check — chấm điểm phía server, trả đáp án và giải thích.
-     * Không cache (mỗi bài nộp khác nhau). M3 sẽ lưu lịch sử khi người dùng đã đăng nhập.
+     * Không cache (mỗi bài nộp khác nhau). Người đã đăng nhập: kết quả được lưu vào tiến độ (module learning).
      */
     @PostMapping("/questions/{slug}/quiz/check")
     QuizResult checkQuiz(
-            @PathVariable @Pattern(regexp = SLUG) String slug, @Valid @RequestBody QuizSubmission submission) {
-        return quizService.check(slug, submission);
+            @PathVariable @Pattern(regexp = SLUG) String slug,
+            @Valid @RequestBody QuizSubmission submission,
+            @AuthenticationPrincipal @Nullable AuthenticatedUser user) {
+        // Khách: principal là chuỗi "anonymousUser", không khớp kiểu AuthenticatedUser → Spring truyền null
+        return quizService.check(slug, submission, user == null ? null : user.id());
     }
 }
