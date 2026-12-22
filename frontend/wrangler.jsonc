@@ -21,7 +21,13 @@
     // URL công khai của backend, không phải secret
     "BACKEND_ORIGIN": "https://bodyatlas-api.onrender.com",
   },
-  // Bắt buộc để `npx wrangler preview` (build của nhánh không phải main) chạy được.
-  // Thiếu khối này chính là lý do build preview thất bại (log ngày 2026-12-21).
-  "previews": {},
+  // Cấu hình cho Preview (build của nhánh không phải main, lệnh `npx wrangler preview`).
+  // Preview KHÔNG kế thừa vars của production → phải khai báo lại ở đây.
+  // Thiếu nó, Worker preview không có BACKEND_ORIGIN nên mọi /api/* đều lỗi (phát hiện 2026-12-22).
+  "previews": {
+    "vars": {
+      // Preview dùng chung backend với production (dự án học, chỉ có một backend)
+      "BACKEND_ORIGIN": "https://bodyatlas-api.onrender.com",
+    },
+  },
 }
