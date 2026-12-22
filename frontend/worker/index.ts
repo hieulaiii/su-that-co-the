@@ -12,7 +12,7 @@
 
 interface Env {
   readonly ASSETS: { fetch(request: Request): Promise<Response> };
-  readonly BACKEND_ORIGIN: string;
+  readonly BACKEND_ORIGIN?: string;
 }
 
 export function isBackendPath(pathname: string): boolean {
@@ -39,6 +39,18 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (isBackendPath(pathname)) {
+      if (!env.BACKEND_ORIGIN) {
+        // Thiếu cấu hình → báo lỗi rõ ràng (ProblemDetail như backend) thay vì để Worker ném exception khó hiểu
+        return Response.json(
+          {
+            type: '/problems/proxy-misconfigured',
+            title: 'Chưa cấu hình backend',
+            status: 502,
+            detail: 'Worker thiếu biến BACKEND_ORIGIN (xem wrangler.jsonc: vars và previews.vars).',
+          },
+          { status: 502, headers: { 'Content-Type': 'application/problem+json' } },
+        );
+      }
       return fetch(toBackendRequest(request, env.BACKEND_ORIGIN));
     }
     return env.ASSETS.fetch(request);
