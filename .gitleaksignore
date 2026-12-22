@@ -1,0 +1,7 @@
+# Báo động nhầm đã được người rà soát xác nhận. Mỗi dòng là fingerprint của ĐÚNG MỘT phát hiện
+# (commit:file:rule:dòng), không phải bỏ qua cả file hay cả rule.
+#
+# fbc649f: khoá giả trong unit test TokenServiceTest (không dùng ở môi trường nào).
+# Commit sau đã đổi test sang "test-key-".repeat(5) nên sẽ không phát sinh lại.
+# Phải ignore vì gitleaks trên PR quét CẢ lịch sử commit, sửa ở commit mới không xoá được commit cũ.
+fbc649f230b995dfb2a3c7b717ed18819cbafec7:backend/src/test/java/dev/laihieudev/bodyatlas/identity/auth/TokenServiceTest.java:generic-api-key:18

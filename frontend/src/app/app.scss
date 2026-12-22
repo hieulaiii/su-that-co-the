@@ -35,6 +35,14 @@
   padding-block: 1.1rem;
 }
 
+.header-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+}
+
 .logo {
   font-family: var(--font-display);
   font-weight: 500;

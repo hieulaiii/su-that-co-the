@@ -1,6 +1,7 @@
 package dev.laihieudev.bodyatlas.content.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 import dev.laihieudev.bodyatlas.TestcontainersConfiguration;
 import java.util.List;
@@ -178,6 +179,7 @@ class ContentApiIT {
         void chấmĐiểmPhíaServer_vàTrảĐápÁnSauKhiNộp() {
             // Đáp án đúng của bài cận thị theo V3: 1, 1, 1 → nộp 1, 1, 0 thì đúng 2/3
             var response = mvc.post()
+                    .with(csrf())
                     .uri("/api/questions/" + LESSON + "/quiz/check")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(body(versionId, 1, 1, 0))
@@ -199,6 +201,7 @@ class ContentApiIT {
         @Test
         void phiênBảnCũ_trả400() {
             var response = mvc.post()
+                    .with(csrf())
                     .uri("/api/questions/" + LESSON + "/quiz/check")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(body(versionId + 1000, 1))
@@ -211,6 +214,7 @@ class ContentApiIT {
         @Test
         void bàiNộpRỗng_bịBeanValidationChặn() {
             var response = mvc.post()
+                    .with(csrf())
                     .uri("/api/questions/" + LESSON + "/quiz/check")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content("{\"versionId\":1,\"answers\":[]}")

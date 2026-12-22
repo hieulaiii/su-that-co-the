@@ -1,13 +1,27 @@
-// Cấu hình Cloudflare Workers (Static Assets) để host frontend.
-// Cloudflare build bằng `npm run build`, rồi `npx wrangler deploy` đọc file này.
+// Cấu hình Cloudflare Workers để host frontend.
+// Cloudflare build bằng `npm run build`, rồi `npx wrangler deploy` (nhánh main)
+// hoặc `npx wrangler preview` (nhánh khác) đọc file này.
 {
   "name": "bodyatlas",
   // Phiên bản hành vi runtime của Cloudflare; giữ cố định, chỉ đổi khi chủ động nâng cấp.
   "compatibility_date": "2026-12-15",
+  // Worker nhỏ: chuyển tiếp /api và /actuator sang backend Render (xem worker/index.ts, ADR 0007).
+  "main": "./worker/index.ts",
   "assets": {
     // Thư mục output của `ng build`
     "directory": "./dist/bodyatlas/browser",
-    // SPA: URL không khớp file nào (ví dụ /mat/can-thi) → trả index.html để Angular router xử lý
+    // Worker gọi env.ASSETS.fetch() để trả file tĩnh
+    "binding": "ASSETS",
+    // CHỈ các đường dẫn này mới chạy qua Worker; còn lại Cloudflare trả file tĩnh trực tiếp (nhanh, miễn phí)
+    "run_worker_first": ["/api/*", "/actuator/*"],
+    // SPA: URL không khớp file nào (ví dụ /hoi/vi-sao-...) → trả index.html để Angular router xử lý
     "not_found_handling": "single-page-application",
   },
+  "vars": {
+    // URL công khai của backend, không phải secret
+    "BACKEND_ORIGIN": "https://bodyatlas-api.onrender.com",
+  },
+  // Bắt buộc để `npx wrangler preview` (build của nhánh không phải main) chạy được.
+  // Thiếu khối này chính là lý do build preview thất bại (log ngày 2026-12-21).
+  "previews": {},
 }

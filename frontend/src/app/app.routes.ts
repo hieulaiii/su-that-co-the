@@ -15,5 +15,15 @@ export const routes: Routes = [
     path: 'hoi/:slug',
     loadComponent: () => import('./features/lesson/lesson-page'),
   },
+  {
+    path: 'dang-nhap',
+    title: 'Đăng nhập | BodyAtlas',
+    loadComponent: () => import('./features/auth/login-page'),
+  },
+  {
+    path: 'dang-ky',
+    title: 'Tạo tài khoản | BodyAtlas',
+    loadComponent: () => import('./features/auth/register-page'),
+  },
   { path: '**', redirectTo: '' },
 ];
