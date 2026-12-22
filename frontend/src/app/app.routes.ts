@@ -25,5 +25,10 @@ export const routes: Routes = [
     title: 'Tạo tài khoản | BodyAtlas',
     loadComponent: () => import('./features/auth/register-page'),
   },
+  {
+    path: 'tien-do',
+    title: 'Tiến độ của tôi | BodyAtlas',
+    loadComponent: () => import('./features/progress/progress-page'),
+  },
   { path: '**', redirectTo: '' },
 ];

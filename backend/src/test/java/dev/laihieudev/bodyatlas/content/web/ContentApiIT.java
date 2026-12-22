@@ -45,7 +45,7 @@ class ContentApiIT {
                     .bodyJson()
                     .extractingPath("$.systems")
                     .asArray()
-                    .hasSize(8);
+                    .hasSize(9);
             assertThat(response).bodyJson().extractingPath("$.systems[0].slug").isEqualTo("mat");
             assertThat(response)
                     .bodyJson()
@@ -67,7 +67,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions").exchange();
 
             assertThat(response).hasStatusOk();
-            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(12);
+            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(15);
             assertThat(response).bodyJson().extractingPath("$.items[0].slug").isEqualTo(LESSON);
             assertThat(response).bodyJson().extractingPath("$.items[0].status").isEqualTo("published");
             assertThat(response)
@@ -75,8 +75,18 @@ class ContentApiIT {
                     .extractingPath("$.items[0].contexts")
                     .asArray()
                     .containsExactly("man-hinh");
-            assertThat(response).bodyJson().extractingPath("$.items[1].status").isEqualTo("planned");
-            assertThat(response).bodyJson().extractingPath("$.items[1].teaser").isNull();
+            // Bài xuất bản thứ hai (V5), rồi mới tới các câu đang soạn
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[1].slug")
+                    .isEqualTo("vi-sao-chat-beo-khong-ve-gan-ngay");
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[2].slug")
+                    .isEqualTo("luc-nao-co-the-dot-duong-luc-nao-dot-mo");
+            assertThat(response).bodyJson().extractingPath("$.items[3].slug").isEqualTo("vi-sao-con-doi-den-dung-gio");
+            assertThat(response).bodyJson().extractingPath("$.items[4].status").isEqualTo("planned");
+            assertThat(response).bodyJson().extractingPath("$.items[4].teaser").isNull();
         }
 
         @Test
@@ -89,14 +99,19 @@ class ContentApiIT {
                     .bodyJson()
                     .extractingPath("$.items[*].slug")
                     .asArray()
-                    .containsExactlyInAnyOrder("vi-sao-bi-nac", "vi-sao-an-no-buon-ngu");
+                    .containsExactlyInAnyOrder(
+                            "vi-sao-bi-nac",
+                            "vi-sao-an-no-buon-ngu",
+                            "vi-sao-chat-beo-khong-ve-gan-ngay",
+                            "luc-nao-co-the-dot-duong-luc-nao-dot-mo",
+                            "vi-sao-con-doi-den-dung-gio");
         }
 
         @Test
         void phânTrang() {
             var response = mvc.get().uri("/api/questions?size=5&page=2").exchange();
 
-            assertThat(response).bodyJson().extractingPath("$.items").asArray().hasSize(2);
+            assertThat(response).bodyJson().extractingPath("$.items").asArray().hasSize(5);
             assertThat(response).bodyJson().extractingPath("$.totalPages").isEqualTo(3);
             assertThat(response).bodyJson().extractingPath("$.page").isEqualTo(2);
         }

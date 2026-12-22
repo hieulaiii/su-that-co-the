@@ -1,0 +1,306 @@
+:host {
+  display: grid;
+  gap: 1.25rem;
+  /* màu của từng nhiên liệu, dùng chung cho thẻ và chú thích */
+  --fuel-glucose: #f2b544;
+  --fuel-glycogen: #e08a3c;
+  --fuel-fat: #8fd3c5;
+  --fuel-ketone: #b9a6f0;
+  --fuel-pcr: #ef8a84;
+}
+
+/* ---------- Chọn trạng thái ---------- */
+.picker {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 900px) {
+  .picker {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.group {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+}
+.group-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.option {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover {
+  border-color: var(--accent);
+}
+.option[aria-checked='true'] {
+  border-color: var(--bench);
+  background: var(--bench);
+  color: #fff;
+}
+.option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.option-label {
+  font-weight: 600;
+}
+.option-hint {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.option[aria-checked='true'] .option-hint {
+  color: var(--bench-label-muted);
+}
+
+/* ---------- Bảng ---------- */
+.board {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border-radius: 6px;
+  background: var(--bench);
+  color: var(--bench-label);
+}
+
+.board-head {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .board-head {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.headline h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: #fff;
+}
+.headline p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hormones {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hormone {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--bench-tissue);
+  border-radius: 6px;
+}
+.trend {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  background: var(--bench-tissue);
+  color: var(--bench-label-muted);
+}
+.hormone[data-trend='up'] .trend {
+  background: #2e8a5f;
+  color: #fff;
+}
+.hormone[data-trend='down'] .trend {
+  background: #b5562a;
+  color: #fff;
+}
+.hormone-text {
+  display: grid;
+  line-height: 1.2;
+}
+.hormone-name {
+  font-weight: 600;
+  color: #fff;
+}
+.hormone-role {
+  font-size: 0.8rem;
+  color: var(--bench-label-muted);
+}
+.hormone.changed {
+  border-color: var(--bench-label-muted);
+}
+
+.section {
+  display: grid;
+  gap: 0.5rem;
+}
+.section-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bench-label-muted);
+}
+.organs {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+}
+.organ {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: 6px;
+  background: var(--bench-tissue);
+}
+.organ h5 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.lane {
+  display: grid;
+  gap: 0.3rem;
+}
+.lane-label {
+  font-size: 0.75rem;
+  color: var(--bench-label-muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.organ-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--bench-label);
+}
+
+/* Thẻ nhiên liệu: đậm = nguồn chính, viền = một phần */
+.chip {
+  --c: var(--bench-label);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--c);
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--bench);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.chip.minor {
+  background: transparent;
+  color: var(--c);
+}
+.chip[data-fuel='glucose'] {
+  --c: var(--fuel-glucose);
+}
+.chip[data-fuel='glycogen'] {
+  --c: var(--fuel-glycogen);
+}
+.chip[data-fuel='fat'] {
+  --c: var(--fuel-fat);
+}
+.chip[data-fuel='ketone'] {
+  --c: var(--fuel-ketone);
+}
+.chip[data-fuel='pcr'] {
+  --c: var(--fuel-pcr);
+}
+
+/* Đánh dấu "vừa đổi": một chấm sáng + vòng loé một lần */
+.chip.changed::after,
+.spark {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--bench);
+}
+.chip.changed::after {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.15rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip.changed {
+    animation: flash 900ms ease-out;
+  }
+}
+@keyframes flash {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 70%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--bench-label-muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.chip.sample {
+  --c: var(--bench-label);
+  font-size: 0.75rem;
+}
+.toggle {
+  cursor: pointer;
+}
+.toggle input {
+  accent-color: var(--bench-cornea);
+  margin: 0;
+}
+.spark {
+  display: inline-block;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

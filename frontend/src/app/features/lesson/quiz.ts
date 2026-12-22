@@ -1,5 +1,7 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { QuizQuestion, QuizQuestionResult } from '../../core/content/content.models';
+import { RouterLink } from '@angular/router';
+import { injectAuth } from '../../core/auth/auth-store';
 import { injectQuizCheck } from '../../core/content/inject-content';
 
 /**
@@ -8,6 +10,7 @@ import { injectQuizCheck } from '../../core/content/inject-content';
  */
 @Component({
   selector: 'app-quiz',
+  imports: [RouterLink],
   templateUrl: './quiz.html',
   styleUrl: './quiz.scss',
 })
@@ -17,6 +20,9 @@ export class Quiz {
   readonly questions = input.required<readonly QuizQuestion[]>();
 
   protected readonly checker = injectQuizCheck(this.slug);
+  /** Server chỉ lưu kết quả cho người đã đăng nhập; báo cho họ biết điều đó. */
+  private readonly auth = injectAuth();
+  protected readonly signedIn = computed(() => this.auth.status() === 'signed-in');
 
   /** Đáp án đã chọn theo từng câu (null = chưa chọn); reset khi đổi bộ câu hỏi. */
   protected readonly answers = linkedSignal<(number | null)[]>(() =>

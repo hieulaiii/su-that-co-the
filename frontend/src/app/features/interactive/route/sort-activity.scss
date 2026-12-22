@@ -1,0 +1,193 @@
+:host {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+.prompt {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+}
+.pool-empty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.chip {
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: grab;
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.chip:focus-visible,
+.place:focus-visible,
+.actions button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bins {
+  display: grid;
+  gap: 0.75rem;
+}
+.bins {
+  /* 2 hay 3 ngăn đều tự chia cột; màn hẹp thì xếp dọc */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.bin {
+  --bin: #2c8f80;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed color-mix(in srgb, var(--bin) 60%, var(--rule));
+  border-left: 4px solid var(--bin);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--bin) 5%, #fff);
+}
+.bin[data-bin='lymph'] {
+  --bin: #c4861a;
+}
+.bin-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bin-head h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.place {
+  flex: none;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--bin);
+  border-radius: 6px;
+  background: transparent;
+  color: color-mix(in srgb, var(--bin) 80%, var(--ink));
+  cursor: pointer;
+}
+.place:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.placed {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.placed li {
+  display: flex;
+  gap: 0.5rem;
+}
+.placed-chip {
+  cursor: pointer;
+}
+.placeholder {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+[data-result] {
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+}
+[data-result='ok'] {
+  background: var(--ok-wash);
+}
+[data-result='wrong'] {
+  background: var(--warn-wash);
+}
+.mark {
+  font-weight: 700;
+}
+[data-result='ok'] .mark {
+  color: var(--ok);
+}
+[data-result='wrong'] .mark {
+  color: var(--warn);
+}
+.why {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.actions button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+.primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost {
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+}
+.score {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Ngăn của bài 2: màu theo nhiên liệu (ngăn có id lạ dùng màu mặc định của .bin) */
+.bin[data-bin='pcr'] {
+  --bin: #c4544d;
+}
+.bin[data-bin='sugar'] {
+  --bin: #b8741f;
+}
+.bin[data-bin='fat'] {
+  --bin: #2c8f80;
+}

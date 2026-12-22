@@ -88,7 +88,8 @@ export interface StateConfig {
   readonly tone: 'ok' | 'warn';
 }
 
-export interface InteractiveConfig {
+/** Mô hình "kéo thanh trượt, xem kết quả" (bài mắt cận thị) */
+export interface SliderModelConfig {
   readonly type: 'slider-model';
   readonly diagram: string;
   readonly title: string;
@@ -100,6 +101,130 @@ export interface InteractiveConfig {
   readonly states: readonly StateConfig[];
   readonly note?: string;
 }
+
+// ---------- Mô hình "đi theo từng chặng" (route-stepper, từ M4) ----------
+
+/** Tuyến chính mà một chất đi theo; quyết định màu nét trên bản đồ. */
+export type RouteKind = 'blood' | 'lymph';
+
+export interface RouteStep {
+  /** Id trạm trên bản đồ (do component sơ đồ định nghĩa, ví dụ 'liver') */
+  readonly node: string;
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface RouteTracer {
+  readonly id: string;
+  readonly label: string;
+  readonly example?: string;
+  readonly route: RouteKind;
+  readonly steps: readonly RouteStep[];
+}
+
+export interface SortBin {
+  readonly id: string;
+  readonly label: string;
+}
+
+export interface SortItem {
+  readonly id: string;
+  readonly label: string;
+  /** Ngăn đúng. Chấm ngay trên trình duyệt: đây là bài tự luyện, không tính điểm như quiz. */
+  readonly bin: string;
+  readonly why: string;
+}
+
+export interface SortConfig {
+  readonly prompt: string;
+  readonly bins: readonly SortBin[];
+  readonly items: readonly SortItem[];
+}
+
+export interface RouteStepperConfig {
+  readonly type: 'route-stepper';
+  readonly diagram: string;
+  readonly title: string;
+  readonly tracers: readonly RouteTracer[];
+  readonly sort?: SortConfig;
+  readonly note?: string;
+}
+
+// ---------- Mô hình "bảng chọn trạng thái" (state-panel, từ M4 bài 2) ----------
+
+export interface LabeledItem {
+  readonly id: string;
+  readonly label: string;
+}
+
+export interface HormoneInfo extends LabeledItem {
+  /** Vai trò tóm tắt, ví dụ "cất vào kho" */
+  readonly role: string;
+}
+
+/** Chỉ hướng thay đổi, không ghi số: up/down, null = không phải yếu tố chính */
+export type HormoneTrend = 'up' | 'down' | null;
+
+export interface FuelUse {
+  readonly fuel: string;
+  /** true = nguồn chính, false = có dùng một phần */
+  readonly main: boolean;
+}
+
+export interface OrganState {
+  readonly burns?: readonly FuelUse[];
+  /** Nhả vào máu cho cơ quan khác dùng */
+  readonly releases?: readonly string[];
+  readonly stores?: readonly string[];
+  readonly note: string;
+}
+
+export interface BodyState {
+  readonly id: string;
+  readonly group: string;
+  readonly label: string;
+  readonly hint?: string;
+  readonly summary: string;
+  readonly hormones: Readonly<Record<string, HormoneTrend>>;
+  readonly organs: Readonly<Record<string, OrganState>>;
+}
+
+export interface StatePanelConfig {
+  readonly type: 'state-panel';
+  readonly title: string;
+  readonly groups: readonly LabeledItem[];
+  readonly fuels: readonly LabeledItem[];
+  readonly organs: readonly LabeledItem[];
+  readonly hormones: readonly HormoneInfo[];
+  readonly states: readonly BodyState[];
+  readonly sort?: SortConfig;
+  readonly note?: string;
+}
+
+// ---------- Mô hình "nhịp trong ngày" (rhythm-chart) ----------
+
+export interface MealSchedule {
+  readonly id: string;
+  readonly label: string;
+  readonly hint?: string;
+  /** Giờ ăn trong ngày, 0 đến 24 (có thể lẻ, ví dụ 12.5) */
+  readonly meals: readonly number[];
+  readonly note: string;
+}
+
+export interface RhythmChartConfig {
+  readonly type: 'rhythm-chart';
+  readonly title: string;
+  /** Tên tín hiệu vẽ trên trục dọc, ví dụ "Ghrelin" */
+  readonly signal: string;
+  readonly schedules: readonly MealSchedule[];
+  /** Bắt buộc nói rõ đây là hình dạng minh hoạ, không phải số đo */
+  readonly caption: string;
+}
+
+/** Union phân biệt theo `type`: TypeScript tự thu hẹp kiểu trong @switch / if. */
+export type InteractiveConfig =
+  SliderModelConfig | RouteStepperConfig | StatePanelConfig | RhythmChartConfig;
 
 // ---------- Bài học ----------
 

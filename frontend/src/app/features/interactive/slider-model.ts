@@ -1,6 +1,6 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { InteractiveConfig } from '../../core/content/content.models';
+import { SliderModelConfig } from '../../core/content/content.models';
 import { injectSliderModel } from './inject-slider-model';
 
 const formatValue = (value: number, step: number) =>
@@ -21,7 +21,7 @@ const formatValue = (value: number, step: number) =>
   styleUrl: './slider-model.scss',
 })
 export class SliderModel {
-  readonly config = input.required<InteractiveConfig>();
+  readonly config = input.required<SliderModelConfig>();
 
   protected readonly model = injectSliderModel(this.config);
 

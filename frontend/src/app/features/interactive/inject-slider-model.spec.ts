@@ -1,9 +1,9 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { InteractiveConfig } from '../../core/content/content.models';
+import { SliderModelConfig } from '../../core/content/content.models';
 import { injectSliderModel } from './inject-slider-model';
 
-const config: InteractiveConfig = {
+const config: SliderModelConfig = {
   type: 'slider-model',
   diagram: 'eye-optics',
   title: 'Mắt',

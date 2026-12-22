@@ -31,6 +31,9 @@
 <div class="footer" aria-live="polite">
   @if (checker.result(); as r) {
     <p class="result">Đúng {{ r.score }}/{{ r.total }} câu.</p>
+    @if (signedIn()) {
+      <p class="saved">Đã lưu vào <a routerLink="/tien-do">tiến độ của bạn</a>.</p>
+    }
     <button type="button" class="secondary" (click)="retry()">Làm lại</button>
   } @else {
     <button type="button" class="primary" [disabled]="checker.pending()" (click)="submit()">

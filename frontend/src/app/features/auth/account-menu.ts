@@ -10,6 +10,7 @@ import { injectAuth } from '../../core/auth/auth-store';
   template: `
     @switch (auth.status()) {
       @case ('signed-in') {
+        <a routerLink="/tien-do" class="link">Tiến độ</a>
         <span class="name" [title]="auth.user()?.email">{{ auth.user()?.displayName }}</span>
         <button type="button" class="link" (click)="logout()">Đăng xuất</button>
       }
