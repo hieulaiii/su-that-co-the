@@ -8,13 +8,14 @@ import { injectAuth } from '../../core/auth/auth-store';
 import { RouteStepper } from '../interactive/route/route-stepper';
 import { StatePanel } from '../interactive/state/state-panel';
 import { RhythmChart } from '../interactive/rhythm/rhythm-chart';
+import { InsulinMap } from '../interactive/insulin/insulin-map';
 import { SliderModel } from '../interactive/slider-model';
 import { Quiz } from './quiz';
 
 /** Trang bài học: /hoi/:slug — `slug` đến thẳng từ route nhờ withComponentInputBinding. */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, SliderModel, RouteStepper, StatePanel, RhythmChart, Quiz],
+  imports: [RouterLink, SliderModel, RouteStepper, StatePanel, RhythmChart, InsulinMap, Quiz],
   templateUrl: './lesson-page.html',
   styleUrl: './lesson-page.scss',
 })

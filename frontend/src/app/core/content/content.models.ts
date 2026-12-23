@@ -222,9 +222,46 @@ export interface RhythmChartConfig {
   readonly caption: string;
 }
 
+// ---------- Mô hình "bản đồ bù trừ insulin" (insulin-map, từ M5) ----------
+
+export interface InsulinProfile {
+  readonly id: string;
+  readonly group: string;
+  readonly label: string;
+  readonly hint?: string;
+  /** Độ nhạy insulin, vị trí tương đối 0..1 trên bản đồ (không phải số đo) */
+  readonly sensitivity: number;
+  /** Lượng insulin tiết ra khi được kích thích, tương đối 0..1 */
+  readonly secretion: number;
+  /** Mỡ tích trong gan, cơ (mỡ "sai chỗ"), tương đối 0..1; chỉ dùng để vẽ tế bào */
+  readonly ectopicFat: number;
+  /** Các yếu tố chính đẩy chấm tới vị trí này, mỗi yếu tố vài chữ */
+  readonly drivers: readonly string[];
+  readonly note: string;
+}
+
+export interface InsulinJourney {
+  readonly id: string;
+  readonly label: string;
+  /** Thứ tự id hồ sơ mà chấm đi qua */
+  readonly steps: readonly string[];
+}
+
+export interface InsulinMapConfig {
+  readonly type: 'insulin-map';
+  readonly title: string;
+  /** Id hồ sơ dùng làm đường so sánh mờ trên biểu đồ sau ăn */
+  readonly reference: string;
+  readonly groups: readonly LabeledItem[];
+  readonly profiles: readonly InsulinProfile[];
+  readonly journeys?: readonly InsulinJourney[];
+  /** Bắt buộc nói rõ đây là mô hình minh hoạ */
+  readonly caption: string;
+}
+
 /** Union phân biệt theo `type`: TypeScript tự thu hẹp kiểu trong @switch / if. */
 export type InteractiveConfig =
-  SliderModelConfig | RouteStepperConfig | StatePanelConfig | RhythmChartConfig;
+  SliderModelConfig | RouteStepperConfig | StatePanelConfig | RhythmChartConfig | InsulinMapConfig;
 
 // ---------- Bài học ----------
 

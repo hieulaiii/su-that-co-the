@@ -1,5 +1,6 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { RhythmChartConfig } from '../../../core/content/content.models';
+import { injectTween } from '../../../shared/motion/inject-tween';
 import { CurvePoint, hungerCurve } from './hunger-curve';
 
 /** Khung vẽ (đơn vị SVG). Trục ngang: 0 → 24 giờ. Trục dọc: mức tương đối, KHÔNG có số. */
@@ -46,8 +47,17 @@ export class RhythmChart {
     this.config().schedules.find((s) => s.id === this.selectedId()),
   );
 
+  /** Điểm của đường đang chọn. Số điểm luôn như nhau (mỗi 10 phút) nên nội suy được giữa hai lịch. */
+  private readonly points = computed(() => hungerCurve(this.schedule()?.meals ?? []));
+  /** Chỉ nội suy trục dọc: đường "biến hình" từ lịch cũ sang lịch mới thay vì nhảy cóc. */
+  private readonly levels = injectTween(
+    computed(() => this.points().map((p) => p.level)),
+    { durationMs: 600 },
+  );
+
   protected readonly curve = computed(() => {
-    const line = toPath(hungerCurve(this.schedule()?.meals ?? []));
+    const hours = this.points();
+    const line = toPath(this.levels().map((level, i) => ({ hour: hours[i].hour, level })));
     return { line, area: `${line} L ${x(24)} ${PLOT.bottom} L ${x(0)} ${PLOT.bottom} Z` };
   });
 

@@ -94,6 +94,29 @@
   stroke-width: 3.5;
   stroke-linejoin: round;
 }
+/* Lần đầu hiện: đường được "vẽ" từ 0h tới 24h. Đổi lịch: đường biến hình (injectTween), không vẽ lại. */
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    stroke-dasharray: 1;
+    animation: draw 1200ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+  .area {
+    animation: fade 900ms 300ms ease both;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
 
 /* Biểu đồ hẹp: chữ trong SVG to lên để vẫn đọc được */
 @container (max-width: 480px) {

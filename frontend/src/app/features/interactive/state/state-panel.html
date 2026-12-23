@@ -32,8 +32,14 @@
   <div class="board">
     <header class="board-head">
       <div class="headline" aria-live="polite">
-        <h3>{{ s.label }}</h3>
-        <p>{{ s.summary }}</p>
+        <!-- @for với đúng một phần tử, track theo id: đổi trạng thái thì khối này được tạo lại,
+             nên animate.enter chạy lại mỗi lần (Angular chỉ chạy enter khi phần tử mới được tạo) -->
+        @for (h of [s]; track h.id) {
+          <div animate.enter="enter-rise">
+            <h3>{{ h.label }}</h3>
+            <p>{{ h.summary }}</p>
+          </div>
+        }
       </div>
 
       <ul class="hormones" aria-label="Hormone">
@@ -69,6 +75,8 @@
                       @for (c of chips; track c.key) {
                         <span
                           class="chip"
+                          animate.enter="enter-pop"
+                          animate.leave="leave-pop"
                           [attr.data-fuel]="c.fuel"
                           [class.minor]="!c.main"
                           [class.changed]="changed().has(c.key)"

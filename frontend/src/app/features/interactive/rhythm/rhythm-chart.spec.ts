@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RhythmChartConfig } from '../../../core/content/content.models';
+import { provideNoMotion } from '../../../shared/motion/motion';
 import { RhythmChart } from './rhythm-chart';
 
 const CONFIG: RhythmChartConfig = {
@@ -15,6 +16,7 @@ const CONFIG: RhythmChartConfig = {
 
 describe('RhythmChart', () => {
   function setup() {
+    TestBed.configureTestingModule({ providers: [provideNoMotion()] });
     const fixture = TestBed.createComponent(RhythmChart);
     fixture.componentRef.setInput('config', CONFIG);
     TestBed.tick();
