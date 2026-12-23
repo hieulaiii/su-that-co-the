@@ -1,0 +1,157 @@
+@use 'insulin-shared';
+
+:host {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 760px) {
+  :host {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- 1. bản đồ ---------- */
+.fail-area {
+  fill: color-mix(in srgb, var(--zone-fail) 13%, transparent);
+}
+.curve {
+  fill: none;
+  stroke: var(--zone-ok);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.zone-label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+}
+.zone-label.ok {
+  fill: var(--bench-label-muted);
+}
+.zone-label.fail {
+  fill: var(--zone-fail);
+}
+.ghost {
+  fill: var(--bench-label-muted);
+  opacity: 0.4;
+  transition: opacity 300ms ease;
+}
+.ghost.here {
+  opacity: 0;
+}
+.trail {
+  fill: none;
+  stroke: var(--bench-label);
+  stroke-width: 2;
+  stroke-dasharray: 0.012 0.012;
+  opacity: 0.7;
+}
+.drop {
+  stroke: var(--zone);
+  stroke-dasharray: 2 5;
+  opacity: 0.55;
+}
+.dot {
+  fill: var(--zone);
+  stroke: var(--bench);
+  stroke-width: 3;
+  transition: fill 400ms ease;
+}
+.halo {
+  fill: var(--zone);
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dot-label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bench);
+  stroke-width: 5px;
+}
+
+/* ---------- đồng hồ ---------- */
+.meters {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.meter {
+  display: grid;
+  gap: 0.2rem;
+}
+.meter dt {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.meter dd {
+  margin: 0;
+}
+.bar {
+  display: block;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--accent);
+}
+.meter[data-id='sec'] .fill {
+  background: var(--insulin);
+}
+.meter[data-id='comp'] .fill {
+  background: var(--zone);
+}
+/* ---------- chuyển động ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .curve {
+    stroke-dasharray: 1;
+    animation: draw 1100ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+  .trail {
+    animation: fade-in 400ms ease both;
+  }
+  .halo {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .dot {
+    transition: none;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.1;
+  }
+}

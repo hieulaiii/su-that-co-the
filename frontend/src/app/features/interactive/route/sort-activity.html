@@ -8,6 +8,7 @@
     <button
       type="button"
       class="chip"
+      animate.enter="enter-pop"
       draggable="true"
       [attr.aria-pressed]="b.selected() === item.id"
       (click)="b.select(item.id)"
@@ -41,7 +42,10 @@
       </header>
       <ul class="placed">
         @for (item of b.itemsIn(bin.id); track item.id) {
-          <li [attr.data-result]="b.checked() ? (b.isCorrect(item) ? 'ok' : 'wrong') : null">
+          <li
+            animate.enter="enter-pop"
+            [attr.data-result]="b.checked() ? (b.isCorrect(item) ? 'ok' : 'wrong') : null"
+          >
             @if (b.checked()) {
               <span class="mark" aria-hidden="true">{{ b.isCorrect(item) ? '✓' : '✗' }}</span>
               <span>

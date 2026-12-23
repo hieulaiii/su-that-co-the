@@ -1,0 +1,134 @@
+@let p = profile();
+@let j = journey;
+
+<div class="picker" role="radiogroup" aria-label="Chọn một người để đặt lên bản đồ">
+  @for (g of groups(); track g.id) {
+    <div class="group">
+      <span class="group-label">{{ g.label }}</span>
+      <div class="options">
+        @for (option of g.profiles; track option.id) {
+          <button
+            type="button"
+            role="radio"
+            class="option"
+            [attr.data-id]="option.id"
+            [attr.aria-checked]="option.id === p?.id"
+            [attr.tabindex]="option.id === p?.id ? 0 : -1"
+            (click)="select(option.id)"
+            (keydown)="onKey($event)"
+          >
+            <span class="option-label">{{ option.label }}</span>
+            @if (option.hint) {
+              <span class="option-hint">{{ option.hint }}</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (config().journeys?.length) {
+  <div class="journeys">
+    @for (route of config().journeys; track route.id) {
+      @let on = j.active()?.id === route.id;
+      <button
+        type="button"
+        class="journey"
+        [class.on]="on"
+        [attr.aria-pressed]="on && j.playing()"
+        (click)="toggleJourney(route.id)"
+      >
+        <span class="journey-icon" aria-hidden="true">{{ on && j.playing() ? '❚❚' : '▶' }}</span>
+        {{ route.label }}
+        @if (on) {
+          <span class="journey-steps" aria-hidden="true">
+            @for (s of route.steps; track $index) {
+              <span class="pip" [class.done]="$index <= j.index()"></span>
+            }
+          </span>
+        }
+      </button>
+    }
+  </div>
+}
+
+@if (p) {
+  <app-insulin-cell [profile]="p" />
+}
+<p class="verdict" aria-live="polite">{{ zoneText[zone()] }}</p>
+
+<!-- 3. Sau bữa ăn: một mô tả chung cho trình đọc màn hình, hai hình chỉ để nhìn -->
+@let meal = mealPaths();
+@let ref = referencePaths();
+<figure class="panel meal-panel" role="group" [attr.aria-label]="mealSummary()">
+  <div class="meal-grid">
+    @for (panel of panels; track panel.id) {
+      <svg class="bench" [attr.viewBox]="'0 0 ' + MEAL.w + ' ' + MEAL.h" aria-hidden="true">
+        <text class="panel-title" [attr.x]="panel.x0" y="24">{{ panel.label }}</text>
+        @for (t of panel.ticks; track t.label) {
+          <line
+            class="grid"
+            [attr.x1]="t.x"
+            [attr.x2]="t.x"
+            [attr.y1]="MEAL.top"
+            [attr.y2]="MEAL.bottom"
+          />
+          <text class="tick" [attr.x]="t.x" [attr.y]="MEAL.bottom + 24" text-anchor="middle">
+            {{ t.label }}
+          </text>
+        }
+        <line
+          class="axis"
+          [attr.x1]="panel.axis.x1"
+          [attr.x2]="panel.axis.x2"
+          [attr.y1]="panel.axis.y"
+          [attr.y2]="panel.axis.y"
+        />
+        @if (ref) {
+          <path class="reference" [attr.d]="panel.id === 'glucose' ? ref.glucose : ref.insulin" />
+        }
+        @let curve = panel.id === 'glucose' ? meal.glucose : meal.insulin;
+        <path class="area" [attr.data-kind]="panel.id" [attr.d]="curve.area" />
+        <path class="line" [attr.data-kind]="panel.id" [attr.d]="curve.line" />
+        @if (panel.id === 'insulin') {
+          @if (phaseNote(); as n) {
+            <text class="phase-note" [class.lost]="!n.kept" [attr.x]="n.x + 8" [attr.y]="n.y">
+              {{ n.text }}
+            </text>
+          }
+        }
+      </svg>
+    }
+  </div>
+  <figcaption class="meal-legend">
+    <span><i class="swatch solid"></i>{{ p?.label }}</span>
+    @if (p?.id !== config().reference) {
+      <span><i class="swatch dashed"></i>{{ referenceLabel() }}</span>
+    }
+  </figcaption>
+</figure>
+
+@if (p) {
+  <div class="explain">
+    @if (p.drivers.length) {
+      <ul class="drivers" aria-label="Yếu tố chính">
+        @for (d of p.drivers; track d) {
+          <li animate.enter="enter-pop">{{ d }}</li>
+        }
+      </ul>
+    }
+    <p class="note" aria-live="polite">{{ p.note }}</p>
+  </div>
+}
+<details class="advanced">
+  <summary>Bản đồ tổng quát: mọi người trên cùng một hình</summary>
+  <p class="advanced-intro">
+    Trục ngang là độ nhạy, trục dọc là lượng insulin. Đường cong gồm mọi cách nhân ra đủ cửa: ít
+    insulin với độ nhạy cao, hoặc nhiều insulin với độ nhạy thấp. Nằm dưới đường cong là thiếu cửa.
+  </p>
+  @if (p) {
+    <app-disposition-map [profiles]="config().profiles" [profile]="p" [trail]="j.visited()" />
+  }
+</details>
+<p class="caption">{{ config().caption }}</p>

@@ -1,0 +1,268 @@
+@use 'insulin-shared';
+
+/*
+ * Màu giữ nhất quán với bài "đốt đường, đốt mỡ": đường = hổ phách, mỡ = xanh ngọc.
+ * Insulin dùng tím nhạt (chìa khoá trong tế bào cũng màu này).
+ */
+:host {
+  --glucose: #f2b544;
+  --insulin: #b9a6f0;
+  --fat: #8fd3c5;
+  --zone-ok: var(--ok-light);
+  --zone-strain: #e08a3c;
+  --zone-fail: var(--retina);
+  --glut4: var(--glass);
+  --zone: var(--zone-ok);
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- chọn hồ sơ ---------- */
+.picker {
+  display: grid;
+  gap: 0.6rem;
+}
+.group {
+  display: grid;
+  gap: 0.3rem;
+}
+.group-label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+.option {
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.option:hover {
+  border-color: var(--accent);
+}
+.option[aria-checked='true'] {
+  border-color: var(--bench);
+  background: var(--bench);
+  color: #fff;
+}
+.option:focus-visible,
+.journey:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.option-label {
+  font-weight: 600;
+}
+.option-hint {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.option[aria-checked='true'] .option-hint {
+  color: var(--bench-label-muted);
+}
+
+/* ---------- hành trình ---------- */
+.journeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.journey {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.journey.on {
+  border-style: solid;
+  background: var(--note-wash);
+}
+.journey-icon {
+  font-size: 0.7rem;
+  width: 1em;
+}
+.journey-steps {
+  display: inline-flex;
+  gap: 3px;
+}
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  transition: background 300ms ease;
+}
+.pip.done {
+  background: var(--accent);
+}
+
+:host([data-zone='strain']) {
+  --zone: var(--zone-strain);
+}
+:host([data-zone='fail']) {
+  --zone: var(--zone-fail);
+}
+.stage {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.verdict {
+  padding: 0.5rem 0.7rem;
+  border-left: 4px solid var(--zone);
+  background: var(--surface);
+  font-weight: 600;
+  transition: border-color 400ms ease;
+}
+
+/* ---------- nâng cao: bản đồ ---------- */
+.advanced {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+.advanced summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.advanced-intro {
+  margin: 0.6rem 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.advanced-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 760px) {
+  .advanced-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- 3. sau bữa ăn ---------- */
+.reference {
+  fill: none;
+  stroke: var(--bench-label-muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.line {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.line[data-kind='glucose'] {
+  stroke: var(--glucose);
+}
+.line[data-kind='insulin'] {
+  stroke: var(--insulin);
+}
+.area[data-kind='glucose'] {
+  fill: color-mix(in srgb, var(--glucose) 16%, transparent);
+}
+.area[data-kind='insulin'] {
+  fill: color-mix(in srgb, var(--insulin) 16%, transparent);
+}
+.meal-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .meal-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.phase-note {
+  fill: var(--insulin);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+}
+.phase-note.lost {
+  fill: var(--zone-fail);
+}
+.swatch.dashed {
+  border-top-style: dashed;
+  border-top-color: var(--ink-soft);
+}
+
+/* Bản đồ (rộng 420 đơn vị) thu nhỏ trên điện thoại: chữ trong SVG to lên để vẫn đọc được.
+   Hai ô sau bữa ăn rộng 340 đơn vị, trên điện thoại gần đúng tỉ lệ 1:1 nên không cần. */
+.map-panel {
+  container-name: map;
+}
+@container map (max-width: 520px) {
+  .axis-label,
+  .zone-label {
+    font-size: 19px;
+  }
+  .dot-label {
+    font-size: 21px;
+  }
+}
+
+/* ---------- lời giải thích ---------- */
+.explain {
+  display: grid;
+  gap: 0.5rem;
+}
+.drivers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drivers li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--note-wash);
+  font-size: 0.85rem;
+}
+.note {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  line-height: 1.6;
+}
+.caption {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- chuyển động ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .option,
+  .pip {
+    transition: none;
+  }
+}

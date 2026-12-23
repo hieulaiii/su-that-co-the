@@ -1,0 +1,246 @@
+@use 'insulin-shared';
+
+:host {
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* ---------- 1. tế bào cơ ---------- */
+.mech-panel {
+  container-name: mech;
+}
+.mech-label {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.mech-label.strong {
+  fill: var(--bench-label);
+  font-weight: 700;
+}
+.pancreas rect {
+  fill: color-mix(in srgb, var(--insulin) 22%, var(--bench));
+  stroke: var(--insulin);
+  stroke-width: 1.5;
+}
+.insulin-flow {
+  fill: none;
+  stroke: var(--insulin);
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+  transition: stroke-width 500ms ease;
+}
+.insulin-flow.idle {
+  opacity: 0.25;
+}
+.cell-body {
+  fill: var(--bench-tissue);
+  stroke: var(--bench-line);
+  stroke-width: 2;
+}
+.receptor {
+  fill: none;
+  stroke: var(--bench-label);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.signal {
+  fill: none;
+  stroke: var(--insulin);
+  stroke-width: 3;
+  stroke-dasharray: 4 8;
+  transition: opacity 600ms ease;
+}
+.block circle {
+  fill: color-mix(in srgb, var(--fat) 75%, var(--bench));
+  stroke: var(--fat);
+}
+.block path {
+  stroke: var(--zone-fail);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.store {
+  fill: none;
+  stroke: var(--bench-line);
+  stroke-dasharray: 5 5;
+}
+.glut4 {
+  fill: var(--bench);
+  stroke: var(--glut4);
+  stroke-width: 2.5;
+  transition: transform 850ms cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.glut4[data-via='insulin'] {
+  fill: var(--glut4);
+}
+.glut4[data-via='exercise'] {
+  fill: var(--zone-ok);
+  stroke: var(--zone-ok);
+}
+.exercise-flow {
+  fill: none;
+  stroke: var(--bench-line);
+  stroke-width: 3;
+  stroke-dasharray: 4 8;
+  opacity: 0.4;
+}
+.exercise-flow.on {
+  stroke: var(--zone-ok);
+  opacity: 1;
+}
+.fibers path {
+  stroke: var(--bench-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.fibers.on path {
+  stroke: var(--zone-ok);
+}
+.key circle {
+  fill: var(--insulin);
+}
+.key line {
+  stroke: var(--insulin);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sugar {
+  fill: var(--glucose);
+}
+@container mech (max-width: 520px) {
+  .mech-label {
+    font-size: 26px;
+  }
+}
+
+/* ---------- 2. phép nhân ---------- */
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.term {
+  display: grid;
+  gap: 0.3rem;
+}
+.term-label {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.op {
+  font-size: 1.4rem;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+.pips {
+  display: flex;
+  gap: 4px;
+}
+.pips i {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--rule);
+  transition: background 400ms ease;
+}
+.pips .pip-key.on {
+  background: var(--insulin);
+}
+.pips .pip-signal {
+  border-radius: 2px;
+  width: 1.2rem;
+}
+.pips .pip-signal.on {
+  background: var(--insulin);
+}
+.pips .pip-door {
+  border-radius: 3px;
+  height: 1.1rem;
+}
+.pips .pip-door[data-via='insulin'] {
+  background: var(--glass);
+}
+.pips .pip-door[data-via='exercise'] {
+  background: var(--ok-light);
+}
+.result.short .pips .pip-door[data-via='empty'] {
+  background: transparent;
+  outline: 2px dashed var(--zone-fail);
+  outline-offset: -2px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+.exercise-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.45rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exercise-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.switch {
+  position: relative;
+  width: 2.1rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--rule-strong);
+  transition: background 200ms ease;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 200ms ease;
+}
+.exercise-toggle[aria-pressed='true'] .switch {
+  background: var(--ok);
+}
+.exercise-toggle[aria-pressed='true'] .switch::after {
+  transform: translateX(0.9rem);
+}
+
+/* ---------- chuyển động ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .insulin-flow,
+  .signal,
+  .exercise-flow.on {
+    animation: flow 900ms linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glut4,
+  .pips i {
+    transition: none;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}

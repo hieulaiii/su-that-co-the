@@ -1,0 +1,89 @@
+@let p = profile();
+
+<figure class="panel map-panel">
+  <svg
+    class="bench"
+    [attr.viewBox]="'0 0 ' + MAP.w + ' ' + MAP.h"
+    role="img"
+    [attr.aria-label]="mapSummary()"
+  >
+    <path class="fail-area" [attr.d]="failArea" />
+    <line
+      class="axis"
+      [attr.x1]="MAP.left"
+      [attr.x2]="MAP.right"
+      [attr.y1]="MAP.bottom"
+      [attr.y2]="MAP.bottom"
+    />
+    <line
+      class="axis"
+      [attr.x1]="MAP.left"
+      [attr.x2]="MAP.left"
+      [attr.y1]="MAP.top"
+      [attr.y2]="MAP.bottom"
+    />
+    <text
+      class="axis-label"
+      [attr.x]="mapText.xAxis.x"
+      [attr.y]="mapText.xAxis.y"
+      text-anchor="end"
+    >
+      Độ nhạy insulin →
+    </text>
+    <text
+      class="axis-label"
+      transform="rotate(-90)"
+      [attr.x]="mapText.yAxis.x"
+      [attr.y]="mapText.yAxis.y"
+      text-anchor="end"
+    >
+      Insulin tiết ra →
+    </text>
+
+    <path class="curve" pathLength="1" [attr.d]="curvePath" />
+    <text class="zone-label ok" [attr.x]="mapText.ok.x" [attr.y]="mapText.ok.y" text-anchor="end">
+      Bù đủ
+    </text>
+    <text class="zone-label fail" [attr.x]="mapText.fail.x" [attr.y]="mapText.fail.y">
+      Không bù kịp
+    </text>
+
+    <g aria-hidden="true">
+      @for (g of ghosts(); track g.id) {
+        <circle class="ghost" [class.here]="g.id === p?.id" [attr.cx]="g.x" [attr.cy]="g.y" r="4" />
+      }
+    </g>
+
+    @if (trailPath(); as d) {
+      <path class="trail" pathLength="1" [attr.d]="d" />
+    }
+
+    @let d = dot();
+    <line class="drop" [attr.x1]="d.x" [attr.x2]="d.x" [attr.y1]="d.y" [attr.y2]="MAP.bottom" />
+    <line class="drop" [attr.x1]="MAP.left" [attr.x2]="d.x" [attr.y1]="d.y" [attr.y2]="d.y" />
+    <circle class="halo" [attr.cx]="d.x" [attr.cy]="d.y" r="16" />
+    <circle class="dot" [attr.cx]="d.x" [attr.cy]="d.y" r="8" />
+    @if (p) {
+      <text class="dot-label" [attr.x]="d.labelX" [attr.y]="d.y - 12" [attr.text-anchor]="d.anchor">
+        {{ p.label }}
+      </text>
+    }
+  </svg>
+  <figcaption class="legend" aria-hidden="true">
+    <span><i class="swatch curve-swatch"></i>người khỏe nằm trên đường cong</span>
+    <span><i class="ico fail-ico"></i>dưới đường cong: tụy không bù kịp</span>
+  </figcaption>
+</figure>
+
+<dl class="meters">
+  @for (m of meters(); track m.id) {
+    <div class="meter" [attr.data-id]="m.id">
+      <dt>{{ m.label }}</dt>
+      <dd>
+        <span class="bar"
+          ><span class="fill" [style.transform]="'scaleX(' + m.value + ')'"></span
+        ></span>
+      </dd>
+    </div>
+  }
+</dl>

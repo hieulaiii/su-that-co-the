@@ -48,25 +48,32 @@
     <!-- các lịch khác, mờ phía sau -->
     @if (compare()) {
       @for (o of others(); track o.id) {
-        <path class="other" [attr.d]="o.path" />
+        <path
+          class="other"
+          animate.enter="enter-rise"
+          animate.leave="leave-pop"
+          [attr.d]="o.path"
+        />
       }
     }
 
     @for (m of meals(); track m.hour) {
-      <line
-        class="meal"
-        [attr.x1]="m.x"
-        [attr.x2]="m.x"
-        [attr.y1]="plot.top - 4"
-        [attr.y2]="plot.bottom"
-      />
-      <text class="meal-label" [attr.x]="m.x" [attr.y]="plot.top - 10" text-anchor="middle">
-        Ăn {{ m.label }}
-      </text>
+      <g class="meal-mark" animate.enter="enter-rise" animate.leave="leave-pop">
+        <line
+          class="meal"
+          [attr.x1]="m.x"
+          [attr.x2]="m.x"
+          [attr.y1]="plot.top - 4"
+          [attr.y2]="plot.bottom"
+        />
+        <text class="meal-label" [attr.x]="m.x" [attr.y]="plot.top - 10" text-anchor="middle">
+          Ăn {{ m.label }}
+        </text>
+      </g>
     }
 
     <path class="area" [attr.d]="curve().area" />
-    <path class="line" [attr.d]="curve().line" />
+    <path class="line" pathLength="1" [attr.d]="curve().line" />
   </svg>
   <figcaption class="caption">{{ config().caption }}</figcaption>
 </figure>

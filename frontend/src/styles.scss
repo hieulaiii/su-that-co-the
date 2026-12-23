@@ -84,3 +84,56 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/*
+ * Lớp hoạt ảnh dùng chung cho `animate.enter` / `animate.leave` của Angular.
+ * Đặt ở global vì Angular gắn tên lớp vào phần tử lúc chạy; mọi component dùng chung một "ngôn ngữ
+ * chuyển động": xuất hiện thì nảy nhẹ (pop) hoặc trượt vào (rise, drop), biến mất thì co lại nhanh.
+ * Quy tắc: vào chậm hơn ra (người dùng cần thấy cái mới, không cần nhìn cái cũ đi).
+ * Người dùng chọn giảm chuyển động: không có hoạt ảnh nào, phần tử hiện và mất ngay.
+ */
+.enter-pop,
+.leave-pop,
+.enter-drop,
+.enter-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter-pop {
+    animation: motion-pop-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .enter-drop {
+    animation: motion-drop-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .enter-rise {
+    animation: motion-rise-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .leave-pop {
+    animation: motion-pop-out 200ms ease-in both;
+  }
+}
+@keyframes motion-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes motion-drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -46px;
+  }
+}
+@keyframes motion-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes motion-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.3;
+  }
+}

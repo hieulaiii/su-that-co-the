@@ -51,13 +51,18 @@
         }
       </ol>
 
-      @if (step(); as s) {
-        <div class="step" aria-live="polite">
-          <p class="counter">Chặng {{ stepper.index() + 1 }} / {{ t.steps.length }}</p>
-          <h3>{{ s.title }}</h3>
-          <p>{{ s.text }}</p>
-        </div>
-      }
+      <!-- vùng aria-live đứng yên; khối bên trong được tạo lại mỗi chặng để animate.enter chạy lại -->
+      <div aria-live="polite">
+        @if (step(); as s) {
+          @for (cur of [s]; track cur) {
+            <div class="step" animate.enter="enter-rise">
+              <p class="counter">Chặng {{ stepper.index() + 1 }} / {{ t.steps.length }}</p>
+              <h3>{{ cur.title }}</h3>
+              <p>{{ cur.text }}</p>
+            </div>
+          }
+        }
+      </div>
 
       <div class="nav">
         <button type="button" class="ghost" [disabled]="stepper.isFirst()" (click)="stepper.prev()">

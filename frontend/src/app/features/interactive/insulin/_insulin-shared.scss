@@ -1,0 +1,95 @@
+/* Dùng chung cho các phần của bài insulin. Chỉ là quy tắc hình khối; biến màu do khung cha (:host của insulin-map) định nghĩa và được kế thừa. */
+/* ---------- khung chung ---------- */
+.panel {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  container-type: inline-size;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+}
+.axis {
+  stroke: var(--bench-line);
+}
+.grid {
+  stroke: var(--bench-grid-major);
+}
+.axis-label,
+.tick {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+.panel-title {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legend,
+.meal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend span,
+.meal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ico {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+.key-ico {
+  background: var(--insulin);
+}
+.sugar-ico {
+  background: var(--glucose);
+}
+.rec-ico {
+  border-radius: 0;
+  width: 0.7rem;
+  height: 0.5rem;
+  background: none;
+  border: solid var(--ink-soft);
+  border-width: 0 2px 2px;
+}
+.signal-ico {
+  border-radius: 0;
+  height: 0;
+  border-top: 3px dashed var(--insulin);
+}
+.glut-ico {
+  border-radius: 3px;
+  width: 0.55rem;
+  height: 0.8rem;
+  background: var(--glass);
+}
+.block-ico {
+  background: var(--fat);
+}
+.fail-ico {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--zone-fail) 45%, var(--bench));
+}
+.swatch {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0;
+  border-top: 3px solid var(--ink);
+}
+.swatch.curve-swatch {
+  border-top-color: var(--zone-ok);
+}

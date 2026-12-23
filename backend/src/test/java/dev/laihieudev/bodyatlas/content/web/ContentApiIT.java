@@ -67,7 +67,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions").exchange();
 
             assertThat(response).hasStatusOk();
-            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(15);
+            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(16);
             assertThat(response).bodyJson().extractingPath("$.items[0].slug").isEqualTo(LESSON);
             assertThat(response).bodyJson().extractingPath("$.items[0].status").isEqualTo("published");
             assertThat(response)
@@ -85,8 +85,12 @@ class ContentApiIT {
                     .extractingPath("$.items[2].slug")
                     .isEqualTo("luc-nao-co-the-dot-duong-luc-nao-dot-mo");
             assertThat(response).bodyJson().extractingPath("$.items[3].slug").isEqualTo("vi-sao-con-doi-den-dung-gio");
-            assertThat(response).bodyJson().extractingPath("$.items[4].status").isEqualTo("planned");
-            assertThat(response).bodyJson().extractingPath("$.items[4].teaser").isNull();
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[4].slug")
+                    .isEqualTo("vi-sao-nguoi-beo-lan-nguoi-gay-deu-bi-tieu-duong");
+            assertThat(response).bodyJson().extractingPath("$.items[5].status").isEqualTo("planned");
+            assertThat(response).bodyJson().extractingPath("$.items[5].teaser").isNull();
         }
 
         @Test
@@ -104,7 +108,8 @@ class ContentApiIT {
                             "vi-sao-an-no-buon-ngu",
                             "vi-sao-chat-beo-khong-ve-gan-ngay",
                             "luc-nao-co-the-dot-duong-luc-nao-dot-mo",
-                            "vi-sao-con-doi-den-dung-gio");
+                            "vi-sao-con-doi-den-dung-gio",
+                            "vi-sao-nguoi-beo-lan-nguoi-gay-deu-bi-tieu-duong");
         }
 
         @Test
@@ -112,7 +117,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions?size=5&page=2").exchange();
 
             assertThat(response).bodyJson().extractingPath("$.items").asArray().hasSize(5);
-            assertThat(response).bodyJson().extractingPath("$.totalPages").isEqualTo(3);
+            assertThat(response).bodyJson().extractingPath("$.totalPages").isEqualTo(4);
             assertThat(response).bodyJson().extractingPath("$.page").isEqualTo(2);
         }
 

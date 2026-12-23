@@ -1,0 +1,181 @@
+@let m = mech();
+<figure class="panel mech-panel">
+  <svg class="bench" viewBox="0 0 680 400" role="img" [attr.aria-label]="mechSummary()">
+    <text class="mech-label" x="20" y="30">Máu</text>
+    <g class="pancreas">
+      <rect x="20" y="150" width="110" height="64" rx="28" />
+      <text class="mech-label strong" x="75" y="187" text-anchor="middle">Tụy</text>
+    </g>
+    <path
+      class="insulin-flow"
+      [class.idle]="!m.keys"
+      [style.stroke-width]="1 + m.keys"
+      d="M 130 172 C 160 150, 170 110, 196 92"
+    />
+
+    <rect class="cell-body" x="160" y="118" width="500" height="266" rx="28" />
+    <text class="mech-label" x="182" y="370">Tế bào cơ</text>
+
+    @for (sig of MECH.signals; track $index) {
+      <path class="signal" [attr.d]="sig.d" [style.opacity]="m.signalOpacity" />
+    }
+    @for (b of m.blockList; track $index) {
+      <g class="block" animate.enter="enter-pop" animate.leave="leave-pop">
+        <circle [attr.cx]="b.x" [attr.cy]="b.y" r="13" />
+        <path
+          [attr.d]="
+            'M ' +
+            (b.x - 6) +
+            ' ' +
+            (b.y - 6) +
+            ' l 12 12 M ' +
+            (b.x + 6) +
+            ' ' +
+            (b.y - 6) +
+            ' l -12 12'
+          "
+        />
+      </g>
+    }
+
+    <path class="exercise-flow" [class.on]="exercising()" [attr.d]="MECH.exercise" />
+    <g class="fibers" [class.on]="exercising()">
+      <path d="M 560 340 h 80 M 560 352 h 80 M 560 364 h 80" />
+      <text class="mech-label" x="600" y="330" text-anchor="middle">co cơ</text>
+    </g>
+
+    <rect class="store" x="330" y="284" width="140" height="70" rx="12" />
+    <text class="mech-label" x="400" y="374" text-anchor="middle">kho GLUT4</text>
+
+    @for (r of MECH.receptors; track r) {
+      <path
+        class="receptor"
+        [attr.d]="
+          'M ' +
+          r +
+          ' ' +
+          (MECH.membraneY + 4) +
+          ' v -12 M ' +
+          (r - 8) +
+          ' ' +
+          (MECH.membraneY - 18) +
+          ' L ' +
+          r +
+          ' ' +
+          (MECH.membraneY - 8) +
+          ' L ' +
+          (r + 8) +
+          ' ' +
+          (MECH.membraneY - 18)
+        "
+      />
+    }
+
+    @for (cap of m.capsules; track cap.i) {
+      <rect
+        class="glut4"
+        [attr.data-via]="cap.via"
+        [attr.x]="cap.x - 8"
+        [attr.y]="cap.y - 11"
+        width="16"
+        height="22"
+        rx="6"
+        [style.transform]="cap.shift"
+        [style.transition-delay]="cap.i * 70 + 'ms'"
+      />
+    }
+
+    @for (k of m.keyList; track $index) {
+      <g
+        class="key"
+        animate.enter="enter-drop"
+        animate.leave="leave-pop"
+        [attr.transform]="'translate(' + k.x + ' ' + k.y + ')'"
+      >
+        <circle r="7" />
+        <line x1="0" y1="7" x2="0" y2="16" />
+      </g>
+    }
+    @for (g of m.bloodList; track $index) {
+      <circle
+        class="sugar"
+        animate.enter="enter-pop"
+        animate.leave="leave-pop"
+        [attr.cx]="g.x"
+        [attr.cy]="g.y"
+        r="7"
+      />
+    }
+    @for (g of m.insideList; track $index) {
+      <circle
+        class="sugar"
+        animate.enter="enter-drop"
+        animate.leave="leave-pop"
+        [attr.cx]="g.x"
+        [attr.cy]="g.y"
+        r="7"
+      />
+    }
+  </svg>
+  <figcaption class="legend" aria-hidden="true">
+    <span><i class="ico sugar-ico"></i>đường</span>
+    <span><i class="ico key-ico"></i>insulin</span>
+    <span><i class="ico rec-ico"></i>thụ thể</span>
+    <span><i class="ico signal-ico"></i>tín hiệu</span>
+    <span><i class="ico glut-ico"></i>GLUT4 (cửa cho đường)</span>
+    <span><i class="ico block-ico"></i>mỡ chặn tín hiệu</span>
+  </figcaption>
+</figure>
+
+<!-- 2. Phép nhân -->
+@let e = equation();
+<div class="equation" aria-live="polite">
+  <div class="term">
+    <span class="term-label">Tụy gửi insulin</span>
+    <span class="pips">
+      @for (on of e.keys; track $index) {
+        <i class="pip-key" [class.on]="on"></i>
+      }
+    </span>
+  </div>
+  <span class="op" aria-hidden="true">×</span>
+  <div class="term">
+    <span class="term-label">Tín hiệu tới kho (độ nhạy)</span>
+    <span class="pips">
+      @for (on of e.signal; track $index) {
+        <i class="pip-signal" [class.on]="on"></i>
+      }
+    </span>
+  </div>
+  @if (exercising()) {
+    <span class="op" aria-hidden="true">+</span>
+    <div class="term" animate.enter="enter-pop">
+      <span class="term-label">Co cơ</span>
+      <span class="pips"
+        ><i class="pip-door" data-via="exercise"></i><i class="pip-door" data-via="exercise"></i
+        ><i class="pip-door" data-via="exercise"></i
+      ></span>
+    </div>
+  }
+  <span class="op" aria-hidden="true">=</span>
+  <div class="term result" [class.short]="!e.enough">
+    <span class="term-label">GLUT4 lên màng (cần {{ needed }})</span>
+    <span class="pips">
+      @for (d of e.doors; track $index) {
+        <i class="pip-door" [attr.data-via]="d"></i>
+      }
+    </span>
+  </div>
+</div>
+
+<div class="controls">
+  <button
+    type="button"
+    class="exercise-toggle"
+    [attr.aria-pressed]="exercising()"
+    (click)="exercising.set(!exercising())"
+  >
+    <span class="switch" aria-hidden="true"></span>
+    Đang vận động
+  </button>
+</div>
