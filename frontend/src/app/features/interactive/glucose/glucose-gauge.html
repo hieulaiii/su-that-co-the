@@ -1,0 +1,244 @@
+@let e = effects();
+@let pic = picture();
+@let r = readout();
+
+<div class="picker" role="radiogroup" aria-label="Thử một tình huống">
+  @for (option of config().presets; track option.id) {
+    <button
+      type="button"
+      role="radio"
+      class="option"
+      [attr.data-id]="option.id"
+      [attr.aria-checked]="option.id === presetId()"
+      [attr.tabindex]="option.id === (presetId() ?? config().presets[0].id) ? 0 : -1"
+      (click)="choose(option.id)"
+      (keydown)="onKey($event)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<figure class="panel">
+  <svg class="bench" viewBox="0 0 680 430" role="img" [attr.aria-label]="summary()">
+    <!-- Não -->
+    <g class="station brain" [class.alert]="e.brainShort">
+      <ellipse class="organ" cx="110" cy="74" rx="76" ry="50" />
+      <path
+        class="brain-fold"
+        d="M 70 60 q 20 -18 40 0 q 20 18 40 0 M 64 88 q 24 14 48 0 q 22 -14 44 0"
+      />
+      <text class="label" x="110" y="20" text-anchor="middle">Não</text>
+      <rect class="bar-bg" x="50" y="136" width="120" height="9" rx="4.5" />
+      <rect
+        class="bar brain-bar"
+        x="50"
+        y="136"
+        height="9"
+        rx="4.5"
+        [attr.width]="pic.brainWidth"
+      />
+    </g>
+    <line class="feed" [class.on]="!e.brainShort" x1="110" y1="174" x2="110" y2="150" />
+
+    <!-- Thận và nước tiểu -->
+    <g class="station kidney" [class.alert]="e.waterLoss">
+      <path
+        class="organ"
+        d="M 520 30 c -40 0 -60 34 -52 66 c 8 30 40 38 58 22 c 10 -9 6 -24 -4 -30 c -10 -6 -10 -20 0 -26 c 14 -8 18 -32 -2 -32 z"
+      />
+      <text class="label" x="500" y="20" text-anchor="middle">Thận</text>
+      <path class="drip-path" d="M 540 74 C 566 74, 580 80, 596 96" />
+      <rect class="cup" x="596" y="82" width="52" height="64" rx="8" />
+      <rect
+        class="urine"
+        x="598"
+        width="48"
+        rx="6"
+        [attr.y]="144 - pic.urineLevel"
+        [attr.height]="pic.urineLevel"
+      />
+      <text class="small" x="622" y="166" text-anchor="middle">nước tiểu</text>
+      @for (u of pic.urine; track $index) {
+        <circle
+          class="sugar"
+          animate.enter="enter-drop"
+          animate.leave="leave-pop"
+          [attr.cx]="u.x"
+          [attr.cy]="u.y"
+          r="5"
+        />
+      }
+      @if (e.waterLoss) {
+        <g class="drops" animate.enter="enter-pop" animate.leave="leave-pop">
+          <circle class="water" cx="558" cy="77" r="4" />
+          <circle class="water d2" cx="574" cy="82" r="4" />
+          <circle class="sugar d3" cx="586" cy="88" r="4" />
+        </g>
+      }
+    </g>
+    <line class="feed" [class.on]="true" x1="500" y1="174" x2="500" y2="130" />
+
+    <!-- Mạch máu -->
+    <text class="label" x="300" y="166" text-anchor="middle">Mạch máu</text>
+    <rect class="vessel" x="0" y="176" width="680" height="72" />
+    @for (s of pic.sugar; track $index) {
+      <circle
+        class="sugar flow"
+        animate.enter="enter-pop"
+        animate.leave="leave-pop"
+        [attr.cx]="s.x"
+        [attr.cy]="s.y"
+        r="5"
+        [style.animation-delay]="'-' + s.delay + 's'"
+      />
+    }
+    @for (b of RBC; track b.x) {
+      <ellipse class="rbc" [attr.cx]="b.x" [attr.cy]="b.y" rx="15" ry="9" />
+    }
+
+    <!-- Tế bào cơ, mỡ -->
+    <g class="station cell" [class.alert]="e.starving">
+      <rect class="organ" x="24" y="276" width="290" height="140" rx="24" />
+      <text class="label" x="40" y="404">Tế bào cơ, mỡ</text>
+      <g class="door" [class.closed]="e.starving">
+        <rect class="door-frame" x="146" y="268" width="40" height="16" rx="4" />
+        <rect class="door-gap" x="156" y="271" width="20" height="10" />
+      </g>
+      <line
+        class="feed"
+        [class.on]="!e.starving && !e.brainShort"
+        x1="166"
+        y1="250"
+        x2="166"
+        y2="266"
+      />
+      @if (e.starving) {
+        <path class="cross" d="M 156 260 l 20 20 M 176 260 l -20 20" animate.enter="enter-pop" />
+      }
+      <text class="small" x="44" y="336">nhiên liệu</text>
+      <rect class="bar-bg" x="44" y="346" width="140" height="9" rx="4.5" />
+      <rect class="bar cell-bar" x="44" y="346" height="9" rx="4.5" [attr.width]="pic.cellWidth" />
+      <circle class="fat" cx="256" cy="350" r="26" />
+      <text class="small" x="256" y="392" text-anchor="middle">mỡ</text>
+      @if (e.ketones) {
+        @for (k of KETONES; track $index) {
+          <circle
+            class="ketone"
+            [attr.cx]="k.x"
+            cy="318"
+            r="5"
+            [style.animation-delay]="k.delay + 's'"
+          />
+        }
+      }
+    </g>
+
+    <!-- Hồng cầu và HbA1c -->
+    <g class="station a1c" [class.alert]="e.glycation">
+      <ellipse class="rbc big" cx="446" cy="336" rx="58" ry="36" />
+      @for (s of pic.stickers; track $index) {
+        <circle
+          class="sticker"
+          animate.enter="enter-pop"
+          animate.leave="leave-pop"
+          [attr.cx]="s.x"
+          [attr.cy]="s.y"
+          r="6"
+        />
+      }
+      <text class="label" x="530" y="318">HbA1c</text>
+      <text class="value" x="530" y="348">{{ r.a1c ? '≈ ' + r.a1c + '%' : 'chưa đổi' }}</text>
+      <text class="small" x="476" y="402" text-anchor="middle">
+        {{ r.a1c ? 'tích luỹ 2-3 tháng' : 'vài giờ chưa đủ' }}
+      </text>
+    </g>
+  </svg>
+</figure>
+
+<div class="controls">
+  <div class="readout" aria-live="polite">
+    <span class="readout-label">
+      {{ duration() === 'months' ? 'Đường huyết trung bình nhiều tháng' : 'Đường huyết lúc này' }}
+    </span>
+    <span class="readout-value">{{ r.mmol }} mmol/L</span>
+    <span class="readout-mg">({{ r.mg }} mg/dL)</span>
+    <span class="readout-zone">{{ zoneText[e.zone] }}</span>
+  </div>
+
+  <div class="slider">
+    <input
+      type="range"
+      [min]="config().min"
+      [max]="config().max"
+      step="0.1"
+      [value]="mmol()"
+      [style.--track]="track()"
+      [attr.aria-label]="'Đường huyết, mmol/L'"
+      [attr.aria-valuetext]="r.mmol + ' mmol/L, ' + r.mg + ' mg/dL, ' + zoneText[e.zone]"
+      (input)="slide($event)"
+    />
+    <div class="ticks" aria-hidden="true">
+      @for (t of ticks(); track t.mmol) {
+        <span class="tick" [style.left.%]="t.left">
+          <b>{{ t.mmol }}</b>
+          <small>{{ t.mg }}</small>
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="toggles">
+    <div class="segmented" role="group" aria-label="Kéo dài bao lâu">
+      <span class="seg-label">Kéo dài</span>
+      <button
+        type="button"
+        [attr.aria-pressed]="duration() === 'hours'"
+        (click)="setDuration('hours')"
+      >
+        Vài giờ
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="duration() === 'months'"
+        (click)="setDuration('months')"
+      >
+        Nhiều tháng
+      </button>
+    </div>
+    <div class="segmented" role="group" aria-label="Insulin">
+      <span class="seg-label">Insulin</span>
+      <button
+        type="button"
+        [attr.aria-pressed]="insulin() === 'enough'"
+        (click)="setInsulin('enough')"
+      >
+        Đủ
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="insulin() === 'lacking'"
+        (click)="setInsulin('lacking')"
+      >
+        Thiếu
+      </button>
+    </div>
+  </div>
+</div>
+
+<ul class="cards">
+  @for (c of cards(); track c.id) {
+    <li class="card" [attr.data-id]="c.id" [class.on]="c.on">
+      <span class="card-state">{{ c.on ? 'Đang xảy ra' : 'Không xảy ra' }}</span>
+      <strong>{{ c.title }}</strong>
+      <p>{{ c.text }}</p>
+    </li>
+  }
+</ul>
+
+@if (preset(); as p) {
+  @for (cur of [p]; track cur.id) {
+    <p class="note" animate.enter="enter-rise">{{ cur.note }}</p>
+  }
+}
+<p class="caption">{{ config().caption }}</p>
