@@ -1,0 +1,493 @@
+/* Màu nhất quán với các bài năng lượng: đường = hổ phách, mỡ = xanh ngọc, nước = xanh dương nhạt. */
+:host {
+  --glucose: #f2b544;
+  --fat: #8fd3c5;
+  --water: var(--glass);
+  --ketone: #ef8a6b;
+  --z-hypo-severe: #c94f4a;
+  --z-hypo: #e8955a;
+  --z-normal: #5fbf8a;
+  --z-elevated: #d9c35a;
+  --z-spill: #b35a8c;
+  --zone: var(--z-normal);
+  display: grid;
+  gap: 1rem;
+}
+:host([data-zone='hypo-severe']) {
+  --zone: var(--z-hypo-severe);
+}
+:host([data-zone='hypo']) {
+  --zone: var(--z-hypo);
+}
+:host([data-zone='elevated']) {
+  --zone: var(--z-elevated);
+}
+:host([data-zone='spill']) {
+  --zone: var(--z-spill);
+}
+
+/* ---------- tình huống ---------- */
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+.option {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.option:hover {
+  border-color: var(--accent);
+}
+.option[aria-checked='true'] {
+  border-color: var(--bench);
+  background: var(--bench);
+  color: #fff;
+}
+.option:focus-visible,
+.segmented button:focus-visible,
+input[type='range']:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- hình ---------- */
+.panel {
+  margin: 0;
+  container-type: inline-size;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+}
+.label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+}
+.small {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+.value {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 22px;
+  font-weight: 700;
+}
+.organ {
+  fill: var(--bench-tissue);
+  stroke: var(--bench-line);
+  stroke-width: 2;
+  transition: stroke 400ms ease;
+}
+.station.alert .organ {
+  stroke: var(--zone);
+  stroke-width: 3;
+}
+.brain-fold {
+  fill: none;
+  stroke: var(--bench-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.bar-bg {
+  fill: var(--bench-grid-major);
+}
+.bar {
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brain-bar,
+.cell-bar {
+  fill: var(--glucose);
+}
+.brain.alert .brain-bar {
+  fill: var(--z-hypo-severe);
+}
+.cell.alert .cell-bar {
+  fill: var(--ketone);
+}
+.feed {
+  stroke: var(--bench-line);
+  stroke-width: 3;
+  stroke-dasharray: 3 6;
+  opacity: 0.35;
+}
+.feed.on {
+  stroke: var(--glucose);
+  opacity: 0.9;
+}
+.vessel {
+  fill: color-mix(in srgb, var(--retina) 16%, var(--bench));
+  stroke: color-mix(in srgb, var(--retina) 45%, var(--bench));
+}
+.sugar {
+  fill: var(--glucose);
+}
+.rbc {
+  fill: color-mix(in srgb, var(--retina) 70%, var(--bench));
+  stroke: var(--retina);
+}
+.rbc.big {
+  stroke-width: 2;
+}
+.sticker {
+  fill: var(--glucose);
+  stroke: var(--bench);
+  stroke-width: 2;
+}
+.drip-path {
+  fill: none;
+  stroke: var(--bench-line);
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+.cup {
+  fill: none;
+  stroke: var(--bench-label-muted);
+  stroke-width: 2;
+}
+.urine {
+  fill: color-mix(in srgb, var(--z-elevated) 35%, var(--bench));
+  transition:
+    y 600ms ease,
+    height 600ms ease;
+}
+.water {
+  fill: var(--water);
+}
+.door-frame {
+  fill: var(--bench);
+  stroke: var(--bench-line);
+}
+.door-gap {
+  fill: var(--glucose);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms ease;
+}
+.door.closed .door-gap {
+  transform: scaleX(0);
+}
+.cross {
+  fill: none;
+  stroke: var(--z-hypo-severe);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.fat {
+  fill: color-mix(in srgb, var(--fat) 60%, var(--bench));
+  stroke: var(--fat);
+}
+.ketone {
+  fill: var(--ketone);
+}
+@container (max-width: 520px) {
+  .label {
+    font-size: 30px;
+  }
+  .small {
+    font-size: 25px;
+  }
+  .value {
+    font-size: 34px;
+  }
+}
+
+/* ---------- điều khiển ---------- */
+.controls {
+  display: grid;
+  gap: 0.8rem;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+.readout-label {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.readout-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.readout-mg {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.readout-zone {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--zone) 22%, transparent);
+  border: 1px solid var(--zone);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background 300ms ease,
+    border-color 300ms ease;
+}
+.slider {
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+/* Hai vạch 3,0 và 3,9 nằm sát nhau: vạch đầu xuống hàng dưới để chữ không chồng */
+.tick:first-child {
+  top: -0.35rem;
+}
+.tick:first-child::before {
+  height: 2.6rem;
+}
+.slider:has(.tick:first-child) {
+  padding-bottom: 4.2rem;
+}
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.9rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--track);
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--zone);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+  transition: border-color 300ms ease;
+}
+input[type='range']::-moz-range-thumb {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--zone);
+}
+.ticks {
+  position: absolute;
+  inset: 1.2rem 0 0;
+}
+.tick {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  line-height: 1.15;
+  color: var(--ink-soft);
+}
+.tick::before {
+  content: '';
+  width: 1px;
+  height: 0.35rem;
+  background: var(--rule-strong);
+}
+.tick b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+}
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.seg-label {
+  margin-right: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.segmented button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.segmented button[aria-pressed='true'] {
+  border-color: var(--bench);
+  background: var(--bench);
+  color: #fff;
+}
+
+/* ---------- bốn hệ luỵ ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  opacity: 0.55;
+  transition:
+    opacity 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease;
+}
+.card.on {
+  opacity: 1;
+  border-color: var(--zone);
+  transform: translateY(-2px);
+}
+.card strong {
+  font-size: 0.98rem;
+}
+.card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.card-state {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.card.on .card-state {
+  color: var(--ink);
+  font-weight: 600;
+}
+.note {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  line-height: 1.6;
+}
+.caption {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- chuyển động ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sugar.flow {
+    animation: stream 3s linear infinite;
+  }
+  .rbc:not(.big) {
+    animation: stream-slow 6s ease-in-out infinite alternate;
+  }
+  .feed.on {
+    animation: dash 900ms linear infinite;
+  }
+  .drops circle {
+    animation: drip 1.4s ease-in infinite;
+  }
+  .drops .d2 {
+    animation-delay: 0.45s;
+  }
+  .drops .d3 {
+    animation-delay: 0.9s;
+  }
+  .ketone {
+    animation: rise 2.2s ease-out infinite;
+  }
+  .brain.alert .organ {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .urine,
+  .door-gap,
+  .card,
+  .option {
+    transition: none;
+  }
+}
+@keyframes stream {
+  from {
+    translate: -24px 0;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    translate: 24px 0;
+    opacity: 0;
+  }
+}
+@keyframes stream-slow {
+  to {
+    translate: 18px 0;
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+@keyframes drip {
+  from {
+    translate: -20px -6px;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    translate: 20px 14px;
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 -96px;
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    stroke-opacity: 0.3;
+  }
+}

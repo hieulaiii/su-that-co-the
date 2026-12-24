@@ -259,9 +259,56 @@ export interface InsulinMapConfig {
   readonly caption: string;
 }
 
+// ---------- Thang đường huyết (glucose-gauge, từ M6) ----------
+
+export interface GlucosePreset {
+  readonly id: string;
+  readonly label: string;
+  /** Đường huyết, mmol/L (chế độ "nhiều tháng": mức trung bình) */
+  readonly mmol: number;
+  readonly duration: 'hours' | 'months';
+  readonly insulin: 'enough' | 'lacking';
+  readonly note: string;
+}
+
+export interface GlucoseGaugeConfig {
+  readonly type: 'glucose-gauge';
+  readonly title: string;
+  /** Hai đầu thanh trượt, mmol/L */
+  readonly min: number;
+  readonly max: number;
+  /** Ngưỡng có nguồn (mmol/L): hạ đường huyết mức 2 và 1, giới hạn đói bình thường, ngưỡng thận */
+  readonly thresholds: {
+    readonly hypoSevere: number;
+    readonly hypo: number;
+    readonly normalTop: number;
+    readonly renal: number;
+  };
+  /** Cùng các ngưỡng đó viết theo mg/dL như nguồn công bố (đổi máy móc 5,6 × 18 sẽ ra 101, không phải 100) */
+  readonly thresholdsMg: {
+    readonly hypoSevere: number;
+    readonly hypo: number;
+    readonly normalTop: number;
+    readonly renal: number;
+  };
+  readonly presets: readonly GlucosePreset[];
+  /** Chữ cho bốn hệ luỵ (thẻ bên dưới hình), sáng lên khi đang xảy ra */
+  readonly cards: Readonly<
+    Record<GlucoseEffectId, { readonly title: string; readonly text: string }>
+  >;
+  readonly caption: string;
+}
+
+export type GlucoseEffectId = 'water' | 'glycation' | 'starving' | 'brain';
+
 /** Union phân biệt theo `type`: TypeScript tự thu hẹp kiểu trong @switch / if. */
 export type InteractiveConfig =
-  SliderModelConfig | RouteStepperConfig | StatePanelConfig | RhythmChartConfig | InsulinMapConfig;
+  | SliderModelConfig
+  | RouteStepperConfig
+  | StatePanelConfig
+  | RhythmChartConfig
+  | InsulinMapConfig
+  | GlucoseGaugeConfig;
 
 // ---------- Bài học ----------
 
