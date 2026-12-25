@@ -13,7 +13,8 @@ Nhánh: `feat/m7-nhin-an` (chưa commit), tạo từ `feat/m6-duong-huyet-cao`. 
 4. `fasting/fasting-facts.*`: thẻ điều đã biết (ý chính + độ mạnh bằng chứng), sáng theo giờ.
 5. `fasting/meal-day.*`: bốn lịch ăn, dải 24 giờ, đường insulin biến hình, bốn con số.
 6. `fasting/fasting-explorer.ts`: ghép ba phần, giữ giờ dùng chung.
-7. `backend/.../V11__bai_nhin_an.sql`: nội dung (9 mục), cấu hình hình, 24 nguồn, 4 câu quiz.
+7. `backend/.../V11__bai_nhin_an.sql`: nội dung (9 mục), cấu hình hình, 6 nguồn chính (nghiên cứu phụ
+   ghi tên tác giả và năm trong câu), 4 câu quiz.
 8. `ContentApiIT` (sửa tại chỗ trên máy bạn): 18 bài, bài mới ở vị trí 7.
 
 ## Nội dung chính và chỗ dễ hiểu sai

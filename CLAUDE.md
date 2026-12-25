@@ -5,6 +5,9 @@
 - Mỗi thay đổi đi kèm test. Chạy test và build trước khi báo xong.
 - Không dùng eval. Không commit secret. Dữ liệu mẫu phải là dữ liệu giả.
 - Nội dung y khoa: không tự bịa số liệu. Chỗ nào chưa có nguồn thì ghi TODO(nguồn), không tự điền.
+- Nguồn mỗi bài: khoảng 5 nguồn chính, chọn nguồn lớn nhất (cơ quan y tế, sách giáo khoa, hướng dẫn của
+  hội chuyên ngành, tạp chí lớn). Nghiên cứu phụ không đưa vào danh sách link, ghi tên tác giả và năm
+  ngay trong câu (ví dụ "Webber 1994") để vẫn tra lại được.
 - Giải thích ngắn gọn quyết định thiết kế quan trọng vào docs/adr/ để tôi học.
 
 ## Backend (Java 21, Spring Boot 4.2) — xem docs/adr/0002

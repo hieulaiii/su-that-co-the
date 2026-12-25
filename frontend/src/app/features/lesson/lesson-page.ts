@@ -11,6 +11,7 @@ import { RhythmChart } from '../interactive/rhythm/rhythm-chart';
 import { InsulinMap } from '../interactive/insulin/insulin-map';
 import { GlucoseGauge } from '../interactive/glucose/glucose-gauge';
 import { FastingExplorer } from '../interactive/fasting/fasting-explorer';
+import { StomachWall } from '../interactive/stomach/stomach-wall';
 import { SliderModel } from '../interactive/slider-model';
 import { Quiz } from './quiz';
 
@@ -26,6 +27,7 @@ import { Quiz } from './quiz';
     InsulinMap,
     GlucoseGauge,
     FastingExplorer,
+    StomachWall,
     Quiz,
   ],
   templateUrl: './lesson-page.html',

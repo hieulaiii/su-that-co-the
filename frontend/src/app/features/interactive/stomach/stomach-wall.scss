@@ -1,0 +1,257 @@
+/* Axit = cam san hô (như ketone ở bài trước), lớp nhày = xanh ngọc, tế bào phủ = hồng, H. pylori = xanh lá. */
+:host {
+  --c-acid: #ef8a6b;
+  --c-mucus: #8fd3c5;
+  --c-cell: #d9a0a0;
+  --c-hp: #b7d97a;
+  display: grid;
+  gap: 1rem;
+}
+
+.controls {
+  display: grid;
+  gap: 0.7rem;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  width: 100%;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+legend small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.seg {
+  position: relative;
+  cursor: pointer;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg span {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.seg input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.seg input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.how {
+  width: 100%;
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.panel {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  container-type: inline-size;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+}
+.label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.label.strong {
+  font-weight: 700;
+  fill: var(--c-acid);
+}
+.label.small {
+  font-size: 13px;
+}
+.label.muted {
+  fill: var(--bench-label-muted);
+}
+.label.dark {
+  fill: var(--bench);
+  font-weight: 600;
+}
+.drop {
+  fill: var(--c-acid);
+}
+.food {
+  fill: #c9a46b;
+  opacity: 0.85;
+}
+.antacid {
+  fill: #f4f4f0;
+}
+.mucus {
+  fill: var(--c-mucus);
+  opacity: 0.75;
+  transition:
+    y 300ms ease-out,
+    height 300ms ease-out;
+}
+.hp {
+  fill: var(--c-hp);
+  stroke: #3d5a1e;
+  stroke-width: 1;
+  transition: opacity 400ms ease;
+}
+.hp.dying {
+  opacity: 0.3;
+}
+.tissue {
+  fill: var(--bench-tissue);
+}
+.cell {
+  fill: var(--c-cell);
+}
+.ulcer {
+  fill: #6b2626;
+}
+.ulcer.sore {
+  fill: var(--retina);
+}
+.acid-flow {
+  stroke: var(--c-acid);
+  stroke-linecap: round;
+  opacity: 0.85;
+  transition: stroke-width 300ms ease-out;
+}
+.acid-head {
+  fill: var(--c-acid);
+}
+.parietal {
+  fill: #b9a6f0;
+}
+.pump {
+  fill: var(--bench);
+  stroke: #b9a6f0;
+  stroke-width: 2;
+}
+.lock line {
+  stroke: var(--bench-label);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0;
+}
+.meter dt {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.meter dd {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0;
+}
+.bar {
+  flex: 1;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--c);
+  transition: transform 300ms ease-out;
+}
+.meter[data-id='output'],
+.meter[data-id='lumen'] {
+  --c: var(--c-acid);
+}
+.meter[data-id='barrier'] {
+  --c: var(--c-mucus);
+}
+.meter strong {
+  min-width: 5.5rem;
+  font-size: 0.9rem;
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.6rem;
+}
+.verdict {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.verdict.alert {
+  border-color: var(--warn);
+  background: var(--warn-wash);
+}
+.verdict h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.verdict h5 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+.verdict p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+figcaption {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@container (max-width: 520px) {
+  .label {
+    font-size: 28px;
+  }
+  .label.small {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mucus,
+  .hp,
+  .acid-flow,
+  .fill,
+  .seg span {
+    transition: none;
+  }
+}

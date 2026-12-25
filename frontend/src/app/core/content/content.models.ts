@@ -388,7 +388,8 @@ export type InteractiveConfig =
   | RhythmChartConfig
   | InsulinMapConfig
   | GlucoseGaugeConfig
-  | FastingExplorerConfig;
+  | FastingExplorerConfig
+  | StomachWallConfig;
 
 // ---------- Bài học ----------
 
@@ -452,4 +453,50 @@ export interface Lesson {
   readonly sections: readonly LessonSection[];
   readonly sources: readonly Source[];
   readonly quiz: readonly QuizQuestion[];
+}
+
+/** Mức axit tương đối (0..1): lượng tiết ra và độ chua trong lòng dạ dày */
+export interface AcidLevel {
+  readonly output: number;
+  readonly lumen: number;
+}
+
+export type StomachCauseId = 'hp' | 'nsaid';
+export type StomachTreatmentId = 'none' | 'antacid' | 'ppi' | 'erad';
+export type StomachNowKey = 'healthy' | 'pain' | 'buffered' | 'antacid' | 'suppressed';
+export type StomachLaterKey =
+  'healthy' | 'unhealed' | 'relapse-hp' | 'stop-nsaid' | 'cured' | 'cured-stop-nsaid' | 'no-hp';
+
+export interface StomachCause {
+  readonly id: StomachCauseId;
+  readonly label: string;
+  /** Phần lớp bảo vệ bị mất (0..1) */
+  readonly damage: number;
+}
+
+export interface StomachTreatment {
+  readonly id: StomachTreatmentId;
+  readonly label: string;
+  /** Thuốc làm gì, một câu */
+  readonly how: string;
+  /** Hệ số nhân lên mức axit (1 = không đổi) */
+  readonly acid: AcidLevel;
+}
+
+export interface StomachVerdict {
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface StomachWallConfig {
+  readonly type: 'stomach-wall';
+  readonly title: string;
+  readonly meal: { readonly fasting: AcidLevel; readonly fed: AcidLevel };
+  /** Độ chua trong lòng từ mức này trở lên thì chỗ tổn thương thấy xót */
+  readonly painAbove: number;
+  readonly causes: readonly StomachCause[];
+  readonly treatments: readonly StomachTreatment[];
+  readonly now: Readonly<Record<StomachNowKey, StomachVerdict>>;
+  readonly later: Readonly<Record<StomachLaterKey, StomachVerdict>>;
+  readonly caption: string;
 }

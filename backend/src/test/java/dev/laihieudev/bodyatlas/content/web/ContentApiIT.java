@@ -67,7 +67,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions").exchange();
 
             assertThat(response).hasStatusOk();
-            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(18);
+            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(19);
             assertThat(response).bodyJson().extractingPath("$.items[0].slug").isEqualTo(LESSON);
             assertThat(response).bodyJson().extractingPath("$.items[0].status").isEqualTo("published");
             assertThat(response)
@@ -97,8 +97,12 @@ class ContentApiIT {
                     .bodyJson()
                     .extractingPath("$.items[6].slug")
                     .isEqualTo("nhin-an-that-su-lam-gi-trong-co-the");
-            assertThat(response).bodyJson().extractingPath("$.items[7].status").isEqualTo("planned");
-            assertThat(response).bodyJson().extractingPath("$.items[7].teaser").isNull();
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[7].slug")
+                    .isEqualTo("bo-bua-sang-co-lam-dau-da-day-khong");
+            assertThat(response).bodyJson().extractingPath("$.items[8].status").isEqualTo("planned");
+            assertThat(response).bodyJson().extractingPath("$.items[8].teaser").isNull();
         }
 
         @Test
@@ -119,7 +123,8 @@ class ContentApiIT {
                             "vi-sao-con-doi-den-dung-gio",
                             "vi-sao-nguoi-beo-lan-nguoi-gay-deu-bi-tieu-duong",
                             "vi-sao-duong-trong-mau-cao-lai-nguy-hiem",
-                            "nhin-an-that-su-lam-gi-trong-co-the");
+                            "nhin-an-that-su-lam-gi-trong-co-the",
+                            "bo-bua-sang-co-lam-dau-da-day-khong");
         }
 
         @Test

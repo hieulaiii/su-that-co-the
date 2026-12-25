@@ -12,6 +12,7 @@
 -- Mỗi điều đã biết đi kèm nhãn độ mạnh bằng chứng: thử nghiệm trên người, quan sát trên người,
 -- động vật, tế bào, chưa có bằng chứng. Hai thanh tỉ lệ: đốt đường hay mỡ (theo thương số hô hấp),
 -- đường trong máu từ kho hay gan tự làm (theo Landau 1996), trước giờ 4 thì ghi đường đến từ bữa ăn.
+-- Nguồn: chỉ liệt kê 6 nguồn chính (CLAUDE.md); nghiên cứu phụ ghi tên tác giả và năm ngay trong bài.
 -- Lưu ý Flyway: sau thẻ $json$ luôn xuống dòng (xem V3). Trong JSON dùng ngoặc kép cong “ ” cho trích dẫn.
 -- =====================================================================
 
@@ -41,25 +42,25 @@ SELECT id, 1, 'PUBLISHED',
     "id": "gan-va-duong",
     "title": "Từ giờ 4 tới giờ 48: gan nhả đường, rồi tự làm đường",
     "paragraphs": [
-      "Sau khi hấp thu xong, insulin giảm, glucagon tăng, và gan phân giải glycogen để giữ đường huyết. Nhưng ngay cả trong một đêm, gan không chỉ dùng kho: đo bằng cộng hưởng từ, nhóm Rothman và Shulman thấy gan tự làm đường mới (tân tạo đường) chiếm khoảng 64% lượng đường gan sản xuất trong 22 giờ đầu nhịn.",
-      "Một phép đo khác bằng nước đánh dấu đồng vị cho con số theo giờ: tân tạo đường chiếm khoảng 47% sau 14 giờ, 67% sau 22 giờ và 93% sau 42 giờ nhịn. Nói cách khác, qua ngày thứ hai, gần như toàn bộ đường trong máu là đường gan vừa làm từ glycerol của mỡ, lactate và axit amin, không còn từ kho glycogen."
+      "Sau khi hấp thu xong, insulin giảm, glucagon tăng, và gan phân giải glycogen để giữ đường huyết. Nhưng ngay cả trong một đêm, gan không chỉ dùng kho: đo bằng cộng hưởng từ, nhóm Rothman và Shulman thấy gan tự làm đường mới (tân tạo đường) chiếm khoảng 64% lượng đường gan sản xuất trong 22 giờ đầu nhịn (Rothman 1991).",
+      "Một phép đo khác bằng nước đánh dấu đồng vị cho con số theo giờ: tân tạo đường chiếm khoảng 47% sau 14 giờ, 67% sau 22 giờ và 93% sau 42 giờ nhịn (Landau 1996). Nói cách khác, qua ngày thứ hai, gần như toàn bộ đường trong máu là đường gan vừa làm từ glycerol của mỡ, lactate và axit amin, không còn từ kho glycogen."
     ]
   },
   {
     "id": "mo-va-ketone",
     "title": "Mỡ thành nhiên liệu chính, ketone tăng dần",
     "paragraphs": [
-      "Thương số hô hấp (tỉ lệ CO₂ thở ra trên O₂ hít vào) cho biết cơ thể đang đốt gì: gần 1,0 là đốt đường, gần 0,7 là đốt mỡ. Ở người khỏe nhịn ăn, chỉ số này giảm từ 0,80 ở giờ 12 xuống 0,76 ở giờ 36 và 0,72 ở giờ 72: mỡ chiếm phần lớn và ngày càng lớn trong nhiên liệu.",
-      "Khi nhịn dài, gan biến một phần axit béo thành ketone. Các phép đo kinh điển của Cahill cho thấy khi nhịn nhiều tuần, beta-hydroxybutyrate và acetoacetate thay glucose làm nhiên liệu chính cho não, và nồng độ ketone còn tăng tới khoảng ngày thứ 17 mới chững lại. Trong một hai ngày đầu, ketone mới chỉ bắt đầu lên."
+      "Thương số hô hấp (tỉ lệ CO₂ thở ra trên O₂ hít vào) cho biết cơ thể đang đốt gì: gần 1,0 là đốt đường, gần 0,7 là đốt mỡ. Ở người khỏe nhịn ăn, chỉ số này giảm từ 0,80 ở giờ 12 xuống 0,76 ở giờ 36 và 0,72 ở giờ 72 (Webber 1994): mỡ chiếm phần lớn và ngày càng lớn trong nhiên liệu.",
+      "Khi nhịn dài, gan biến một phần axit béo thành ketone. Các phép đo kinh điển của nhóm Cahill (Owen 1967, 1969) cho thấy khi nhịn nhiều tuần, beta-hydroxybutyrate và acetoacetate thay glucose làm nhiên liệu chính cho não, và nồng độ ketone còn tăng tới khoảng ngày thứ 17 mới chững lại. Trong một hai ngày đầu, ketone mới chỉ bắt đầu lên."
     ]
   },
   {
     "id": "hormone",
     "title": "Hormone: insulin xuống, GH lên, trao đổi chất không sập",
     "paragraphs": [
-      "Insulin và đường huyết giảm mạnh trong 3 ngày đầu nhịn. Hormone tăng trưởng (GH) thì tăng: một nghiên cứu đo trong buồng chuyển hoá thấy GH tăng khoảng 5 lần sau 24 giờ nhịn; nhịn 5 ngày làm GH tiết thành nhiều đợt hơn. Vai trò của GH lúc này là huy động mỡ và giữ đạm, không phải “trẻ hoá”.",
-      "Trao đổi chất có chậm lại không? Câu trả lời có hai mặt. Ở người gầy, tiêu hao năng lượng lúc nghỉ tăng từ ngày 1 tới ngày 3, đi cùng noradrenaline tăng; một nghiên cứu khác thấy tăng rõ ở giờ 36. Nhưng trong buồng chuyển hoá, tổng tiêu hao của cả ngày nhịn 24 giờ giảm trung bình khoảng 8%, và mức giảm khác nhau nhiều giữa người với người. Trao đổi chất không sập, nhưng cũng không tăng lên nhờ nhịn.",
-      "Cơn đói thì đi theo sóng: khi nhịn 24 giờ, ghrelin vẫn lên rồi tự xuống đúng vào các giờ ăn quen, và cả ngày có xu hướng giảm dần (xem bài “Vì sao cơn đói đến đúng giờ?”)."
+      "Insulin và đường huyết giảm mạnh trong 3 ngày đầu nhịn. Hormone tăng trưởng (GH) thì tăng: một nghiên cứu đo trong buồng chuyển hoá thấy GH tăng khoảng 5 lần sau 24 giờ nhịn (2022); nhịn 5 ngày làm GH tiết thành nhiều đợt hơn (Ho 1988). Vai trò của GH lúc này là huy động mỡ và giữ đạm, không phải “trẻ hoá”.",
+      "Trao đổi chất có chậm lại không? Câu trả lời có hai mặt. Ở người gầy, tiêu hao năng lượng lúc nghỉ tăng từ ngày 1 tới ngày 3, đi cùng noradrenaline tăng (Zauner 2000); một nghiên cứu khác thấy tăng rõ ở giờ 36 (Webber 1994). Nhưng trong buồng chuyển hoá, tổng tiêu hao của cả ngày nhịn 24 giờ giảm trung bình khoảng 8% (nghiên cứu năm 2022 nêu trên), và mức giảm khác nhau nhiều giữa người với người. Trao đổi chất không sập, nhưng cũng không tăng lên nhờ nhịn.",
+      "Cơn đói thì đi theo sóng: khi nhịn 24 giờ, ghrelin vẫn lên rồi tự xuống đúng vào các giờ ăn quen, và cả ngày có xu hướng giảm dần (Natalucci 2005; xem bài “Vì sao cơn đói đến đúng giờ?”)."
     ]
   },
   {
@@ -67,7 +68,7 @@ SELECT id, 1, 'PUBLISHED',
     "title": "Tế bào: autophagy có thật, nhưng ở người chưa đo được bao nhiêu",
     "paragraphs": [
       "Autophagy (tự thực) là cách tế bào gói các thành phần cũ, hỏng bên trong nó lại để phân giải và tái chế. Yoshinori Ohsumi nhận giải Nobel Y học 2016 vì tìm ra các gen điều khiển quá trình này, bằng thí nghiệm bỏ đói men bánh mì. Lưu ý: autophagy tái chế thành phần bên trong tế bào, không phải “tái chế tế bào hư”.",
-      "Ở động vật, nhịn ăn kích thích autophagy rất mạnh. Ở người thì khó đo vì không lấy mẫu mô liên tục được: một thử nghiệm năm 2025 viết rằng điều này chưa từng được chứng minh ở người, và nhóm ăn giới hạn giờ trong thử nghiệm không tăng đáng kể so với lúc đầu. Chưa ai biết người cần nhịn bao lâu, và mô nào phản ứng.",
+      "Ở động vật, nhịn ăn kích thích autophagy rất mạnh. Ở người thì khó đo vì không lấy mẫu mô liên tục được: một thử nghiệm năm 2025 (Journal of Physiology) viết rằng điều này chưa từng được chứng minh ở người, và nhóm ăn giới hạn giờ trong thử nghiệm không tăng đáng kể so với lúc đầu. Chưa ai biết người cần nhịn bao lâu, và mô nào phản ứng.",
       "Tương tự, nghiên cứu nổi tiếng về “nhịn ăn tái tạo tế bào gốc” (nhóm Longo, 2014) làm trên chuột nhịn 48-120 giờ nhiều chu kỳ; ở người mới có dữ liệu sơ bộ trên bệnh nhân hoá trị."
     ]
   },
@@ -83,9 +84,9 @@ SELECT id, 1, 'PUBLISHED',
     "id": "so-bua",
     "title": "1, 2, 3 bữa hay ăn vặt: cái gì thực sự khác?",
     "paragraphs": [
-      "Số bữa không làm đổi tiêu hao năng lượng: đo bằng buồng chuyển hoá và nước đánh dấu, ăn rải nhiều bữa nhỏ hay dồn ít bữa lớn tiêu hao 24 giờ như nhau. Câu “ăn nhiều bữa nhỏ để đẩy trao đổi chất” không đúng; câu “cơ thể sinh ra để ăn 3 bữa” cũng không có cơ sở sinh lý.",
+      "Số bữa không làm đổi tiêu hao năng lượng: đo bằng buồng chuyển hoá và nước đánh dấu, ăn rải nhiều bữa nhỏ hay dồn ít bữa lớn tiêu hao 24 giờ như nhau (Bellisle 1997). Câu “ăn nhiều bữa nhỏ để đẩy trao đổi chất” không đúng; câu “cơ thể sinh ra để ăn 3 bữa” cũng không có cơ sở sinh lý.",
       "Các thử nghiệm ngẫu nhiên so sánh trực tiếp: ăn trong khung 8 giờ kèm giảm calo không giảm cân, giảm mỡ hơn giảm calo thường sau 12 tháng (NEJM 2022); ăn 12h-20h không cần đếm calo giảm cân hơn nhóm chứng nhưng không hơn giảm calo (Annals 2023); kiểu 16:8 so với 3 bữa trong 12 tuần không khác biệt có ý nghĩa (TREAT 2020). Nhịn theo giờ hiệu quả chủ yếu vì dễ ăn ít đi.",
-      "Điều cơ thể thật sự có là nhịp sinh học: cùng một bữa ăn, đường huyết sau ăn lúc 8 giờ tối cao hơn khoảng 17% so với 8 giờ sáng. Ăn trong 6 giờ, xong trước 3 giờ chiều cải thiện độ nhạy insulin ở nam giới tiền tiểu đường dù không giảm cân; ngược lại, ăn muộn với cùng lượng calo làm đói hơn và giảm tiêu hao lúc thức. Ăn vặt nhiều đường vào buổi chiều tối (trà sữa, bánh kẹo) vừa thêm năng lượng, vừa thêm những lần insulin nhô lên, lại rơi vào giờ cơ thể dung nạp đường kém."
+      "Điều cơ thể thật sự có là nhịp sinh học: cùng một bữa ăn, đường huyết sau ăn lúc 8 giờ tối cao hơn khoảng 17% so với 8 giờ sáng (Morris 2015). Ăn trong 6 giờ, xong trước 3 giờ chiều cải thiện độ nhạy insulin ở nam giới tiền tiểu đường dù không giảm cân (Sutton 2018); ngược lại, ăn muộn với cùng lượng calo làm đói hơn và giảm tiêu hao lúc thức (Vujović 2022). Ăn vặt nhiều đường vào buổi chiều tối (trà sữa, bánh kẹo) vừa thêm năng lượng, vừa thêm những lần insulin nhô lên, lại rơi vào giờ cơ thể dung nạp đường kém."
     ]
   },
   {
@@ -277,29 +278,11 @@ FROM lesson_version v
 JOIN lesson l ON l.id = v.lesson_id AND l.slug = 'nhin-an-that-su-lam-gi-trong-co-the' AND v.version_no = 1
 CROSS JOIN (VALUES
     (1, 'Metabolic states of the body (Anatomy and Physiology 24.5)', 'OpenStax', 'https://openstax.org/books/anatomy-and-physiology/pages/24-5-metabolic-states-of-the-body'),
-    (2, 'Metabolic states of the body: the postabsorptive state', 'JoVE', 'https://app.jove.com/v/16231'),
-    (3, 'Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR (Rothman và cộng sự)', 'Science (1991)', 'https://www.scilit.net/publications/823154d43e4cb3e4aeea4061be776fce'),
-    (4, 'Contributions of gluconeogenesis to glucose production in the fasted state (Landau và cộng sự)', 'Journal of Clinical Investigation (1996)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC507441'),
-    (5, 'Cardiovascular, metabolic and hormonal changes accompanying acute starvation in men and women (Webber, Macdonald)', 'British Journal of Nutrition (1994), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/8172872/'),
-    (6, 'Brain metabolism during fasting (Owen, Cahill và cộng sự)', 'Journal of Clinical Investigation (1967)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC292907'),
-    (7, 'Liver and kidney metabolism during prolonged starvation (Owen và cộng sự)', 'Journal of Clinical Investigation (1969)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC535723'),
-    (8, 'Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man (Ho và cộng sự)', 'Journal of Clinical Investigation (1988)', 'https://pubmed.ncbi.nlm.nih.gov/3127426/'),
-    (9, 'Effects of short-term fasting on the ghrelin/GH/IGF-1 axis in healthy humans: the role of ghrelin in the thrifty phenotype', 'PubMed Central (2022)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9387714'),
-    (10, 'Resting energy expenditure in short-term starvation is increased as a result of an increase in serum norepinephrine (Zauner và cộng sự)', 'American Journal of Clinical Nutrition (2000), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/10837292/'),
-    (11, 'Spontaneous 24-h ghrelin secretion pattern in fasting subjects: maintenance of a meal-related pattern (Natalucci và cộng sự)', 'European Journal of Endocrinology (2005), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/15941923/'),
-    (12, 'The Nobel Prize in Physiology or Medicine 2016: Yoshinori Ohsumi', 'Nobel Assembly at Karolinska Institutet', 'https://nobelprize.org/prizes/medicine/2016/press-release/'),
-    (13, 'Intermittent time-restricted eating may increase autophagic flux in humans: an exploratory analysis', 'Journal of Physiology (2025), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/40345145/'),
-    (14, 'Prolonged fasting reduces IGF-1/PKA to promote hematopoietic stem cell-based regeneration and reverse immunosuppression (Cheng và cộng sự)', 'Cell Stem Cell (2014)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4102383'),
-    (15, 'Effect of long-term caloric restriction on DNA methylation measures of biological aging in healthy adults from the CALERIE trial (Waziry và cộng sự)', 'Nature Aging (2023)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10148951'),
-    (16, 'Meal frequency and energy balance (Bellisle và cộng sự)', 'British Journal of Nutrition (1997), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/9155494/'),
-    (17, 'Calorie restriction with or without time-restricted eating in weight loss (Liu và cộng sự)', 'New England Journal of Medicine (2022), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/35443107/'),
-    (18, 'Time-restricted eating without calorie counting for weight loss in a racially diverse population', 'Annals of Internal Medicine (2023)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11192144'),
-    (19, 'Effects of time-restricted eating on weight loss and other metabolic parameters: the TREAT randomized clinical trial (Lowe và cộng sự)', 'JAMA Internal Medicine (2020)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7522780'),
-    (20, 'Caution against overinterpreting time-restricted eating results (Tinsley, Peterson, Horne)', 'JAMA Internal Medicine (2021)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9105781'),
-    (21, 'Early time-restricted feeding improves insulin sensitivity, blood pressure, and oxidative stress even without weight loss in men with prediabetes (Sutton và cộng sự)', 'Cell Metabolism (2018)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5990470/'),
-    (22, 'Endogenous circadian system and circadian misalignment impact glucose tolerance via separate mechanisms in humans (Morris và cộng sự)', 'PNAS (2015)', 'https://pmc.ncbi.nlm.nih.gov/articles/4418873'),
-    (23, 'Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways (Vujović và cộng sự)', 'Cell Metabolism (2022), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/36198293/'),
-    (24, 'Fasting safely with diabetes', 'NIDDK', 'https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/2020/fasting-safely-with-diabetes')
+    (2, 'Contributions of gluconeogenesis to glucose production in the fasted state (Landau và cộng sự)', 'Journal of Clinical Investigation (1996)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC507441'),
+    (3, 'Calorie restriction with or without time-restricted eating in weight loss (Liu và cộng sự)', 'New England Journal of Medicine (2022), PubMed', 'https://pubmed.ncbi.nlm.nih.gov/35443107/'),
+    (4, 'The Nobel Prize in Physiology or Medicine 2016: Yoshinori Ohsumi', 'Nobel Assembly at Karolinska Institutet', 'https://nobelprize.org/prizes/medicine/2016/press-release/'),
+    (5, 'Effect of long-term caloric restriction on DNA methylation measures of biological aging in healthy adults from the CALERIE trial (Waziry và cộng sự)', 'Nature Aging (2023)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10148951'),
+    (6, 'Fasting safely with diabetes', 'NIDDK', 'https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/2020/fasting-safely-with-diabetes')
 ) AS s (position, title, publisher, url);
 
 INSERT INTO quiz_question (lesson_version_id, position, text, options_json, correct_index, explanation)
