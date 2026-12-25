@@ -389,7 +389,8 @@ export type InteractiveConfig =
   | InsulinMapConfig
   | GlucoseGaugeConfig
   | FastingExplorerConfig
-  | StomachWallConfig;
+  | StomachWallConfig
+  | UrateBalanceConfig;
 
 // ---------- Bài học ----------
 
@@ -498,5 +499,72 @@ export interface StomachWallConfig {
   readonly treatments: readonly StomachTreatment[];
   readonly now: Readonly<Record<StomachNowKey, StomachVerdict>>;
   readonly later: Readonly<Record<StomachLaterKey, StomachVerdict>>;
+  readonly caption: string;
+}
+
+export interface UrateVerdict {
+  readonly title: string;
+  readonly text: string;
+}
+
+export type UrateZone = 'above' | 'between' | 'below';
+export type CrystalState = 'growing' | 'stable' | 'dissolving';
+export type FlareState = 'none' | 'burning' | 'calmed';
+
+export interface UrateKidney {
+  readonly id: 'normal' | 'weak';
+  readonly label: string;
+  /** Hệ số nhân lên khả năng thải của thận (1 = bình thường) */
+  readonly factor: number;
+}
+
+export interface UrateFood {
+  readonly id: string;
+  readonly label: string;
+  /** Cộng vào nguồn vào từ thức ăn (âm = làm giảm urate) */
+  readonly production: number;
+  /** Ghi chú hiện khi chọn, ví dụ "không làm tăng urate" */
+  readonly note?: string;
+}
+
+export interface UrateTreatment {
+  readonly id: 'none' | 'start' | 'target';
+  readonly label: string;
+  readonly how: string;
+  /** Hệ số nhân lên lượng urate cơ thể sinh ra */
+  readonly productionFactor: number;
+  /** Chỉnh liều theo xét nghiệm tới mục tiêu: mức urate kéo về `scale.targetReach` */
+  readonly toTarget?: boolean;
+}
+
+export interface UrateBalanceConfig {
+  readonly type: 'urate-balance';
+  readonly title: string;
+  /** Mốc trên thang (mg/dL): bão hoà, mục tiêu điều trị; base = mức của người thận bình thường, ăn thường */
+  readonly scale: {
+    readonly max: number;
+    readonly saturation: number;
+    readonly target: number;
+    readonly base: number;
+    readonly targetReach: number;
+    /** Nhãn hai mốc, ví dụ "6,8 mg/dL (khoảng 405 µmol/L)" */
+    readonly saturationLabel: string;
+    readonly targetLabel: string;
+  };
+  /** Tỉ lệ nguồn vào và đường ra lúc bình thường (khoảng 2/3 và 1/3) */
+  readonly flows: {
+    readonly endogenous: number;
+    readonly diet: number;
+    readonly kidney: number;
+    readonly gut: number;
+  };
+  readonly kidneys: readonly UrateKidney[];
+  readonly foods: readonly UrateFood[];
+  readonly treatments: readonly UrateTreatment[];
+  readonly verdicts: {
+    readonly urate: Readonly<Record<UrateZone, UrateVerdict>>;
+    readonly crystals: Readonly<Record<CrystalState, UrateVerdict>>;
+    readonly flare: Readonly<Record<FlareState, UrateVerdict>>;
+  };
   readonly caption: string;
 }

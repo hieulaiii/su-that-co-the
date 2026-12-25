@@ -1,0 +1,218 @@
+/* Urate = vàng nhạt (dịch), vượt bão hoà = cam; tinh thể = trắng; viêm = đỏ cam; mục tiêu = xanh. */
+:host {
+  --c-water: #f2d38a;
+  --c-over: #ef8a6b;
+  --c-target: #8fd3c5;
+  --c-sat: #ef8a6b;
+  display: grid;
+  gap: 1rem;
+}
+
+.controls {
+  display: grid;
+  gap: 0.7rem;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  width: 100%;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+legend small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.seg {
+  position: relative;
+  cursor: pointer;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg span {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
+}
+.seg input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.seg input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.how,
+.note {
+  width: 100%;
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.note {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.panel {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.6rem;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+}
+.label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.label.small {
+  font-size: 13px;
+}
+.label.muted {
+  fill: var(--bench-label-muted);
+}
+.label.sat {
+  fill: var(--c-sat);
+}
+.label.target {
+  fill: var(--c-target);
+}
+.pipe {
+  stroke: var(--c-water);
+  stroke-linecap: round;
+  opacity: 0.8;
+  transition: stroke-width 350ms ease-out;
+}
+.valve circle {
+  fill: var(--bench);
+  stroke: var(--bench-label);
+  stroke-width: 2.5;
+}
+.valve line {
+  stroke: var(--bench-label);
+  stroke-width: 3;
+}
+.tank {
+  fill: var(--bench-tissue);
+  stroke: var(--bench-label-muted);
+  stroke-width: 2;
+}
+.water {
+  fill: var(--c-water);
+  opacity: 0.85;
+  transition:
+    y 400ms ease-out,
+    height 400ms ease-out,
+    fill 300ms ease;
+}
+.water[data-zone='above'] {
+  fill: var(--c-over);
+}
+.mark {
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.mark.sat {
+  stroke: var(--c-sat);
+}
+.mark.target {
+  stroke: var(--c-target);
+}
+.fire {
+  fill: #e0563b;
+  opacity: 0.4;
+  transition: opacity 400ms ease;
+}
+.fire.calm {
+  opacity: 0.08;
+}
+.bone {
+  fill: #e8e1d3;
+}
+.capsule {
+  fill: var(--bench-tissue);
+  stroke: #b9a6f0;
+  stroke-width: 2.5;
+}
+.needle {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: opacity 400ms ease;
+}
+.needle.fading {
+  opacity: 0.35;
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem;
+}
+.verdict {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.verdict.alert {
+  border-color: var(--warn);
+  background: var(--warn-wash);
+}
+.verdict h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.verdict h5 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+.verdict p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+figcaption {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe,
+  .water,
+  .fire,
+  .needle,
+  .seg span {
+    transition: none;
+  }
+}

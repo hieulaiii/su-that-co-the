@@ -85,13 +85,12 @@ public class AppUser {
     }
 
     /** "  An@Gmail.COM " → "an@gmail.com": một người không thể có 2 tài khoản chỉ khác hoa/thường. */
-
-    public static Appuser register(String email, String passwordHash, String displayName, Instant now) {
-        return new App
-    }
-
     public static String normalizeEmail(String email) {
         return email.strip().toLowerCase(Locale.ROOT);
+    }
+
+    public static String normalizeEmail(String email){
+    return email.strip().toLowerCase(Locale.ROOT)
     }
 
     public long id() {

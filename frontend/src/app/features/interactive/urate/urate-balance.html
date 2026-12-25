@@ -1,0 +1,271 @@
+@let s = state();
+@let p = pipes();
+@let l = lines();
+
+<div class="controls">
+  <fieldset>
+    <legend>Thận thải urate</legend>
+    @for (k of config().kidneys; track k.id) {
+      <label class="seg" [attr.data-id]="k.id">
+        <input
+          type="radio"
+          name="kidney"
+          [checked]="kidney() === k.id"
+          (change)="kidney.set(k.id)"
+        />
+        <span>{{ k.label }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Ăn uống thường xuyên <small>(không chọn = ăn bình thường)</small></legend>
+    @for (f of config().foods; track f.id) {
+      <label class="seg" [attr.data-id]="f.id">
+        <input type="checkbox" [checked]="foods().has(f.id)" (change)="toggleFood(f.id)" />
+        <span>{{ f.label }}</span>
+      </label>
+    }
+    @for (n of s.notes; track n) {
+      <p class="note" animate.enter="enter-rise">{{ n }}</p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Thuốc hạ urate</legend>
+    @for (t of config().treatments; track t.id) {
+      <label class="seg" [attr.data-id]="t.id">
+        <input
+          type="radio"
+          name="urate-treatment"
+          [checked]="treatment() === t.id"
+          (change)="treatment.set(t.id)"
+        />
+        <span>{{ t.label }}</span>
+      </label>
+    }
+    <p class="how">{{ selectedHow() }}</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Cơn gout</legend>
+    <label class="seg" data-id="flare">
+      <input type="checkbox" [checked]="flare()" (change)="flare.set(!flare())" />
+      <span>Đang lên cơn</span>
+    </label>
+    <label class="seg" data-id="anti">
+      <input
+        type="checkbox"
+        [checked]="antiInflammatory()"
+        (change)="antiInflammatory.set(!antiInflammatory())"
+      />
+      <span>Thuốc chống viêm</span>
+    </label>
+  </fieldset>
+</div>
+
+<figure class="panel">
+  <div class="figs">
+    <svg
+      class="bench"
+      [attr.viewBox]="'0 0 ' + G.TANK_VIEW.w + ' ' + G.TANK_VIEW.h"
+      role="img"
+      [attr.aria-label]="tankSummary()"
+    >
+      <!-- Ống vào -->
+      <text class="label small" [attr.x]="G.TANK.x + 40" y="20" text-anchor="middle">
+        Cơ thể tự sinh
+      </text>
+      <text class="label small" [attr.x]="G.TANK.x + 160" y="20" text-anchor="middle">Thức ăn</text>
+      <line
+        class="pipe in"
+        [attr.x1]="G.TANK.x + 40"
+        y1="30"
+        [attr.x2]="G.TANK.x + 40"
+        [attr.y2]="G.TANK.y + 10"
+        [attr.stroke-width]="p.endogenous"
+      />
+      <line
+        class="pipe in"
+        [attr.x1]="G.TANK.x + 160"
+        y1="30"
+        [attr.x2]="G.TANK.x + 160"
+        [attr.y2]="G.TANK.y + 10"
+        [attr.stroke-width]="p.diet"
+      />
+      @if (treatment() !== 'none') {
+        <g class="valve" animate.enter="enter-pop" animate.leave="leave-pop">
+          <circle [attr.cx]="G.TANK.x + 40" cy="52" r="11" />
+          <line [attr.x1]="G.TANK.x + 34" y1="52" [attr.x2]="G.TANK.x + 46" y2="52" />
+        </g>
+        <text class="label small muted" [attr.x]="G.TANK.x - 8" y="56" text-anchor="end">
+          allopurinol
+        </text>
+      }
+
+      <!-- Bể -->
+      <rect
+        class="tank"
+        [attr.x]="G.TANK.x"
+        [attr.y]="G.TANK.y"
+        [attr.width]="G.TANK.w"
+        [attr.height]="G.TANK.h"
+        rx="10"
+      />
+      <rect
+        class="water"
+        [attr.data-zone]="s.zone"
+        [attr.x]="G.TANK.x + 3"
+        [attr.y]="waterY()"
+        [attr.width]="G.TANK.w - 6"
+        [attr.height]="G.TANK.y + G.TANK.h - 3 - waterY()"
+        rx="7"
+      />
+      <line
+        class="mark sat"
+        [attr.x1]="G.TANK.x - 6"
+        [attr.x2]="G.TANK.x + G.TANK.w + 6"
+        [attr.y1]="l.saturation.y"
+        [attr.y2]="l.saturation.y"
+      />
+      <line
+        class="mark target"
+        [attr.x1]="G.TANK.x - 6"
+        [attr.x2]="G.TANK.x + G.TANK.w + 6"
+        [attr.y1]="l.target.y"
+        [attr.y2]="l.target.y"
+      />
+      <text
+        class="label small sat"
+        [attr.x]="G.TANK.x - 10"
+        [attr.y]="l.saturation.y - 4"
+        text-anchor="end"
+      >
+        {{ l.saturation.label }}
+      </text>
+      <text
+        class="label small target"
+        [attr.x]="G.TANK.x - 10"
+        [attr.y]="l.target.y + 16"
+        text-anchor="end"
+      >
+        {{ l.target.label }}
+      </text>
+      <text
+        class="label"
+        [attr.x]="G.TANK.x + G.TANK.w / 2"
+        [attr.y]="G.TANK.y + G.TANK.h - 14"
+        text-anchor="middle"
+      >
+        Urate trong máu
+      </text>
+
+      <!-- Ống ra -->
+      <line
+        class="pipe out"
+        [attr.x1]="G.TANK.x + 50"
+        [attr.y1]="G.TANK.y + G.TANK.h"
+        [attr.x2]="G.TANK.x + 50"
+        [attr.y2]="G.H - 22"
+        [attr.stroke-width]="p.kidney"
+      />
+      <line
+        class="pipe out"
+        [attr.x1]="G.TANK.x + 150"
+        [attr.y1]="G.TANK.y + G.TANK.h"
+        [attr.x2]="G.TANK.x + 150"
+        [attr.y2]="G.H - 22"
+        [attr.stroke-width]="p.gut"
+      />
+      <text class="label small" [attr.x]="G.TANK.x + 50" [attr.y]="G.H - 6" text-anchor="middle">
+        Thận
+      </text>
+      <text class="label small" [attr.x]="G.TANK.x + 150" [attr.y]="G.H - 6" text-anchor="middle">
+        Ruột
+      </text>
+    </svg>
+    <svg
+      class="bench"
+      [attr.viewBox]="'0 0 ' + G.JOINT_VIEW.w + ' ' + G.JOINT_VIEW.h"
+      role="img"
+      [attr.aria-label]="jointSummary()"
+    >
+      <!-- Khớp ngón chân cái -->
+      <text class="label" [attr.x]="G.JOINT.cx" y="40" text-anchor="middle">
+        Khớp ngón chân cái
+      </text>
+      <text class="label small muted" [attr.x]="G.JOINT.cx" y="60" text-anchor="middle">
+        xa tim, mát hơn: urate dễ kết tinh
+      </text>
+      @if (s.flare !== 'none') {
+        <circle
+          class="fire"
+          [class.calm]="s.flare === 'calmed'"
+          animate.enter="enter-pop"
+          animate.leave="leave-pop"
+          [attr.cx]="G.JOINT.cx"
+          [attr.cy]="G.JOINT.cy"
+          r="98"
+        />
+      }
+      <rect
+        class="bone"
+        [attr.x]="G.JOINT.cx - 150"
+        [attr.y]="G.JOINT.cy - 26"
+        width="138"
+        height="52"
+        rx="24"
+      />
+      <rect
+        class="bone"
+        [attr.x]="G.JOINT.cx + 12"
+        [attr.y]="G.JOINT.cy - 22"
+        width="120"
+        height="44"
+        rx="20"
+      />
+      <ellipse class="capsule" [attr.cx]="G.JOINT.cx" [attr.cy]="G.JOINT.cy" rx="62" ry="44" />
+      @for (n of needles(); track n.i) {
+        <line
+          class="needle"
+          [class.fading]="s.crystals === 'dissolving'"
+          animate.enter="enter-pop"
+          animate.leave="leave-pop"
+          [attr.x1]="n.x - 7"
+          [attr.y1]="n.y"
+          [attr.x2]="n.x + 7"
+          [attr.y2]="n.y"
+          [attr.transform]="'rotate(' + n.rot + ' ' + n.x + ' ' + n.y + ')'"
+        />
+      }
+      <text
+        class="label small"
+        [attr.x]="G.JOINT.cx"
+        [attr.y]="G.JOINT.cy + 76"
+        text-anchor="middle"
+      >
+        Tinh thể urate
+      </text>
+    </svg>
+  </div>
+
+  <div class="verdicts" aria-live="polite">
+    @for (v of verdicts(); track v.id) {
+      <section
+        class="verdict"
+        [attr.data-id]="v.id"
+        [class.alert]="v.id === 'flare' && s.flare === 'burning'"
+      >
+        <h4>{{ v.label }}</h4>
+        @for (x of [v]; track x.title) {
+          <div animate.enter="enter-rise">
+            <h5>{{ x.title }}</h5>
+            <p>{{ x.text }}</p>
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <figcaption>{{ config().caption }}</figcaption>
+</figure>
