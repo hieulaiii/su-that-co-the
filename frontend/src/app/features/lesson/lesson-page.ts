@@ -10,6 +10,7 @@ import { StatePanel } from '../interactive/state/state-panel';
 import { RhythmChart } from '../interactive/rhythm/rhythm-chart';
 import { InsulinMap } from '../interactive/insulin/insulin-map';
 import { GlucoseGauge } from '../interactive/glucose/glucose-gauge';
+import { FastingExplorer } from '../interactive/fasting/fasting-explorer';
 import { SliderModel } from '../interactive/slider-model';
 import { Quiz } from './quiz';
 
@@ -24,6 +25,7 @@ import { Quiz } from './quiz';
     RhythmChart,
     InsulinMap,
     GlucoseGauge,
+    FastingExplorer,
     Quiz,
   ],
   templateUrl: './lesson-page.html',

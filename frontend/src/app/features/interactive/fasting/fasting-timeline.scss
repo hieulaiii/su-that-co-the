@@ -1,0 +1,297 @@
+/* Màu theo các bài năng lượng: đường/glycogen = hổ phách, mỡ = xanh ngọc, insulin = tím, ketone = cam san hô. */
+:host {
+  --c-insulin: #b9a6f0;
+  --c-glycogen: #f2b544;
+  --c-fat: #8fd3c5;
+  --c-ketone: #ef8a6b;
+  --c-gh: var(--glass);
+  --c-gluconeo: #b7d97a;
+  display: grid;
+  gap: 0.9rem;
+}
+[data-id='insulin'] {
+  --c: var(--c-insulin);
+}
+[data-id='glycogen'] {
+  --c: var(--c-glycogen);
+}
+[data-id='fat'] {
+  --c: var(--c-fat);
+}
+[data-id='ketone'] {
+  --c: var(--c-ketone);
+}
+[data-id='gh'] {
+  --c: var(--c-gh);
+}
+[data-id='gluconeo'] {
+  --c: var(--c-gluconeo);
+}
+
+.panel {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  container-type: inline-size;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 6px;
+}
+.band {
+  fill: var(--bench-grid-major);
+  opacity: 0.55;
+  transition:
+    fill 300ms ease,
+    opacity 300ms ease;
+}
+.band[data-i='1'],
+.band[data-i='3'] {
+  opacity: 0.35;
+}
+.band.on {
+  fill: var(--accent);
+  opacity: 0.9;
+}
+.grid {
+  stroke: var(--bench-grid-major);
+}
+.axis {
+  stroke: var(--bench-line);
+}
+.tick,
+.axis-label {
+  fill: var(--bench-label-muted);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: opacity 300ms ease;
+}
+.line.off {
+  opacity: 0;
+}
+.cursor {
+  stroke: var(--bench-label);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.dot {
+  fill: var(--c);
+  stroke: var(--bench);
+  stroke-width: 2.5;
+}
+@container (max-width: 520px) {
+  .tick {
+    font-size: 22px;
+  }
+  // Màn hẹp: bỏ chữ “cao/thấp” (đã có thanh đọc số bên dưới) và chữ mốc 4 giờ.
+  .axis-label,
+  .tick.minor {
+    display: none;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.legend button[aria-pressed='false'] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.legend i {
+  width: 0.9rem;
+  height: 0.25rem;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.controls {
+  display: grid;
+  gap: 0.6rem;
+}
+.hour {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+.hour-label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.hour-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hour input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.marks button {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.marks button[aria-pressed='true'] {
+  border-color: var(--bench);
+  background: var(--bench);
+  color: #fff;
+}
+.marks button:focus-visible,
+.legend button:focus-visible,
+.hour input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.now {
+  display: grid;
+  gap: 0.9rem;
+}
+@media (min-width: 760px) {
+  .now {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.stage-text h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+.stage-text p {
+  margin: 0;
+  line-height: 1.6;
+}
+.splits {
+  display: grid;
+  gap: 0.9rem;
+}
+.split {
+  display: grid;
+  gap: 0.3rem;
+}
+.split-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.split-before {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.split-bar {
+  display: flex;
+  height: 1.1rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--rule);
+}
+.part {
+  flex-basis: 0;
+  transition: flex-grow 300ms ease-out;
+}
+.split-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Đường: vàng như glycogen; mỡ: xanh như đường mỡ; gan tự làm: xanh lá như đường tân tạo */
+.split .low {
+  --c: var(--c-glycogen);
+}
+.split[data-id='fuel'] .high {
+  --c: var(--c-fat);
+}
+.split[data-id='source'] .high {
+  --c: var(--c-gluconeo);
+}
+.part {
+  background: var(--c);
+}
+.split-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 2px;
+  background: var(--c);
+}
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.levels strong {
+  color: var(--ink);
+}
+.levels i {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    stroke-dasharray: 1;
+    animation: draw 1400ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band,
+  .fill,
+  .line {
+    transition: none;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

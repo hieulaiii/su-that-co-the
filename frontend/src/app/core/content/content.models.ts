@@ -301,6 +301,85 @@ export interface GlucoseGaugeConfig {
 
 export type GlucoseEffectId = 'water' | 'glycation' | 'starving' | 'brain';
 
+// ---------- Nhịn ăn (fasting-explorer, từ M7) ----------
+
+/** Độ mạnh bằng chứng, từ mạnh tới yếu */
+export type EvidenceLevel = 'human-trial' | 'human-observational' | 'animal' | 'cell' | 'none';
+
+export interface FastingStage {
+  readonly id: string;
+  readonly from: number;
+  readonly to: number;
+  readonly label: string;
+  readonly summary: string;
+}
+
+export interface FastingSeries {
+  readonly id: 'insulin' | 'glycogen' | 'fat' | 'ketone' | 'gh' | 'gluconeo';
+  readonly label: string;
+  /** [giờ, mức tương đối 0..1]; mốc có nguồn ghi trong V11 */
+  readonly knots: readonly (readonly [number, number])[];
+}
+
+/** Một điều đã biết về cơ thể khi nhịn, kèm độ mạnh bằng chứng */
+export interface FastingFact {
+  readonly id: string;
+  readonly topic: string;
+  /** Khoảng giờ nhịn mà điều này nói tới, để sáng lên theo con trượt */
+  readonly from: number;
+  readonly to: number;
+  /** Ý chính, một dòng */
+  readonly title: string;
+  /** Giải thích ngắn và con số có nguồn */
+  readonly text: string;
+  readonly level: EvidenceLevel;
+}
+
+/**
+ * Thanh tỉ lệ hai phần (ví dụ đường / mỡ). Phần "high" lấy từ một chuỗi có ý nghĩa tỉ lệ thật
+ * (phần năng lượng từ mỡ, phần đường gan tự làm). Trước giờ `from` thì hiện `beforeText` thay cho thanh.
+ */
+export interface FastingSplit {
+  readonly id: string;
+  readonly label: string;
+  readonly series: FastingSeries['id'];
+  readonly low: string;
+  readonly high: string;
+  readonly from?: number;
+  readonly beforeText?: string;
+}
+
+export interface DaySchedule {
+  readonly id: string;
+  readonly label: string;
+  readonly events: readonly {
+    readonly hour: number;
+    readonly kind: 'meal' | 'snack';
+    readonly label: string;
+  }[];
+  readonly note: string;
+}
+
+export interface FastingExplorerConfig {
+  readonly type: 'fasting-explorer';
+  readonly title: string;
+  readonly timeline: {
+    readonly maxHours: number;
+    readonly stages: readonly FastingStage[];
+    readonly series: readonly FastingSeries[];
+    readonly topics: readonly LabeledItem[];
+    readonly splits: readonly FastingSplit[];
+    readonly facts: readonly FastingFact[];
+  };
+  readonly day: {
+    readonly mealHours: number;
+    readonly snackHours: number;
+    readonly deepAfter: number;
+    readonly schedules: readonly DaySchedule[];
+  };
+  readonly caption: string;
+}
+
 /** Union phân biệt theo `type`: TypeScript tự thu hẹp kiểu trong @switch / if. */
 export type InteractiveConfig =
   | SliderModelConfig
@@ -308,7 +387,8 @@ export type InteractiveConfig =
   | StatePanelConfig
   | RhythmChartConfig
   | InsulinMapConfig
-  | GlucoseGaugeConfig;
+  | GlucoseGaugeConfig
+  | FastingExplorerConfig;
 
 // ---------- Bài học ----------
 
