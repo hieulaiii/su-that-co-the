@@ -1,0 +1,99 @@
+:host {
+  display: grid;
+  gap: 1rem;
+}
+.lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.lead strong {
+  color: var(--ink);
+}
+.group h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  opacity: 0.55;
+  transition:
+    opacity 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.card.active {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.card.general {
+  opacity: 1;
+  border-style: dashed;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+.when {
+  color: var(--ink-soft);
+}
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.meter {
+  display: inline-flex;
+  gap: 2px;
+}
+.meter i {
+  width: 0.45rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.meter i.on {
+  background: var(--ok);
+}
+.card[data-level='animal'] .meter i.on,
+.card[data-level='cell'] .meter i.on {
+  background: #e0a03c;
+}
+.card[data-level='none'] .level {
+  color: var(--retina);
+}
+h5 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

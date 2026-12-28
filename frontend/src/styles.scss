@@ -1,14 +1,18 @@
 /*
- * Hệ thống thiết kế BodyAtlas — "atlas có bàn thí nghiệm".
- * - Giấy: xám xanh nhạt, mát (như giấy vẽ kỹ thuật), không dùng nền kem ấm.
+ * Hệ thống thiết kế BodyAtlas (M11).
+ * - Tông màu giữ như M1–M10 (giấy xám xanh, mực xanh than, nhấn xanh kính); trạng thái chọn và
+ *   vệt nhấn dùng --accent-ink. Màu tươi dành cho dữ liệu trong hình.
+ * - Hình tương tác đặt trên "bàn quang học" (--bench) xanh than.
  * - Hai họ chữ, vai trò tách bạch:
- *     Alegreya (serif nhân văn)  → câu hỏi, tiêu đề, văn bản để đọc
- *     Be Vietnam Pro (sans)      → giao diện: nút, nhãn, số liệu
- * - Màu tươi chỉ dành cho vật lý trong sơ đồ: tia sáng (hổ phách), võng mạc (đỏ san hô), kính (xanh kính).
+ *     Be Vietnam Pro → tiêu đề, câu hỏi, giao diện (đậm, khít khi làm tiêu đề lớn)
+ *     Literata       → văn bản dài để đọc (câu trả lời, các mục nội dung)
+ * - Thang chữ tỉ lệ 1,25 trên nền 17px.
  */
 :root {
+  /* Tông màu giữ như M1–M10: giấy xám xanh mát, mực xanh than, nhấn xanh kính */
   --paper: #eef1ec;
   --surface: #f8faf7;
+  --wash: #f8faf7;
   --ink: #17262e;
   --ink-soft: #52626a;
   --placeholder: #a4b0b3;
@@ -40,8 +44,26 @@
   --retina: #e8706a;
   --glass: #8bc0ee;
 
-  --font-display: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-read: 'Literata Variable', 'Iowan Old Style', Georgia, serif;
+
+  /* Thang chữ 1,25 */
+  --step--1: 0.85rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: clamp(2.441rem, 5.2vw, 3.815rem);
+  --step-6: clamp(2.8rem, 8vw, 5.96rem);
+
+  /* Chuyển động: ra nhanh, vào êm */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
 
   color-scheme: light;
 }
@@ -54,6 +76,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  interpolate-size: allow-keywords;
 }
 
 body {
@@ -64,16 +87,27 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-ink);
+  color: var(--paper);
 }
 
 a {
-  color: var(--accent-ink);
-  text-underline-offset: 0.18em;
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness var(--dur-1) ease;
+}
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -83,6 +117,152 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/*
+ * Bộ điều khiển và kết luận dùng chung cho các hình tương tác (trước đây lặp ở từng component).
+ * Đặt ở global, chọn theo lớp để không ảnh hưởng form đăng nhập.
+ */
+.controls {
+  display: grid;
+  gap: 0.9rem;
+}
+.controls fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.controls legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+.controls legend small {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.seg {
+  position: relative;
+  cursor: pointer;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg span {
+  display: inline-block;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.9rem;
+  transition:
+    background var(--dur-1) ease,
+    color var(--dur-1) ease,
+    border-color var(--dur-1) ease,
+    scale var(--dur-1) var(--ease-out);
+}
+.seg:hover span {
+  border-color: var(--accent-ink);
+}
+.seg:active span {
+  scale: 0.96;
+}
+.seg input:checked + span {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--paper);
+}
+.seg input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.how,
+.note {
+  width: 100%;
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.note {
+  color: var(--ok);
+  font-weight: 600;
+}
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.75rem;
+}
+.bench {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bench);
+  border-radius: 4px;
+}
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+.verdict {
+  padding: 0.8rem 0 0;
+  border-top: 2px solid var(--ink);
+  transition: border-color var(--dur-2) ease;
+}
+.verdict.alert {
+  border-top-color: var(--warn);
+}
+.verdict.alert h5 {
+  color: var(--warn);
+}
+.verdict h4 {
+  margin: 0 0 0.3rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.verdict h5 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.verdict p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.panel > figcaption {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Đổi trang: trang cũ mờ đi, trang mới trượt nhẹ lên (View Transitions của trình duyệt) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 160ms ease-in both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 320ms var(--ease-out) both vt-in;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
 }
 
 /*

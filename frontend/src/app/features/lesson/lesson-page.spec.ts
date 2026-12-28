@@ -36,7 +36,10 @@ describe('LessonPage', () => {
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('Vì sao bị cận thị?');
+    const h1 = el.querySelector('h1')!;
+    // Tiêu đề chia từng chữ để hiện lần lượt: tên đọc cho trình đọc màn hình vẫn là cả câu
+    expect(h1.getAttribute('aria-label')).toBe('Vì sao bị cận thị?');
+    expect(h1.textContent?.replace(/\s+/g, ' ').trim()).toBe('Vì sao bị cận thị?');
     expect(el.querySelectorAll('.sources li').length).toBe(lesson.sources.length);
     expect(el.textContent).toContain('không thay thế tư vấn của bác sĩ');
     expect(el.querySelectorAll('.related li').length).toBe(2);

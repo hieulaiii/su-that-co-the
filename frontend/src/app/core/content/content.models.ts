@@ -301,6 +301,85 @@ export interface GlucoseGaugeConfig {
 
 export type GlucoseEffectId = 'water' | 'glycation' | 'starving' | 'brain';
 
+// ---------- Nhịn ăn (fasting-explorer, từ M7) ----------
+
+/** Độ mạnh bằng chứng, từ mạnh tới yếu */
+export type EvidenceLevel = 'human-trial' | 'human-observational' | 'animal' | 'cell' | 'none';
+
+export interface FastingStage {
+  readonly id: string;
+  readonly from: number;
+  readonly to: number;
+  readonly label: string;
+  readonly summary: string;
+}
+
+export interface FastingSeries {
+  readonly id: 'insulin' | 'glycogen' | 'fat' | 'ketone' | 'gh' | 'gluconeo';
+  readonly label: string;
+  /** [giờ, mức tương đối 0..1]; mốc có nguồn ghi trong V11 */
+  readonly knots: readonly (readonly [number, number])[];
+}
+
+/** Một điều đã biết về cơ thể khi nhịn, kèm độ mạnh bằng chứng */
+export interface FastingFact {
+  readonly id: string;
+  readonly topic: string;
+  /** Khoảng giờ nhịn mà điều này nói tới, để sáng lên theo con trượt */
+  readonly from: number;
+  readonly to: number;
+  /** Ý chính, một dòng */
+  readonly title: string;
+  /** Giải thích ngắn và con số có nguồn */
+  readonly text: string;
+  readonly level: EvidenceLevel;
+}
+
+/**
+ * Thanh tỉ lệ hai phần (ví dụ đường / mỡ). Phần "high" lấy từ một chuỗi có ý nghĩa tỉ lệ thật
+ * (phần năng lượng từ mỡ, phần đường gan tự làm). Trước giờ `from` thì hiện `beforeText` thay cho thanh.
+ */
+export interface FastingSplit {
+  readonly id: string;
+  readonly label: string;
+  readonly series: FastingSeries['id'];
+  readonly low: string;
+  readonly high: string;
+  readonly from?: number;
+  readonly beforeText?: string;
+}
+
+export interface DaySchedule {
+  readonly id: string;
+  readonly label: string;
+  readonly events: readonly {
+    readonly hour: number;
+    readonly kind: 'meal' | 'snack';
+    readonly label: string;
+  }[];
+  readonly note: string;
+}
+
+export interface FastingExplorerConfig {
+  readonly type: 'fasting-explorer';
+  readonly title: string;
+  readonly timeline: {
+    readonly maxHours: number;
+    readonly stages: readonly FastingStage[];
+    readonly series: readonly FastingSeries[];
+    readonly topics: readonly LabeledItem[];
+    readonly splits: readonly FastingSplit[];
+    readonly facts: readonly FastingFact[];
+  };
+  readonly day: {
+    readonly mealHours: number;
+    readonly snackHours: number;
+    readonly deepAfter: number;
+    readonly schedules: readonly DaySchedule[];
+  };
+  readonly caption: string;
+}
+
 /** Union phân biệt theo `type`: TypeScript tự thu hẹp kiểu trong @switch / if. */
 export type InteractiveConfig =
   | SliderModelConfig
@@ -308,7 +387,12 @@ export type InteractiveConfig =
   | StatePanelConfig
   | RhythmChartConfig
   | InsulinMapConfig
-  | GlucoseGaugeConfig;
+  | GlucoseGaugeConfig
+  | FastingExplorerConfig
+  | StomachWallConfig
+  | UrateBalanceConfig
+  | LdlLifetimeConfig
+  | CalorieFunnelConfig;
 
 // ---------- Bài học ----------
 
@@ -372,4 +456,223 @@ export interface Lesson {
   readonly sections: readonly LessonSection[];
   readonly sources: readonly Source[];
   readonly quiz: readonly QuizQuestion[];
+}
+
+/** Mức axit tương đối (0..1): lượng tiết ra và độ chua trong lòng dạ dày */
+export interface AcidLevel {
+  readonly output: number;
+  readonly lumen: number;
+}
+
+export type StomachCauseId = 'hp' | 'nsaid';
+export type StomachTreatmentId = 'none' | 'antacid' | 'ppi' | 'erad';
+export type StomachNowKey = 'healthy' | 'pain' | 'buffered' | 'antacid' | 'suppressed';
+export type StomachLaterKey =
+  'healthy' | 'unhealed' | 'relapse-hp' | 'stop-nsaid' | 'cured' | 'cured-stop-nsaid' | 'no-hp';
+
+export interface StomachCause {
+  readonly id: StomachCauseId;
+  readonly label: string;
+  /** Phần lớp bảo vệ bị mất (0..1) */
+  readonly damage: number;
+}
+
+export interface StomachTreatment {
+  readonly id: StomachTreatmentId;
+  readonly label: string;
+  /** Thuốc làm gì, một câu */
+  readonly how: string;
+  /** Hệ số nhân lên mức axit (1 = không đổi) */
+  readonly acid: AcidLevel;
+}
+
+export interface StomachVerdict {
+  readonly title: string;
+  readonly text: string;
+}
+
+export interface StomachWallConfig {
+  readonly type: 'stomach-wall';
+  readonly title: string;
+  readonly meal: { readonly fasting: AcidLevel; readonly fed: AcidLevel };
+  /** Độ chua trong lòng từ mức này trở lên thì chỗ tổn thương thấy xót */
+  readonly painAbove: number;
+  readonly causes: readonly StomachCause[];
+  readonly treatments: readonly StomachTreatment[];
+  readonly now: Readonly<Record<StomachNowKey, StomachVerdict>>;
+  readonly later: Readonly<Record<StomachLaterKey, StomachVerdict>>;
+  readonly caption: string;
+}
+
+export interface UrateVerdict {
+  readonly title: string;
+  readonly text: string;
+}
+
+export type UrateZone = 'above' | 'between' | 'below';
+export type CrystalState = 'growing' | 'stable' | 'dissolving';
+export type FlareState = 'none' | 'burning' | 'calmed';
+
+export interface UrateKidney {
+  readonly id: 'normal' | 'weak';
+  readonly label: string;
+  /** Hệ số nhân lên khả năng thải của thận (1 = bình thường) */
+  readonly factor: number;
+}
+
+export interface UrateFood {
+  readonly id: string;
+  readonly label: string;
+  /** Cộng vào nguồn vào từ thức ăn (âm = làm giảm urate) */
+  readonly production: number;
+  /** Ghi chú hiện khi chọn, ví dụ "không làm tăng urate" */
+  readonly note?: string;
+}
+
+export interface UrateTreatment {
+  readonly id: 'none' | 'start' | 'target';
+  readonly label: string;
+  readonly how: string;
+  /** Hệ số nhân lên lượng urate cơ thể sinh ra */
+  readonly productionFactor: number;
+  /** Chỉnh liều theo xét nghiệm tới mục tiêu: mức urate kéo về `scale.targetReach` */
+  readonly toTarget?: boolean;
+}
+
+export interface UrateBalanceConfig {
+  readonly type: 'urate-balance';
+  readonly title: string;
+  /** Mốc trên thang (mg/dL): bão hoà, mục tiêu điều trị; base = mức của người thận bình thường, ăn thường */
+  readonly scale: {
+    readonly max: number;
+    readonly saturation: number;
+    readonly target: number;
+    readonly base: number;
+    readonly targetReach: number;
+    /** Nhãn hai mốc, ví dụ "6,8 mg/dL (khoảng 405 µmol/L)" */
+    readonly saturationLabel: string;
+    readonly targetLabel: string;
+  };
+  /** Tỉ lệ nguồn vào và đường ra lúc bình thường (khoảng 2/3 và 1/3) */
+  readonly flows: {
+    readonly endogenous: number;
+    readonly diet: number;
+    readonly kidney: number;
+    readonly gut: number;
+  };
+  readonly kidneys: readonly UrateKidney[];
+  readonly foods: readonly UrateFood[];
+  readonly treatments: readonly UrateTreatment[];
+  readonly verdicts: {
+    readonly urate: Readonly<Record<UrateZone, UrateVerdict>>;
+    readonly crystals: Readonly<Record<CrystalState, UrateVerdict>>;
+    readonly flare: Readonly<Record<FlareState, UrateVerdict>>;
+  };
+  readonly caption: string;
+}
+
+export type PlaqueZone = 'early' | 'growing' | 'risk';
+
+export interface LdlBase {
+  readonly id: string;
+  readonly label: string;
+  /** LDL nền do gen, mmol/L */
+  readonly ldl: number;
+}
+
+export interface LdlFood {
+  readonly id: string;
+  readonly label: string;
+  /** Cộng vào LDL, mmol/L (âm = giảm) */
+  readonly ldl: number;
+  readonly note?: string;
+}
+
+export interface LdlRisk {
+  readonly id: string;
+  readonly label: string;
+  /** Hệ số nhân tốc độ LDL bị giữ lại trong thành mạch */
+  readonly factor: number;
+}
+
+export interface LdlTreatment {
+  readonly id: string;
+  readonly label: string;
+  readonly how: string;
+  /** Tuổi bắt đầu dùng thuốc; không có = không dùng */
+  readonly fromAge?: number;
+  /** Hệ số nhân LDL khi đang dùng thuốc */
+  readonly factor: number;
+}
+
+export interface LdlLifetimeConfig {
+  readonly type: 'ldl-lifetime';
+  readonly title: string;
+  readonly ages: { readonly min: number; readonly max: number; readonly start: number };
+  /** Gánh nặng (mmol/L × năm, đã nhân yếu tố nguy cơ) bắt đầu vùng dễ có biến cố — minh hoạ */
+  readonly threshold: number;
+  readonly bases: readonly LdlBase[];
+  readonly foods: readonly LdlFood[];
+  readonly risks: readonly LdlRisk[];
+  readonly treatments: readonly LdlTreatment[];
+  readonly verdicts: Readonly<
+    Record<PlaqueZone, { readonly title: string; readonly text: string }>
+  >;
+  /** Câu về tuổi chạm vùng nguy cơ; {age} được thay bằng số tuổi */
+  readonly crossText: string;
+  readonly noCrossText: string;
+  readonly caption: string;
+}
+
+/** Khoảng hệ số [thấp, cao] nhân lên một con số */
+export type Range = readonly [number, number];
+
+export interface CalorieMeal {
+  readonly id: string;
+  readonly label: string;
+  /** Con số trên nhãn hoặc bảng tra, kcal */
+  readonly labelKcal: number;
+  /** Phần năng lượng từ đạm, tinh bột, chất béo (cộng lại bằng 1) */
+  readonly protein: number;
+  readonly carb: number;
+  readonly fat: number;
+  /** Năng lượng thật trong phần ăn so với nhãn */
+  readonly content: Range;
+  /** Phần hấp thu so với cách tính Atwater (đã trừ thất thoát trung bình) */
+  readonly absorb: Range;
+  readonly note: string;
+}
+
+export interface CalorieChoice {
+  readonly id: string;
+  readonly label: string;
+  /** Khoảng sai số của cách đo này */
+  readonly factor: Range;
+}
+
+export type CalorieStageId = 'label' | 'content' | 'absorbed' | 'net';
+export type BalanceKey = 'uncertain' | 'deficit' | 'surplus';
+
+export interface CalorieFunnelConfig {
+  readonly type: 'calorie-funnel';
+  readonly title: string;
+  readonly meals: readonly CalorieMeal[];
+  /** Chi phí tiêu hoá (phần năng lượng mất khi tiêu hoá) theo từng chất */
+  readonly tef: { readonly protein: Range; readonly carb: Range; readonly fat: Range };
+  readonly stages: readonly {
+    readonly id: CalorieStageId;
+    readonly label: string;
+    readonly hint: string;
+  }[];
+  readonly day: {
+    /** Lượng ăn ghi lại và tiêu hao ước tính, kcal/ngày */
+    readonly intake: number;
+    readonly burn: number;
+    readonly methods: readonly CalorieChoice[];
+    readonly burnSources: readonly CalorieChoice[];
+    readonly verdicts: Readonly<
+      Record<BalanceKey, { readonly title: string; readonly text: string }>
+    >;
+  };
+  readonly caption: string;
 }

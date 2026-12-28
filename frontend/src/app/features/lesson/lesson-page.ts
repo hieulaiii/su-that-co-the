@@ -10,6 +10,11 @@ import { StatePanel } from '../interactive/state/state-panel';
 import { RhythmChart } from '../interactive/rhythm/rhythm-chart';
 import { InsulinMap } from '../interactive/insulin/insulin-map';
 import { GlucoseGauge } from '../interactive/glucose/glucose-gauge';
+import { FastingExplorer } from '../interactive/fasting/fasting-explorer';
+import { StomachWall } from '../interactive/stomach/stomach-wall';
+import { UrateBalance } from '../interactive/urate/urate-balance';
+import { LdlLifetime } from '../interactive/ldl/ldl-lifetime';
+import { CalorieFunnel } from '../interactive/calorie/calorie-funnel';
 import { SliderModel } from '../interactive/slider-model';
 import { Quiz } from './quiz';
 
@@ -24,6 +29,11 @@ import { Quiz } from './quiz';
     RhythmChart,
     InsulinMap,
     GlucoseGauge,
+    FastingExplorer,
+    StomachWall,
+    UrateBalance,
+    LdlLifetime,
+    CalorieFunnel,
     Quiz,
   ],
   templateUrl: './lesson-page.html',
@@ -42,6 +52,9 @@ export default class LessonPage {
   private readonly title = inject(Title);
   private readonly auth = injectAuth();
   private readonly progress = injectLearningProgress();
+
+  /** Các chữ của câu hỏi, để tiêu đề hiện lần lượt từng chữ (CSS lo phần chuyển động) */
+  protected readonly words = computed(() => this.current()?.question.split(/\s+/) ?? []);
 
   protected readonly systemName = computed(() => {
     const system = this.current()?.system;

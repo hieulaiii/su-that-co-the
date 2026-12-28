@@ -1,0 +1,151 @@
+:host {
+  display: grid;
+  gap: 1.25rem;
+}
+
+svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  block-size: auto;
+  font-family: var(--font-ui);
+}
+
+.grid {
+  stroke: var(--bench-tissue);
+}
+
+.tick {
+  fill: var(--bench-label-muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.label-line {
+  stroke: var(--bench-label-muted);
+  stroke-dasharray: 3 4;
+}
+
+.name {
+  fill: var(--bench-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.range {
+  fill: var(--bench-label-muted);
+  font-size: 12px;
+  text-anchor: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.band {
+  fill: var(--bench-label);
+  transition:
+    x var(--dur-3) var(--ease-spring),
+    width var(--dur-3) var(--ease-spring);
+}
+
+.row {
+  animation: row-in var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms);
+
+  &:hover .band {
+    fill: #fff;
+  }
+
+  &:hover .range {
+    fill: var(--bench-label);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+  }
+}
+
+.steps {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.axis {
+  stroke: var(--bench-label-muted);
+}
+
+.zero {
+  stroke: var(--bench-label);
+  stroke-width: 2;
+}
+
+.side {
+  fill: var(--bench-label-muted);
+  font-size: 12px;
+
+  &.end {
+    text-anchor: end;
+  }
+}
+
+.spread {
+  fill: var(--bench-label);
+  opacity: 0.35;
+  transition:
+    x var(--dur-3) var(--ease-spring),
+    width var(--dur-3) var(--ease-spring);
+}
+
+.plan {
+  fill: var(--bench-label);
+  stroke: var(--bench);
+  stroke-width: 3;
+}
+
+.plan-label {
+  fill: var(--bench-label);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.caption {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+// Màn hẹp: hình thu nhỏ theo bề ngang, tăng cỡ chữ trong hệ toạ độ SVG để chữ thật còn khoảng 11px
+@media (max-width: 600px) {
+  .name,
+  .range,
+  .tick,
+  .side,
+  .plan-label {
+    font-size: 16px;
+  }
+
+  .tick.minor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    animation: none;
+  }
+
+  .band,
+  .spread {
+    transition: none;
+  }
+}

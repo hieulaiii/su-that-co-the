@@ -1,5 +1,6 @@
 @if (current(); as l) {
   <article class="lesson">
+    <div class="read-progress" aria-hidden="true"></div>
     <nav class="crumb" aria-label="Vị trí">
       <a routerLink="/">Câu hỏi</a>
       <span aria-hidden="true">/</span>
@@ -9,7 +10,12 @@
     </nav>
 
     <header class="lesson-head">
-      <h1>{{ l.question }}</h1>
+      <!-- Chia chữ để hiện lần lượt khi mở bài; trình đọc màn hình vẫn đọc liền một câu -->
+      <h1 [attr.aria-label]="l.question">
+        @for (w of words(); track $index) {
+          <span class="w" aria-hidden="true" [style.--i]="$index">{{ w }}</span>{{ ' ' }}
+        }
+      </h1>
       <p class="short-answer">{{ l.shortAnswer }}</p>
     </header>
 
@@ -35,6 +41,21 @@
           }
           @case ('glucose-gauge') {
             <app-glucose-gauge [config]="interactive" />
+          }
+          @case ('fasting-explorer') {
+            <app-fasting-explorer [config]="interactive" />
+          }
+          @case ('stomach-wall') {
+            <app-stomach-wall [config]="interactive" />
+          }
+          @case ('urate-balance') {
+            <app-urate-balance [config]="interactive" />
+          }
+          @case ('ldl-lifetime') {
+            <app-ldl-lifetime [config]="interactive" />
+          }
+          @case ('calorie-funnel') {
+            <app-calorie-funnel [config]="interactive" />
           }
         }
       </section>

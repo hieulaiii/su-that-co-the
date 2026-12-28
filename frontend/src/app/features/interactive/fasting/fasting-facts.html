@@ -1,0 +1,38 @@
+<p class="lead" aria-live="polite">
+  @if (activeCount()) {
+    Ở giờ {{ hour() }}: <strong>{{ activeCount() }}</strong> thay đổi đang diễn ra (thẻ sáng).
+  } @else {
+    Ở giờ {{ hour() }}: cơ thể đang hấp thu bữa ăn, chưa có thay đổi nào của nhịn ăn.
+  }
+  Số vạch cho biết bằng chứng mạnh tới đâu.
+</p>
+
+@for (g of groups(); track g.id) {
+  <section class="group">
+    <h4>{{ g.label }}</h4>
+    <ul class="cards">
+      @for (f of g.facts; track f.id) {
+        <li
+          class="card"
+          [class.active]="f.active"
+          [class.general]="f.general"
+          [attr.data-level]="f.level"
+        >
+          <div class="meta">
+            <span class="level">
+              <span class="meter" aria-hidden="true">
+                @for (n of [1, 2, 3, 4]; track n) {
+                  <i [class.on]="n <= f.rank"></i>
+                }
+              </span>
+              {{ f.levelLabel }}
+            </span>
+            <span class="when">{{ f.when }}</span>
+          </div>
+          <h5>{{ f.title }}</h5>
+          <p>{{ f.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}

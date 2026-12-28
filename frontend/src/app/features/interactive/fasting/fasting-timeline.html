@@ -1,0 +1,133 @@
+@let s = stage();
+
+<figure class="panel">
+  <svg
+    class="bench"
+    [attr.viewBox]="'0 0 ' + G.w + ' ' + G.h"
+    role="img"
+    [attr.aria-label]="summary()"
+  >
+    @for (b of bands(); track b.id) {
+      <rect
+        class="band"
+        [class.on]="b.id === s?.id"
+        [attr.data-i]="b.i"
+        [attr.x]="b.x"
+        [attr.y]="G.band"
+        [attr.width]="b.width"
+        height="20"
+      />
+    }
+    @for (t of ticks(); track t.h) {
+      <line class="grid" [attr.x1]="t.x" [attr.x2]="t.x" [attr.y1]="G.top" [attr.y2]="G.bottom" />
+      <text
+        class="tick"
+        [class.minor]="t.minor"
+        [attr.x]="t.x"
+        [attr.y]="G.bottom + 22"
+        [attr.text-anchor]="t.anchor"
+      >
+        {{ t.label }}
+      </text>
+    }
+    <line
+      class="axis"
+      [attr.x1]="G.left"
+      [attr.x2]="G.right"
+      [attr.y1]="G.bottom"
+      [attr.y2]="G.bottom"
+    />
+    <text class="axis-label" [attr.x]="G.left - 8" [attr.y]="G.top + 4" text-anchor="end">cao</text>
+    <text class="axis-label" [attr.x]="G.left - 8" [attr.y]="G.bottom" text-anchor="end">thấp</text>
+
+    @for (l of lines(); track l.id) {
+      <path class="line" pathLength="1" [attr.data-id]="l.id" [class.off]="l.off" [attr.d]="l.d" />
+    }
+
+    @let c = cursor();
+    <line class="cursor" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="G.band" [attr.y2]="G.bottom" />
+    @for (d of c.dots; track d.id) {
+      <circle class="dot" [attr.data-id]="d.id" [attr.cx]="c.x" [attr.cy]="d.y" r="6" />
+    }
+  </svg>
+  <figcaption class="legend">
+    @for (l of lines(); track l.id) {
+      <button
+        type="button"
+        [attr.data-id]="l.id"
+        [attr.aria-pressed]="!l.off"
+        (click)="toggle(l.id)"
+      >
+        <i aria-hidden="true"></i>{{ l.label }}
+      </button>
+    }
+  </figcaption>
+</figure>
+
+<div class="controls">
+  <label class="hour">
+    <span class="hour-label">Đã nhịn</span>
+    <span class="hour-value">{{ hour() }} giờ</span>
+    <input
+      type="range"
+      min="0"
+      [max]="timeline().maxHours"
+      step="0.5"
+      [value]="hour()"
+      [attr.aria-valuetext]="hour() + ' giờ, ' + (s?.label ?? '')"
+      (input)="slide($event)"
+    />
+  </label>
+  <div class="marks" role="group" aria-label="Nhảy tới mốc">
+    @for (m of marks(); track m) {
+      <button type="button" [attr.aria-pressed]="m === hour()" (click)="hour.set(m)">
+        {{ m }} giờ
+      </button>
+    }
+  </div>
+</div>
+
+<div class="now">
+  <div class="stage-text" aria-live="polite">
+    @if (s) {
+      @for (cur of [s]; track cur.id) {
+        <div animate.enter="enter-rise">
+          <h4>{{ cur.label }}</h4>
+          <p>{{ cur.summary }}</p>
+        </div>
+      }
+    }
+  </div>
+  <div class="splits">
+    @for (sp of splits(); track sp.id) {
+      <div class="split" [attr.data-id]="sp.id">
+        <span class="split-label">{{ sp.label }}</span>
+        @if (sp.before) {
+          <span class="split-before">{{ sp.beforeText }}</span>
+        } @else {
+          <span
+            class="split-bar"
+            role="img"
+            [attr.aria-label]="
+              sp.lowLabel + ' ' + sp.low + '%, ' + sp.highLabel + ' ' + sp.high + '%'
+            "
+          >
+            <span class="part low" [style.flex-grow]="sp.low"></span>
+            <span class="part high" [style.flex-grow]="sp.high"></span>
+          </span>
+          <span class="split-legend" aria-hidden="true">
+            <span class="low">{{ sp.lowLabel }} {{ sp.low }}%</span>
+            <span class="high">{{ sp.highLabel }} {{ sp.high }}%</span>
+          </span>
+        }
+      </div>
+    }
+    <ul class="levels">
+      @for (l of levels(); track l.id) {
+        <li [attr.data-id]="l.id">
+          <i aria-hidden="true"></i>{{ l.label }} <strong>{{ l.word }}</strong>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

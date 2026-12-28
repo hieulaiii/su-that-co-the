@@ -1,0 +1,105 @@
+@let sel = selected();
+@let c = curve();
+
+<figure class="panel">
+  <svg
+    class="bench"
+    [attr.viewBox]="'0 0 ' + CHART.w + ' ' + CHART.h"
+    role="img"
+    [attr.aria-label]="summary()"
+  >
+    <text class="chart-title" [attr.x]="CHART.left" y="20">Insulin trong ngày (minh hoạ)</text>
+    @for (t of c.ticks; track t.h) {
+      <line
+        class="grid"
+        [attr.x1]="t.x"
+        [attr.x2]="t.x"
+        [attr.y1]="CHART.top"
+        [attr.y2]="CHART.bottom"
+      />
+      <text class="tick" [attr.x]="t.x" [attr.y]="CHART.bottom + 22" text-anchor="middle">
+        {{ t.h }}h
+      </text>
+    }
+    <path class="area" [attr.d]="c.area" />
+    <path class="line" [attr.d]="c.line" />
+    @for (e of c.events; track e.hour) {
+      <circle
+        class="eat"
+        [attr.data-kind]="e.kind"
+        animate.enter="enter-pop"
+        animate.leave="leave-pop"
+        [attr.cx]="e.x"
+        [attr.cy]="CHART.bottom"
+        [attr.r]="e.kind === 'meal' ? 7 : 5"
+      />
+    }
+  </svg>
+</figure>
+
+<div class="rows" role="radiogroup" aria-label="Chọn một lịch ăn">
+  @for (r of rows(); track r.id) {
+    <button
+      type="button"
+      role="radio"
+      class="row"
+      [attr.data-id]="r.id"
+      [attr.aria-checked]="r.id === sel?.id"
+      [attr.tabindex]="r.id === sel?.id ? 0 : -1"
+      (click)="selectedId.set(r.id)"
+      (keydown)="onKey($event)"
+    >
+      <span class="row-label">{{ r.label }}</span>
+      <span class="strip" aria-hidden="true">
+        @for (g of r.segments; track g.from) {
+          <span
+            class="seg"
+            [attr.data-state]="g.state"
+            [style.left.%]="g.left"
+            [style.width.%]="g.width"
+          ></span>
+        }
+        @for (m of r.marks; track m.hour) {
+          <span
+            class="mark"
+            [attr.data-kind]="m.kind"
+            [style.left.%]="m.left"
+            [attr.title]="m.time + ' ' + m.label"
+          ></span>
+        }
+      </span>
+    </button>
+  }
+  <div class="hours" aria-hidden="true">
+    <span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span>
+  </div>
+</div>
+
+<ul class="legend" aria-hidden="true">
+  @for (item of legend; track item.k) {
+    <li><i [attr.data-state]="item.k"></i>{{ item.text }}</li>
+  }
+  <li><i class="dot meal"></i>bữa chính</li>
+  <li><i class="dot snack"></i>ăn vặt</li>
+</ul>
+
+@if (sel) {
+  <dl class="stats" aria-live="polite">
+    @for (s of stats(); track s.id) {
+      <div class="stat" [attr.data-id]="s.id">
+        <dt>{{ s.label }}</dt>
+        <dd>{{ s.value }}</dd>
+      </div>
+    }
+  </dl>
+  @for (cur of [sel]; track cur.id) {
+    <div class="detail" animate.enter="enter-rise">
+      <p class="events">
+        @for (e of cur.events; track e.hour) {
+          <span class="chip" [attr.data-kind]="e.kind">{{ e.label }}</span>
+        }
+      </p>
+      <p class="note">{{ cur.note }}</p>
+    </div>
+  }
+}

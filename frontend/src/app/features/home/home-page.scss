@@ -1,90 +1,109 @@
 :host {
   display: grid;
-  gap: clamp(2.5rem, 6vw, 4.5rem);
+  gap: clamp(3rem, 7vw, 5.5rem);
 }
 
-/* ---------- Câu hỏi là ô tìm kiếm ---------- */
+/* ---------- Câu hỏi là ô tìm kiếm: điểm nhấn duy nhất của trang ---------- */
 .ask h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.6rem, 8vw, 5.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: var(--step-6);
+  line-height: 1;
+  letter-spacing: -0.04em;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 0.25em;
+  column-gap: 0.22em;
+  row-gap: 0.1em;
 }
 .ask label {
   cursor: text;
 }
-.ask-field {
+/* Ô nhập và dấu "?" đi liền nhau, không để dấu hỏi rớt xuống dòng riêng */
+.ask-tail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12em;
   flex: 1 1 8ch;
-  min-width: 6ch;
+  min-width: 0;
+  max-width: 100%;
+}
+.ask-field {
+  flex: 1 1 auto;
+  min-width: 3ch;
 }
 /* Ô nhập co giãn theo chữ, để dấu "?" đứng ngay sau câu hỏi (trình duyệt hỗ trợ field-sizing) */
 @supports (field-sizing: content) {
+  .ask-tail {
+    flex: 0 1 auto;
+  }
   .ask-field {
     flex: 0 1 auto;
   }
   .ask input {
     field-sizing: content;
-    min-width: 5ch;
+    min-width: 4ch;
     max-width: 100%;
   }
 }
 .ask input {
   width: 100%;
   font: inherit;
+  letter-spacing: inherit;
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-bottom: 3px solid var(--ink);
-  padding: 0 0 0.05em;
+  border-bottom: 0.06em solid var(--ink);
+  padding: 0 0 0.04em;
   border-radius: 0;
   outline: none;
+  caret-color: var(--ink);
   -webkit-appearance: none;
   appearance: none;
+  transition: border-color var(--dur-2) ease;
 }
 .ask input::placeholder {
   color: var(--placeholder);
 }
 .ask input:focus-visible {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--ink);
+  background: linear-gradient(var(--wash), var(--wash)) no-repeat;
 }
 .ask input::-webkit-search-cancel-button {
   display: none;
 }
 .ask-hint {
-  margin: 1.1rem 0 0;
+  margin: 1.4rem 0 0;
   color: var(--ink-soft);
   max-width: 60ch;
 }
 kbd {
   font: inherit;
   font-size: 0.85em;
-  padding: 0.05em 0.4em;
+  padding: 0.05em 0.45em;
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
-  background: var(--surface);
 }
 .resume {
-  margin: 1.5rem 0 0;
-  font-size: 1.05rem;
+  margin: 1.2rem 0 0;
+}
+.resume a {
+  font-weight: 600;
 }
 
 /* ---------- Khám phá ---------- */
 .explore {
   display: grid;
-  grid-template-columns: minmax(13rem, 16rem) 1fr;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(12rem, 15rem) 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
   align-items: start;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
 }
-
 .explore > * {
-  min-width: 0; /* cho phép cột co lại, danh sách cuộn ngang thay vì đẩy tràn trang */
+  min-width: 0;
 }
 
 .systems {
@@ -92,10 +111,9 @@ kbd {
   top: 1rem;
 }
 .systems h2 {
-  margin: 0 0 0.6rem;
-  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+  font-size: var(--step--1);
   font-weight: 600;
-  color: var(--ink-soft);
 }
 .systems ul {
   margin: 0;
@@ -107,51 +125,67 @@ kbd {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 0;
+  padding: 0.5rem 0.6rem;
+  margin-inline: -0.6rem;
+  width: calc(100% + 1.2rem);
   font: inherit;
+  font-size: 0.95rem;
   text-align: left;
   color: var(--ink);
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--rule);
+  border-radius: 4px;
   cursor: pointer;
+  transition:
+    background var(--dur-1) ease,
+    color var(--dur-1) ease;
 }
 .systems button:hover {
-  color: var(--accent-ink);
+  background: var(--wash);
 }
 .systems button[aria-pressed='true'] {
-  font-weight: 600;
-  color: var(--accent-ink);
-  border-bottom-color: var(--accent);
+  background: var(--accent-ink);
+  color: var(--paper);
 }
 .count {
-  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  opacity: 0.6;
 }
 
 .contexts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 .contexts button {
   font: inherit;
   font-size: 0.9rem;
-  padding: 0.35rem 0.8rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--rule-strong);
-  background: var(--surface);
+  background: var(--paper);
   color: var(--ink);
   cursor: pointer;
+  transition:
+    background var(--dur-1) ease,
+    color var(--dur-1) ease,
+    border-color var(--dur-1) ease,
+    scale var(--dur-1) var(--ease-out);
+}
+.contexts button:hover {
+  border-color: var(--accent-ink);
+}
+.contexts button:active {
+  scale: 0.96;
 }
 .contexts button[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
   color: var(--paper);
 }
 
 .result-count {
-  margin: 1.25rem 0 0.25rem;
+  margin: 1.5rem 0 0.5rem;
   color: var(--ink-soft);
   font-size: 0.9rem;
   display: flex;
@@ -161,57 +195,111 @@ kbd {
 .clear {
   font: inherit;
   font-size: 0.9rem;
-  color: var(--accent-ink);
+  color: var(--ink);
   background: none;
   border: 0;
   padding: 0;
   text-decoration: underline;
+  text-underline-offset: 0.22em;
   cursor: pointer;
 }
 
+/*
+ * Danh sách câu hỏi: mỗi dòng có dải đen quét từ trái sang khi rê chuột hoặc focus bàn phím,
+ * chữ đổi sang trắng. Dải là ::before với clip-path, để không đẩy bố cục.
+ */
 .question-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .question-list li {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--rule);
+  position: relative;
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding: 1.1rem 0.9rem;
+  margin-inline: -0.9rem;
+  border-bottom: 1px solid var(--rule);
+  isolation: isolate;
+}
+.question-list li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-ink);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--dur-3) var(--ease-out);
+}
+.published:hover::before,
+.published:focus-within::before {
+  clip-path: inset(0 0 0 0);
+}
+.published:hover,
+.published:focus-within {
+  color: var(--paper);
 }
 .system {
-  font-size: 0.82rem;
+  padding-top: 0.45rem;
+  font-size: var(--step--1);
   color: var(--ink-soft);
+  transition: color var(--dur-2) ease;
+}
+.published:hover .system,
+.published:focus-within .system {
+  color: var(--placeholder);
+}
+.row-body {
+  display: grid;
+  gap: 0.3rem;
 }
 .question {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  line-height: 1.25;
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--ink-soft);
 }
 .published .question {
-  font-size: 1.85rem;
-  color: var(--ink);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: inherit;
   text-decoration: none;
-  font-weight: 500;
+  transition: translate var(--dur-3) var(--ease-out);
 }
-.published a.question:hover {
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+/* Cả dòng bấm được: vùng bấm của link phủ toàn bộ thẻ li */
+.published a.question::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.published a.question:focus-visible {
+  outline: none;
+}
+.published:hover .question,
+.published:focus-within .question {
+  translate: 0.4rem 0;
 }
 .teaser {
-  margin: 0.2rem 0 0;
-  max-width: 60ch;
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  transition: color var(--dur-2) ease;
+}
+.published:hover .teaser,
+.published:focus-within .teaser {
+  color: #d6d6d6;
 }
 .badge {
   justify-self: start;
   font-size: 0.75rem;
-  padding: 0.1rem 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule-strong);
   border-radius: 999px;
-  background: var(--rule);
   color: var(--ink-soft);
 }
 
@@ -226,6 +314,15 @@ kbd {
   color: var(--ink-soft);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .question-list li::before,
+  .published .question,
+  .systems button,
+  .contexts button {
+    transition: none;
+  }
+}
+
 @media (max-width: 760px) {
   .explore {
     grid-template-columns: 1fr;
@@ -235,24 +332,23 @@ kbd {
   }
   .systems ul {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.4rem;
     overflow-x: auto;
     padding-bottom: 0.4rem;
     scrollbar-width: thin;
   }
   .systems button {
+    width: auto;
+    margin: 0;
     white-space: nowrap;
     border: 1px solid var(--rule-strong);
     border-radius: 999px;
-    padding: 0.35rem 0.8rem;
+    padding: 0.4rem 0.85rem;
   }
-  .systems button[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .question-list li {
+    grid-template-columns: 1fr;
   }
-  .count {
-    color: inherit;
-    opacity: 0.7;
+  .system {
+    padding-top: 0;
   }
 }

@@ -45,8 +45,9 @@
 
 .logo {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.35rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -57,8 +58,8 @@
 }
 
 .app-footer {
-  padding-block: 1.5rem 2rem;
-  border-top: 1px solid var(--rule);
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--ink);
   font-size: 0.85rem;
   color: var(--ink-soft);
 }

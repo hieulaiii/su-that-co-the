@@ -1,0 +1,108 @@
+/* Urate = vàng nhạt (dịch), vượt bão hoà = cam; tinh thể = trắng; viêm = đỏ cam; mục tiêu = xanh. */
+:host {
+  --c-water: #f2d38a;
+  --c-over: #ef8a6b;
+  --c-target: #8fd3c5;
+  --c-sat: #ef8a6b;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.label.small {
+  font-size: 13px;
+}
+.label.muted {
+  fill: var(--bench-label-muted);
+}
+.label.sat {
+  fill: var(--c-sat);
+}
+.label.target {
+  fill: var(--c-target);
+}
+.pipe {
+  stroke: var(--c-water);
+  stroke-linecap: round;
+  opacity: 0.8;
+  transition: stroke-width 350ms ease-out;
+}
+.valve circle {
+  fill: var(--bench);
+  stroke: var(--bench-label);
+  stroke-width: 2.5;
+}
+.valve line {
+  stroke: var(--bench-label);
+  stroke-width: 3;
+}
+.tank {
+  fill: var(--bench-tissue);
+  stroke: var(--bench-label-muted);
+  stroke-width: 2;
+}
+.water {
+  fill: var(--c-water);
+  opacity: 0.85;
+  transition:
+    y 400ms ease-out,
+    height 400ms ease-out,
+    fill 300ms ease;
+}
+.water[data-zone='above'] {
+  fill: var(--c-over);
+}
+.mark {
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.mark.sat {
+  stroke: var(--c-sat);
+}
+.mark.target {
+  stroke: var(--c-target);
+}
+.fire {
+  fill: #e0563b;
+  opacity: 0.4;
+  transition: opacity 400ms ease;
+}
+.fire.calm {
+  opacity: 0.08;
+}
+.bone {
+  fill: #e8e1d3;
+}
+.capsule {
+  fill: var(--bench-tissue);
+  stroke: #b9a6f0;
+  stroke-width: 2.5;
+}
+.needle {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: opacity 400ms ease;
+}
+.needle.fading {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe,
+  .water,
+  .fire,
+  .needle,
+  .seg span {
+    transition: none;
+  }
+}
