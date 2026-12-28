@@ -11,18 +11,17 @@ Chưa commit. Nằm chung cây làm việc với M8 (cũng chưa commit). Quyế
 4. `backend/.../V13__bai_gout.sql`: nội dung (8 mục), cấu hình hình, 5 nguồn, 4 câu quiz.
 5. `ContentApiIT` (sửa tại chỗ trên máy bạn): 20 bài, gout ở vị trí 9.
 
-## Nhận định của bạn, đối chiếu bằng chứng
+## Nội dung chính
 
-- **"Thận không lọc được urate"**: đúng hướng. Khoảng 2/3 urate do cơ thể tự sinh, 1/3 từ thức ăn; 2/3
-  thải qua thận. Phần lớn người urate cao là do thải kém; gen giải thích ~24% khác biệt, ăn uống < 1%
-  (Major 2018).
-- **"Tích ở các ngón chân"**: cần sửa một chút. Urate không trôi về ngón chân; nó tan khắp cơ thể và
-  **kết tinh** khi vượt ~6,8 mg/dL (~405 µmol/L). Ngón chân cái mát hơn nên urate dễ kết tinh ở đó.
-  Cơn đau là miễn dịch tấn công tinh thể. 85–90% người urate cao không có triệu chứng.
-- **"Nhiều mức độ"**: đúng. Tăng urate không triệu chứng → cơn cấp → giữa các cơn (tinh thể vẫn còn) →
-  gout mạn có tophi.
-- **"Đạm bị đổ oan"**: đúng. Choi NEJM 2004: thịt +41%, hải sản +51%, nhưng tổng đạm và rau giàu purin
-  không tăng nguy cơ; sữa −44%. Thêm: nước ngọt có đường từ 2 lon/ngày +85% (Choi BMJ 2008).
+- **Nguồn và đường thải urate**: khoảng 2/3 do cơ thể tự sinh, 1/3 từ thức ăn; 2/3 thải qua thận.
+  Phần lớn người urate cao là do thải kém; gen giải thích ~24% khác biệt, ăn uống < 1% (Major 2018).
+- **Kết tinh**: urate tan khắp cơ thể và kết tinh khi vượt ~6,8 mg/dL (~405 µmol/L). Ngón chân cái mát
+  hơn nên urate dễ kết tinh ở đó. Cơn đau là miễn dịch tấn công tinh thể. 85–90% người urate cao
+  không có triệu chứng.
+- **Các mức độ**: tăng urate không triệu chứng → cơn cấp → giữa các cơn (tinh thể vẫn còn) → gout mạn
+  có tophi.
+- **Ăn uống**: Choi NEJM 2004: thịt +41%, hải sản +51%, nhưng tổng đạm và rau giàu purin không tăng nguy
+  cơ; sữa −44%. Nước ngọt có đường từ 2 lon/ngày +85% (Choi BMJ 2008).
 
 ## Điều trị chuẩn (ACR 2020)
 
@@ -38,7 +37,7 @@ Chưa commit. Nằm chung cây làm việc với M8 (cũng chưa commit). Quyế
 
 - Mặc định: thận thải kém, ăn bình thường → mực nước giữa hai vạch, tinh thể đứng yên.
 - Bật thịt, bia, nước ngọt → nước dâng quá vạch bão hoà, chuyển màu cam, tinh thể tăng.
-- Bật "đạm từ đậu, trứng" → mực nước không đổi, hiện ghi chú "đạm bị đổ oan".
+- Bật "đạm từ đậu, trứng" → mực nước không đổi, hiện ghi chú đạm thực vật không làm tăng nguy cơ.
 - Bật "Sữa ít béo" với thận kém → xuống dưới bão hoà nhưng chưa tới mục tiêu: ăn uống giúp, chưa đủ.
 - "Allopurinol chỉnh tới mục tiêu" → van trên ống tự sinh, nước dưới vạch 6, tinh thể mờ dần.
 - "Đang lên cơn" → quầng đỏ quanh khớp; "Thuốc chống viêm" → quầng dịu, mực nước không đổi.

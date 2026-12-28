@@ -67,7 +67,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions").exchange();
 
             assertThat(response).hasStatusOk();
-            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(20);
+            assertThat(response).bodyJson().extractingPath("$.totalItems").isEqualTo(22);
             assertThat(response).bodyJson().extractingPath("$.items[0].slug").isEqualTo(LESSON);
             assertThat(response).bodyJson().extractingPath("$.items[0].status").isEqualTo("published");
             assertThat(response)
@@ -105,8 +105,16 @@ class ContentApiIT {
                     .bodyJson()
                     .extractingPath("$.items[8].slug")
                     .isEqualTo("gout-that-ra-la-gi-va-chua-the-nao");
-            assertThat(response).bodyJson().extractingPath("$.items[9].status").isEqualTo("planned");
-            assertThat(response).bodyJson().extractingPath("$.items[9].teaser").isNull();
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[9].slug")
+                    .isEqualTo("cholesterol-gay-benh-tim-mach-nhu-the-nao");
+            assertThat(response)
+                    .bodyJson()
+                    .extractingPath("$.items[10].slug")
+                    .isEqualTo("vi-sao-tinh-calo-khong-bao-gio-dung");
+            assertThat(response).bodyJson().extractingPath("$.items[11].status").isEqualTo("planned");
+            assertThat(response).bodyJson().extractingPath("$.items[11].teaser").isNull();
         }
 
         @Test
@@ -129,7 +137,9 @@ class ContentApiIT {
                             "vi-sao-duong-trong-mau-cao-lai-nguy-hiem",
                             "nhin-an-that-su-lam-gi-trong-co-the",
                             "bo-bua-sang-co-lam-dau-da-day-khong",
-                            "gout-that-ra-la-gi-va-chua-the-nao");
+                            "gout-that-ra-la-gi-va-chua-the-nao",
+                            "cholesterol-gay-benh-tim-mach-nhu-the-nao",
+                            "vi-sao-tinh-calo-khong-bao-gio-dung");
         }
 
         @Test
@@ -137,7 +147,7 @@ class ContentApiIT {
             var response = mvc.get().uri("/api/questions?size=5&page=2").exchange();
 
             assertThat(response).bodyJson().extractingPath("$.items").asArray().hasSize(5);
-            assertThat(response).bodyJson().extractingPath("$.totalPages").isEqualTo(4);
+            assertThat(response).bodyJson().extractingPath("$.totalPages").isEqualTo(5);
             assertThat(response).bodyJson().extractingPath("$.page").isEqualTo(2);
         }
 

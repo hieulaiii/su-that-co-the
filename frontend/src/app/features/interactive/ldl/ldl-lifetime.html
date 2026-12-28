@@ -1,0 +1,183 @@
+@let l = lumen();
+
+<div class="controls">
+  <fieldset>
+    <legend>LDL nền do gen</legend>
+    @for (b of config().bases; track b.id) {
+      <label class="seg" [attr.data-id]="b.id">
+        <input type="radio" name="ldl-base" [checked]="base() === b.id" (change)="base.set(b.id)" />
+        <span>{{ b.label }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Ăn uống thường xuyên <small>(không chọn = ăn bình thường)</small></legend>
+    @for (f of config().foods; track f.id) {
+      <label class="seg" [attr.data-id]="f.id">
+        <input type="checkbox" [checked]="foods().has(f.id)" (change)="toggle('foods', f.id)" />
+        <span>{{ f.label }}</span>
+      </label>
+    }
+    @for (n of notes(); track n) {
+      <p class="note" animate.enter="enter-rise">{{ n }}</p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Yếu tố làm thành mạch giữ LDL và viêm nhiều hơn</legend>
+    @for (r of config().risks; track r.id) {
+      <label class="seg" [attr.data-id]="r.id">
+        <input type="checkbox" [checked]="risks().has(r.id)" (change)="toggle('risks', r.id)" />
+        <span>{{ r.label }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Thuốc hạ LDL</legend>
+    @for (t of config().treatments; track t.id) {
+      <label class="seg" [attr.data-id]="t.id">
+        <input
+          type="radio"
+          name="ldl-treatment"
+          [checked]="treatment() === t.id"
+          (change)="treatment.set(t.id)"
+        />
+        <span>{{ t.label }}</span>
+      </label>
+    }
+    <p class="how">{{ selectedHow() }}</p>
+  </fieldset>
+</div>
+
+<figure class="panel">
+  <label class="age">
+    <span
+      >Tuổi <strong>{{ age() }}</strong></span
+    >
+    <input
+      type="range"
+      [min]="config().ages.min"
+      [max]="config().ages.max"
+      step="1"
+      [value]="age()"
+      (input)="onAge($event)"
+      aria-label="Tuổi"
+    />
+  </label>
+
+  <div class="figs">
+    <svg
+      class="bench"
+      [attr.viewBox]="'0 0 ' + A.w + ' ' + A.h"
+      role="img"
+      [attr.aria-label]="arterySummary()"
+    >
+      <circle class="wall" [attr.cx]="A.cx" [attr.cy]="A.cy" [attr.r]="A.wall" />
+      <circle class="plaque" [attr.cx]="A.cx" [attr.cy]="A.cy" [attr.r]="A.intima" />
+      <circle class="blood" [attr.cx]="l.cx" [attr.cy]="A.cy" [attr.r]="l.r" />
+      @for (m of macrophages(); track m.i) {
+        <circle
+          class="macro"
+          animate.enter="enter-pop"
+          animate.leave="leave-pop"
+          [attr.cx]="m.x"
+          [attr.cy]="m.y"
+          r="5"
+        />
+      }
+      @for (p of particles(); track p.i) {
+        <circle
+          class="ldl"
+          animate.enter="enter-pop"
+          animate.leave="leave-pop"
+          [attr.cx]="p.x"
+          [attr.cy]="p.y"
+          r="4.5"
+        />
+      }
+      <text class="label" [attr.x]="A.cx" y="22" text-anchor="middle">Mặt cắt động mạch</text>
+      <text class="label small muted" [attr.x]="A.cx" [attr.y]="A.h - 24" text-anchor="middle">
+        Đỏ sẫm: lòng mạch. Vàng kem: mảng xơ vữa.
+      </text>
+      <text class="label small muted" [attr.x]="A.cx" [attr.y]="A.h - 6" text-anchor="middle">
+        Chấm vàng: hạt LDL{{ inflamed() ? '. Chấm đỏ: tế bào viêm.' : '.' }}
+      </text>
+    </svg>
+
+    <svg
+      class="bench"
+      [attr.viewBox]="'0 0 ' + C.w + ' ' + C.h"
+      role="img"
+      [attr.aria-label]="chartSummary()"
+    >
+      <text class="label" [attr.x]="C.left" y="20">Gánh nặng LDL tích luỹ</text>
+      <rect
+        class="risk-zone"
+        [attr.x]="C.left"
+        [attr.y]="C.top"
+        [attr.width]="C.right - C.left"
+        [attr.height]="thresholdY() - C.top"
+      />
+      <line
+        class="threshold"
+        [attr.x1]="C.left"
+        [attr.x2]="C.right"
+        [attr.y1]="thresholdY()"
+        [attr.y2]="thresholdY()"
+      />
+      <text class="label small warn" [attr.x]="C.left + 6" [attr.y]="C.top + 16">
+        vùng dễ có biến cố
+      </text>
+      <line
+        class="axis"
+        [attr.x1]="C.left"
+        [attr.x2]="C.right"
+        [attr.y1]="C.bottom"
+        [attr.y2]="C.bottom"
+      />
+      @for (t of ticks(); track t.a) {
+        <text
+          class="label small muted"
+          [attr.x]="t.x"
+          [attr.y]="C.bottom + 18"
+          text-anchor="middle"
+        >
+          {{ t.a }}
+        </text>
+      }
+      <text class="label small muted" [attr.x]="C.right" [attr.y]="C.bottom + 36" text-anchor="end">
+        tuổi
+      </text>
+      <path class="curve" [attr.d]="path()" />
+      <line
+        class="now"
+        [attr.x1]="marker().x"
+        [attr.x2]="marker().x"
+        [attr.y1]="C.top"
+        [attr.y2]="C.bottom"
+      />
+      <circle class="dot" [attr.cx]="marker().x" [attr.cy]="marker().y" r="6" />
+    </svg>
+  </div>
+
+  <div class="verdicts" aria-live="polite">
+    <section class="verdict" data-id="ldl">
+      <h4>LDL lúc {{ age() }} tuổi</h4>
+      <h5>Khoảng {{ ldlText() }} mmol/L</h5>
+      <p>{{ crossText() }}</p>
+    </section>
+    <section class="verdict" data-id="plaque" [class.alert]="zone() === 'risk'">
+      <h4>Mảng xơ vữa</h4>
+      @for (v of [verdict()]; track v.title) {
+        <div animate.enter="enter-rise">
+          <h5>{{ v.title }}</h5>
+          <p>{{ v.text }}</p>
+        </div>
+      }
+    </section>
+  </div>
+
+  <figcaption>{{ config().caption }}</figcaption>
+</figure>

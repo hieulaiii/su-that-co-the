@@ -11,13 +11,13 @@ tách được nhánh mới. Cách tách ở cuối tài liệu. Quyết định
 4. `backend/.../V12__bai_dau_da_day.sql`: nội dung (10 mục), cấu hình hình, 5 nguồn, 4 câu quiz.
 5. `ContentApiIT` (sửa tại chỗ trên máy bạn): 19 bài, bài mới ở vị trí 8.
 
-## Trả lời các câu hỏi của bài
+## Nội dung chính
 
 - **Bụng rỗng có gây loét?** Không có bằng chứng. Dạ dày luôn chua, kể cả lúc đói (chua nhất về đêm),
   nhưng có lớp nhày + bicarbonat. Khảo sát "ăn thất thường hay khó tiêu" chỉ là cắt ngang.
-- **Vì sao đói thì xót?** Cách hiểu "lớp nhày tổn thương, đói thì axit làm xót" là đúng hướng; vết loét
-  có trước, cái đói làm lộ ra. NIDDK: có người đau khi đói và đỡ sau ăn, có người ăn vào lại đau hơn.
-- **Phải ăn để trung hoà?** Đúng một phần: thức ăn đệm tạm thời (bữa nhiều mỡ ~150 phút pH > 4, bữa sáng
+- **Vì sao đói thì xót?** Khi lớp nhày đã có chỗ hở, bụng rỗng không có thức ăn đệm nên axit chạm vào
+  vết loét; vết loét có trước, cái đói làm lộ ra. NIDDK: có người đau khi đói và đỡ sau ăn, có người ăn vào lại đau hơn.
+- **Thức ăn có trung hoà axit?** Chỉ tạm thời: thức ăn đệm (bữa nhiều mỡ ~150 phút pH > 4, bữa sáng
   nhạt không lên quá 4 — Vo 2005), rồi chính nó kích thích tiết thêm.
 - **Thừa hay thiếu axit?** Tuỳ bệnh: loét tá tràng thường chua hơn; viêm dạ dày mạn ở tuổi cao thì giảm;
   trào ngược là axit đi sai chỗ; khó tiêu chức năng thường axit bình thường.
@@ -25,7 +25,7 @@ tách được nhánh mới. Cách tách ở cuối tài liệu. Quyết định
   khuyên kiêng món nào; bỏ thuốc lá có ích.
 - **Phổ biến nhất?** Khó tiêu chức năng (~70% người khó tiêu), trào ngược, viêm do H. pylori (~3/4 người
   lớn ở Hà Nội, Hà Tây có kháng thể — Hoang 2005), loét.
-- **Thuốc chỉ chữa ngọn?** Không hẳn: bớt axit thì niêm mạc tự lành (PPI lành > 90% loét tá tràng sau
+- **Thuốc giảm axit chữa gì?** Bớt axit thì niêm mạc tự lành (PPI lành > 90% loét tá tràng sau
   4 tuần), nhưng gốc là H. pylori hoặc NSAID phải xử lý. Việt Nam kháng kháng sinh tăng (VNAGE 2022).
 
 ## Hình đọc thế nào

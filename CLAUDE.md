@@ -8,6 +8,9 @@
 - Nguồn mỗi bài: khoảng 5 nguồn chính, chọn nguồn lớn nhất (cơ quan y tế, sách giáo khoa, hướng dẫn của
   hội chuyên ngành, tạp chí lớn). Nghiên cứu phụ không đưa vào danh sách link, ghi tên tác giả và năm
   ngay trong câu (ví dụ "Webber 1994") để vẫn tra lại được.
+- Giọng nội dung: trình bày sự thật và các hiểu nhầm phổ biến về cơ thể, không nhắc tới, đánh giá hay
+  tranh luận với quan điểm cá nhân của người đặt yêu cầu (repo công khai). Không viết kiểu "nhận định
+  này đúng", "cách hiểu này đúng một nửa". Áp dụng cho cả bài học, ADR và tài liệu rà soát.
 - Giải thích ngắn gọn quyết định thiết kế quan trọng vào docs/adr/ để tôi học.
 
 ## Backend (Java 21, Spring Boot 4.2) — xem docs/adr/0002

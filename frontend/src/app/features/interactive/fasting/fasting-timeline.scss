@@ -92,11 +92,14 @@
   .tick {
     font-size: 22px;
   }
-  // Màn hẹp: bỏ chữ “cao/thấp” (đã có thanh đọc số bên dưới) và chữ mốc 4 giờ.
-  .axis-label,
-  .tick.minor {
+  // Màn hẹp: bỏ chữ “cao/thấp”.
+  .axis-label {
     display: none;
   }
+}
+// Mốc 4 giờ đứng sát mốc 0 nên chỉ giữ vạch, không ghi chữ (nút mốc bên dưới vẫn có “4 giờ”).
+.tick.minor {
+  display: none;
 }
 
 .legend {

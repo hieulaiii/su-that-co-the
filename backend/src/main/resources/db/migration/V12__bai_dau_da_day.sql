@@ -38,14 +38,14 @@ SELECT id, 1, 'PUBLISHED',
     "paragraphs": [
       "Việc tiết axit được thức ăn khởi động: chỉ nghĩ tới, ngửi hay nếm món ăn cũng đã kích thích. Giữa các bữa, dạ dày vẫn tiết một lượng nhỏ liên tục; đo suốt 24 giờ thì lòng dạ dày chua nhất vào buổi tối và ban đêm (Merki 1988).",
       "Khi ăn, dạ dày tiết nhiều axit hơn hẳn, nhưng thức ăn đệm axit nên lòng dạ dày bớt chua trong một thời gian. Thời gian này tuỳ bữa: một nghiên cứu đo pH thấy bữa tối nhiều mỡ giữ pH trên 4 khoảng 150 phút, bữa trưa cay khoảng 45 phút, còn bữa sáng nhạt không lúc nào đưa pH lên quá 4 (Vo 2005).",
-      "Vậy câu “phải ăn để trung hoà axit” chỉ đúng một phần: thức ăn làm dịu lòng dạ dày tạm thời, rồi chính nó kích thích tiết thêm axit."
+      "Nói cách khác, thức ăn chỉ làm dịu lòng dạ dày tạm thời, rồi chính nó kích thích tiết thêm axit."
     ]
   },
   {
     "id": "dau-khi-doi",
     "title": "Cơn đau khi đói từ đâu ra?",
     "paragraphs": [
-      "Cách hiểu “lớp nhày bị tổn thương, đói thì axit làm xót” là đúng hướng. Với một số người bị loét, cơn đau đến khi bụng rỗng hoặc ban đêm và đỡ một lúc sau khi ăn; với người khác, ăn vào lại đau hơn. Nhiều người bị loét mà không thấy gì cho tới khi có biến chứng.",
+      "Với một số người bị loét, cơn đau đến khi bụng rỗng hoặc ban đêm và đỡ một lúc sau khi ăn; với người khác, ăn vào lại đau hơn. Nhiều người bị loét mà không thấy gì cho tới khi có biến chứng.",
       "Điều quan trọng là thứ tự: vết loét có trước, cái đói chỉ làm lộ ra. Hai nguyên nhân gây loét thường gặp nhất là vi khuẩn H. pylori và thuốc giảm đau chống viêm không steroid (NSAID: aspirin, ibuprofen, naproxen…). Một tổng quan năm 2024 ước tính H. pylori có mặt ở khoảng 42% người bị loét, NSAID ở khoảng 36% (JAMA 2024).",
       "Bỏ bữa sáng thì sao? Một số khảo sát thấy người ăn uống thất thường hay than khó tiêu hơn, nhưng các khảo sát này chụp một thời điểm nên không cho biết cái nào gây ra cái nào. Chưa có bằng chứng bỏ bữa tự làm thủng lớp bảo vệ. Vì vậy người dạ dày khoẻ ăn một bữa tối vẫn thấy bình thường."
     ]

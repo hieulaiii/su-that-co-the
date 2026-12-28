@@ -5,9 +5,8 @@
 
 ## Bối cảnh
 
-Bài gout phải sửa hai hiểu lầm phổ biến: "urate thừa trôi xuống ngón chân" (thật ra là kết tinh khi vượt
-ngưỡng bão hoà) và "kiêng thịt là chữa được" (ăn uống chỉ góp phần nhỏ, gen và thận góp phần lớn). Đồng
-thời phải cho thấy điều trị chuẩn gồm hai việc khác nhau: dập cơn và hạ urate.
+Bài gout cần cho thấy hai điều: urate kết tinh khi vượt ngưỡng bão hoà, và ăn uống chỉ góp phần nhỏ so
+với gen và thận. Đồng thời phải cho thấy điều trị chuẩn gồm hai việc khác nhau: dập cơn và hạ urate.
 
 ## Quyết định
 
@@ -27,7 +26,7 @@ thời phải cho thấy điều trị chuẩn gồm hai việc khác nhau: dậ
    thoại (CSS grid `auto-fit`). Bỏ cách phóng chữ bằng container query đã dùng ở M6–M8, vì một khung
    680 px thu về 324 px làm chữ chồng nhau dù phóng to.
 6. **Ghi chú theo món** (`UrateFood.note`): chọn "đạm từ đậu, trứng" thì mực nước không đổi và hiện
-   ghi chú có nguồn. Cách này trả lời thẳng câu "đạm bị đổ oan" ngay trên hình.
+   ghi chú có nguồn. Cách này cho thấy ngay trên hình rằng tổng lượng đạm không làm tăng urate.
 
 ## Hệ quả
 

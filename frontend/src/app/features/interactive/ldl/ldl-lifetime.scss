@@ -1,0 +1,98 @@
+/* LDL = vàng, mảng xơ vữa = vàng kem, máu = đỏ sẫm, thành mạch = hồng, viêm = đỏ cam, vùng nguy cơ = cam. */
+:host {
+  --c-ldl: #f2c46d;
+  --c-plaque: #eadba8;
+  --c-blood: #7a2430;
+  --c-wall: #d9a0a0;
+  --c-warn: #ef8a6b;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+.label {
+  fill: var(--bench-label);
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+.label.small {
+  font-size: 13px;
+}
+.label.muted {
+  fill: var(--bench-label-muted);
+}
+.label.dark {
+  fill: var(--bench-label);
+  font-weight: 600;
+}
+.label.warn {
+  fill: var(--c-warn);
+}
+.age {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+}
+.age input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.wall {
+  fill: var(--c-wall);
+}
+.plaque {
+  fill: var(--c-plaque);
+}
+.macro {
+  fill: #e0563b;
+}
+.blood {
+  fill: var(--c-blood);
+  transition:
+    r 300ms ease-out,
+    cx 300ms ease-out;
+}
+.ldl {
+  fill: var(--c-ldl);
+}
+.risk-zone {
+  fill: var(--c-warn);
+  opacity: 0.12;
+}
+.threshold {
+  stroke: var(--c-warn);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.axis {
+  stroke: var(--bench-label-muted);
+  stroke-width: 1;
+}
+.curve {
+  fill: none;
+  stroke: var(--c-ldl);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.now {
+  stroke: var(--bench-label-muted);
+  stroke-dasharray: 3 4;
+}
+.dot {
+  fill: var(--c-ldl);
+  stroke: var(--bench);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blood,
+  .seg span {
+    transition: none;
+  }
+}

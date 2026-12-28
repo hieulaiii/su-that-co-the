@@ -84,7 +84,7 @@ SELECT id, 1, 'PUBLISHED',
     "id": "so-bua",
     "title": "1, 2, 3 bữa hay ăn vặt: cái gì thực sự khác?",
     "paragraphs": [
-      "Số bữa không làm đổi tiêu hao năng lượng: đo bằng buồng chuyển hoá và nước đánh dấu, ăn rải nhiều bữa nhỏ hay dồn ít bữa lớn tiêu hao 24 giờ như nhau (Bellisle 1997). Câu “ăn nhiều bữa nhỏ để đẩy trao đổi chất” không đúng; câu “cơ thể sinh ra để ăn 3 bữa” cũng không có cơ sở sinh lý.",
+      "Số bữa không làm đổi tiêu hao năng lượng: đo bằng buồng chuyển hoá và nước đánh dấu, ăn rải nhiều bữa nhỏ hay dồn ít bữa lớn tiêu hao 24 giờ như nhau (Bellisle 1997). Câu “ăn nhiều bữa nhỏ để đẩy trao đổi chất” không đúng; cũng không có lý do sinh lý nào buộc phải ăn đúng 3 bữa.",
       "Các thử nghiệm ngẫu nhiên so sánh trực tiếp: ăn trong khung 8 giờ kèm giảm calo không giảm cân, giảm mỡ hơn giảm calo thường sau 12 tháng (NEJM 2022); ăn 12h-20h không cần đếm calo giảm cân hơn nhóm chứng nhưng không hơn giảm calo (Annals 2023); kiểu 16:8 so với 3 bữa trong 12 tuần không khác biệt có ý nghĩa (TREAT 2020). Nhịn theo giờ hiệu quả chủ yếu vì dễ ăn ít đi.",
       "Điều cơ thể thật sự có là nhịp sinh học: cùng một bữa ăn, đường huyết sau ăn lúc 8 giờ tối cao hơn khoảng 17% so với 8 giờ sáng (Morris 2015). Ăn trong 6 giờ, xong trước 3 giờ chiều cải thiện độ nhạy insulin ở nam giới tiền tiểu đường dù không giảm cân (Sutton 2018); ngược lại, ăn muộn với cùng lượng calo làm đói hơn và giảm tiêu hao lúc thức (Vujović 2022). Ăn vặt nhiều đường vào buổi chiều tối (trà sữa, bánh kẹo) vừa thêm năng lượng, vừa thêm những lần insulin nhô lên, lại rơi vào giờ cơ thể dung nạp đường kém."
     ]

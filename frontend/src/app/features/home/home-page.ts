@@ -1,7 +1,8 @@
-import { Component, ElementRef, input, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { injectCatalog } from '../../core/content/inject-content';
 import { injectRecentLessons } from '../../core/progress/inject-recent-lessons';
+import { injectTypewriter } from '../../shared/motion/inject-typewriter';
 import { injectQuestionSearch } from './inject-question-search';
 
 /**
@@ -29,6 +30,19 @@ export default class HomePage {
   });
 
   private readonly searchBox = viewChild<ElementRef<HTMLInputElement>>('searchBox');
+  protected readonly focused = signal(false);
+
+  /** Các câu "Vì sao…?" đã xuất bản, bỏ chữ "Vì sao" và dấu hỏi, để gõ dần trong ô tìm kiếm */
+  private readonly phrases = computed(() => {
+    const list = (this.catalog.value()?.questions ?? [])
+      .filter((q) => q.status === 'published' && /^Vì sao /i.test(q.question))
+      .map((q) => q.question.replace(/^Vì sao /i, '').replace(/\?$/, ''));
+    return list.length ? list : ['bị cận thị'];
+  });
+  protected readonly placeholder = injectTypewriter(
+    this.phrases,
+    computed(() => this.focused() || !!this.q()),
+  );
 
   protected onType(event: Event): void {
     this.search.setQuery((event.target as HTMLInputElement).value);

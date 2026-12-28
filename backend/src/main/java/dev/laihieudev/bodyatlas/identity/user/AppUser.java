@@ -89,10 +89,6 @@ public class AppUser {
         return email.strip().toLowerCase(Locale.ROOT);
     }
 
-    public static String normalizeEmail(String email){
-    return email.strip().toLowerCase(Locale.ROOT)
-    }
-
     public long id() {
         if (id == null) {
             throw new IllegalStateException("User chưa được lưu vào DB nên chưa có id");

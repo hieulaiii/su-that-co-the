@@ -1,0 +1,172 @@
+@let m = meal();
+@let d = day();
+
+<div class="controls">
+  <fieldset>
+    <legend>Một phần ăn</legend>
+    @for (o of config().meals; track o.id) {
+      <label class="seg" [attr.data-id]="o.id">
+        <input
+          type="radio"
+          name="cal-meal"
+          [checked]="mealId() === o.id"
+          (change)="mealId.set(o.id)"
+        />
+        <span>{{ o.label }}</span>
+      </label>
+    }
+    <p class="how">{{ m.note }}</p>
+  </fieldset>
+</div>
+
+<figure class="panel">
+  <svg
+    class="bench funnel"
+    [attr.viewBox]="'0 0 ' + F.w + ' ' + (fh() + 18)"
+    role="img"
+    [attr.aria-label]="
+      m.label +
+      ': nhãn ' +
+      m.labelKcal +
+      ' kcal, cơ thể dùng khoảng ' +
+      r10(rows()[3].lo) +
+      ' đến ' +
+      r10(rows()[3].hi) +
+      ' kcal'
+    "
+  >
+    @for (t of ticks(); track t.v) {
+      <line
+        class="grid"
+        [attr.x1]="t.x"
+        [attr.x2]="t.x"
+        [attr.y1]="F.top - 8"
+        [attr.y2]="fh() - 10"
+      />
+      <text class="tick" [class.minor]="t.v % 200 !== 0" [attr.x]="t.x" [attr.y]="fh() + 6">
+        {{ t.v }}
+      </text>
+    }
+    <line
+      class="label-line"
+      [attr.x1]="x(m.labelKcal)"
+      [attr.x2]="x(m.labelKcal)"
+      [attr.y1]="F.top - 14"
+      [attr.y2]="fh() - 10"
+    />
+    @for (r of rows(); track r.id) {
+      <g class="row" [style.--i]="r.i">
+        <text class="name" x="8" [attr.y]="r.y + 19">{{ r.label }}</text>
+        <rect
+          class="band"
+          [class.point]="r.x2 - r.x1 < 4"
+          [attr.x]="r.x1 - (r.x2 - r.x1 < 4 ? 3 : 0)"
+          [attr.width]="r.x2 - r.x1 < 4 ? 6 : r.x2 - r.x1"
+          [attr.y]="r.y + 7"
+          height="16"
+          rx="8"
+        />
+        <text class="range" [attr.x]="F.value" [attr.y]="r.y + 19">
+          {{ r.x2 - r.x1 < 4 ? r10(r.lo) : r10(r.lo) + '–' + r10(r.hi) }} kcal
+        </text>
+        <title>{{ r.hint }}</title>
+      </g>
+    }
+  </svg>
+  <ol class="steps">
+    @for (r of rows(); track r.id) {
+      <li>
+        <strong>{{ r.label }}</strong> {{ r.hint }}
+      </li>
+    }
+  </ol>
+</figure>
+
+<div class="controls">
+  <fieldset>
+    <legend>Một ngày: ghi lượng ăn bằng</legend>
+    @for (o of config().day.methods; track o.id) {
+      <label class="seg" [attr.data-id]="o.id">
+        <input
+          type="radio"
+          name="cal-method"
+          [checked]="method() === o.id"
+          (change)="method.set(o.id)"
+        />
+        <span>{{ o.label }}</span>
+      </label>
+    }
+  </fieldset>
+  <fieldset>
+    <legend>Ước tiêu hao bằng</legend>
+    @for (o of config().day.burnSources; track o.id) {
+      <label class="seg" [attr.data-id]="o.id">
+        <input
+          type="radio"
+          name="cal-burn"
+          [checked]="burnId() === o.id"
+          (change)="burnId.set(o.id)"
+        />
+        <span>{{ o.label }}</span>
+      </label>
+    }
+  </fieldset>
+</div>
+
+<figure class="panel">
+  <svg
+    class="bench day"
+    [attr.viewBox]="'0 0 ' + D.w + ' ' + D.h"
+    role="img"
+    [attr.aria-label]="
+      'Trên giấy ' +
+      signed(d.planned) +
+      ' kcal mỗi ngày; thực tế từ ' +
+      signed(d.balance[0]) +
+      ' đến ' +
+      signed(d.balance[1]) +
+      ' kcal'
+    "
+  >
+    <text class="side" [attr.x]="D.left" y="20">thâm hụt</text>
+    <text class="side end" [attr.x]="D.right" y="20">dư</text>
+    <line
+      class="axis"
+      [attr.x1]="D.left"
+      [attr.x2]="D.right"
+      [attr.y1]="D.axis"
+      [attr.y2]="D.axis"
+    />
+    <line class="zero" [attr.x1]="dx(0)" [attr.x2]="dx(0)" y1="30" [attr.y2]="D.axis + 16" />
+    <text class="tick" [attr.x]="dx(0)" [attr.y]="D.axis + 32">0</text>
+    <rect
+      class="spread"
+      [attr.x]="dx(d.balance[0])"
+      [attr.width]="dx(d.balance[1]) - dx(d.balance[0])"
+      [attr.y]="D.axis - 12"
+      height="24"
+      rx="12"
+    />
+    <circle class="plan" [attr.cx]="dx(d.planned)" [attr.cy]="D.axis" r="7" />
+    <text class="plan-label" [attr.x]="dx(d.planned)" [attr.y]="D.axis - 22">
+      trên giấy {{ signed(d.planned) }}
+    </text>
+  </svg>
+  <figcaption>
+    Ăn ghi lại {{ config().day.intake.toLocaleString('vi-VN') }} kcal → thật
+    {{ r10(d.intake[0]).toLocaleString('vi-VN') }}–{{ r10(d.intake[1]).toLocaleString('vi-VN') }}.
+    Tiêu hao ước {{ config().day.burn.toLocaleString('vi-VN') }} → thật
+    {{ r10(d.burn[0]).toLocaleString('vi-VN') }}–{{ r10(d.burn[1]).toLocaleString('vi-VN') }}. Chênh
+    lệch thật {{ signed(d.balance[0]) }} đến {{ signed(d.balance[1]) }} kcal/ngày.
+  </figcaption>
+</figure>
+
+@let v = verdict();
+<div class="verdicts">
+  <article class="verdict" [class.alert]="d.key === 'uncertain'" animate.enter="enter-rise">
+    <h5>{{ v.title }}</h5>
+    <p>{{ v.text }}</p>
+  </article>
+</div>
+
+<p class="caption">{{ config().caption }}</p>

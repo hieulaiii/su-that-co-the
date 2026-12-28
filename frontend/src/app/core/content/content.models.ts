@@ -390,7 +390,9 @@ export type InteractiveConfig =
   | GlucoseGaugeConfig
   | FastingExplorerConfig
   | StomachWallConfig
-  | UrateBalanceConfig;
+  | UrateBalanceConfig
+  | LdlLifetimeConfig
+  | CalorieFunnelConfig;
 
 // ---------- Bài học ----------
 
@@ -565,6 +567,112 @@ export interface UrateBalanceConfig {
     readonly urate: Readonly<Record<UrateZone, UrateVerdict>>;
     readonly crystals: Readonly<Record<CrystalState, UrateVerdict>>;
     readonly flare: Readonly<Record<FlareState, UrateVerdict>>;
+  };
+  readonly caption: string;
+}
+
+export type PlaqueZone = 'early' | 'growing' | 'risk';
+
+export interface LdlBase {
+  readonly id: string;
+  readonly label: string;
+  /** LDL nền do gen, mmol/L */
+  readonly ldl: number;
+}
+
+export interface LdlFood {
+  readonly id: string;
+  readonly label: string;
+  /** Cộng vào LDL, mmol/L (âm = giảm) */
+  readonly ldl: number;
+  readonly note?: string;
+}
+
+export interface LdlRisk {
+  readonly id: string;
+  readonly label: string;
+  /** Hệ số nhân tốc độ LDL bị giữ lại trong thành mạch */
+  readonly factor: number;
+}
+
+export interface LdlTreatment {
+  readonly id: string;
+  readonly label: string;
+  readonly how: string;
+  /** Tuổi bắt đầu dùng thuốc; không có = không dùng */
+  readonly fromAge?: number;
+  /** Hệ số nhân LDL khi đang dùng thuốc */
+  readonly factor: number;
+}
+
+export interface LdlLifetimeConfig {
+  readonly type: 'ldl-lifetime';
+  readonly title: string;
+  readonly ages: { readonly min: number; readonly max: number; readonly start: number };
+  /** Gánh nặng (mmol/L × năm, đã nhân yếu tố nguy cơ) bắt đầu vùng dễ có biến cố — minh hoạ */
+  readonly threshold: number;
+  readonly bases: readonly LdlBase[];
+  readonly foods: readonly LdlFood[];
+  readonly risks: readonly LdlRisk[];
+  readonly treatments: readonly LdlTreatment[];
+  readonly verdicts: Readonly<
+    Record<PlaqueZone, { readonly title: string; readonly text: string }>
+  >;
+  /** Câu về tuổi chạm vùng nguy cơ; {age} được thay bằng số tuổi */
+  readonly crossText: string;
+  readonly noCrossText: string;
+  readonly caption: string;
+}
+
+/** Khoảng hệ số [thấp, cao] nhân lên một con số */
+export type Range = readonly [number, number];
+
+export interface CalorieMeal {
+  readonly id: string;
+  readonly label: string;
+  /** Con số trên nhãn hoặc bảng tra, kcal */
+  readonly labelKcal: number;
+  /** Phần năng lượng từ đạm, tinh bột, chất béo (cộng lại bằng 1) */
+  readonly protein: number;
+  readonly carb: number;
+  readonly fat: number;
+  /** Năng lượng thật trong phần ăn so với nhãn */
+  readonly content: Range;
+  /** Phần hấp thu so với cách tính Atwater (đã trừ thất thoát trung bình) */
+  readonly absorb: Range;
+  readonly note: string;
+}
+
+export interface CalorieChoice {
+  readonly id: string;
+  readonly label: string;
+  /** Khoảng sai số của cách đo này */
+  readonly factor: Range;
+}
+
+export type CalorieStageId = 'label' | 'content' | 'absorbed' | 'net';
+export type BalanceKey = 'uncertain' | 'deficit' | 'surplus';
+
+export interface CalorieFunnelConfig {
+  readonly type: 'calorie-funnel';
+  readonly title: string;
+  readonly meals: readonly CalorieMeal[];
+  /** Chi phí tiêu hoá (phần năng lượng mất khi tiêu hoá) theo từng chất */
+  readonly tef: { readonly protein: Range; readonly carb: Range; readonly fat: Range };
+  readonly stages: readonly {
+    readonly id: CalorieStageId;
+    readonly label: string;
+    readonly hint: string;
+  }[];
+  readonly day: {
+    /** Lượng ăn ghi lại và tiêu hao ước tính, kcal/ngày */
+    readonly intake: number;
+    readonly burn: number;
+    readonly methods: readonly CalorieChoice[];
+    readonly burnSources: readonly CalorieChoice[];
+    readonly verdicts: Readonly<
+      Record<BalanceKey, { readonly title: string; readonly text: string }>
+    >;
   };
   readonly caption: string;
 }

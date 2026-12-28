@@ -8,86 +8,10 @@
   gap: 1rem;
 }
 
-.controls {
-  display: grid;
-  gap: 0.7rem;
-}
-fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-legend {
-  width: 100%;
-  margin-bottom: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-legend small {
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-.seg {
-  position: relative;
-  cursor: pointer;
-}
-.seg input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.seg span {
-  display: inline-block;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 0.9rem;
-  transition:
-    background 200ms ease,
-    color 200ms ease;
-}
-.seg input:checked + span {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-.seg input:focus-visible + span {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-.how,
-.note {
-  width: 100%;
-  margin: 0.2rem 0 0;
-  font-size: 0.88rem;
-  color: var(--ink-soft);
-}
-.note {
-  color: var(--ok);
-  font-weight: 600;
-}
-
 .panel {
   display: grid;
   gap: 0.8rem;
   margin: 0;
-}
-.figs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 0.6rem;
-}
-.bench {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--bench);
-  border-radius: 6px;
 }
 .label {
   fill: var(--bench-label);
@@ -171,40 +95,6 @@ legend small {
 }
 .needle.fading {
   opacity: 0.35;
-}
-
-.verdicts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.6rem;
-}
-.verdict {
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--surface);
-}
-.verdict.alert {
-  border-color: var(--warn);
-  background: var(--warn-wash);
-}
-.verdict h4 {
-  margin: 0 0 0.25rem;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-}
-.verdict h5 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
-}
-.verdict p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-figcaption {
-  font-size: 0.82rem;
-  color: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {

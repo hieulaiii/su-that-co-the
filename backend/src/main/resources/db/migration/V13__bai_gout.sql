@@ -34,9 +34,9 @@ SELECT id, 1, 'PUBLISHED',
   },
   {
     "id": "tinh-the",
-    "title": "Gout là tinh thể, không phải urate trôi xuống ngón chân",
+    "title": "Gout là bệnh của tinh thể urate",
     "paragraphs": [
-      "Cách hiểu “thận không lọc được nên urate tích ở ngón chân” đúng một nửa. Urate thừa không trôi về một chỗ: nó tan trong máu và dịch khắp cơ thể, như đường tan trong nước. Tới khoảng 6,8 mg/dL (khoảng 405 µmol/L, đơn vị phiếu xét nghiệm ở Việt Nam hay dùng) thì dịch cơ thể bão hoà, urate bắt đầu kết tủa thành tinh thể hình kim.",
+      "Urate thừa không trôi về một chỗ: nó tan trong máu và dịch khắp cơ thể, như đường tan trong nước. Tới khoảng 6,8 mg/dL (khoảng 405 µmol/L, đơn vị phiếu xét nghiệm ở Việt Nam hay dùng) thì dịch cơ thể bão hoà, urate bắt đầu kết tủa thành tinh thể hình kim.",
       "Tinh thể hay hình thành ở chỗ lạnh và ít mạch máu: nhiệt độ thấp làm urate khó tan hơn. Vì vậy khớp ngón chân cái, xa tim nhất, thường là chỗ đầu tiên. Tinh thể có thể nằm im nhiều năm; cơn gout là lúc hệ miễn dịch phát hiện và tấn công chúng, gây sưng, nóng, đỏ, đau dữ dội.",
       "Urate cao chưa chắc thành gout: phần lớn người tăng urate máu (khoảng 85-90%) không có triệu chứng."
     ]
@@ -53,9 +53,9 @@ SELECT id, 1, 'PUBLISHED',
   },
   {
     "id": "dam-bi-oan",
-    "title": "Thịt đỏ, hải sản và chuyện đạm bị “đổ oan”",
+    "title": "Purin, đạm và đồ uống ngọt: thứ nào làm tăng nguy cơ?",
     "paragraphs": [
-      "Nhận định này đúng. Nghiên cứu theo dõi 47.150 nam giới trong 12 năm (Choi, NEJM 2004) thấy nhóm ăn nhiều thịt nhất có nguy cơ gout cao hơn khoảng 41%, nhiều hải sản nhất cao hơn khoảng 51%. Nhưng tổng lượng đạm và rau giàu purin (đậu, nấm, súp lơ…) không làm tăng nguy cơ; nhóm uống nhiều sữa nhất còn giảm khoảng 44%.",
+      "Nghiên cứu theo dõi 47.150 nam giới trong 12 năm (Choi, NEJM 2004) thấy nhóm ăn nhiều thịt nhất có nguy cơ gout cao hơn khoảng 41%, nhiều hải sản nhất cao hơn khoảng 51%. Nhưng tổng lượng đạm và rau giàu purin (đậu, nấm, súp lơ…) không làm tăng nguy cơ; nhóm uống nhiều sữa nhất còn giảm khoảng 44%.",
       "Vậy thủ phạm là purin từ thịt, nội tạng và hải sản, không phải bản thân đạm. Đạm từ đậu, trứng, sữa không làm tăng nguy cơ.",
       "Hai thứ hay bị bỏ quên là bia và đồ uống ngọt. Fructose trong nước ngọt, trà sữa làm gan sinh thêm urate: uống từ 2 lon nước ngọt có đường mỗi ngày tăng nguy cơ gout khoảng 85%, nước ngọt không đường thì không (Choi, BMJ 2008).",
       "Dù vậy, như phần trên, ăn uống chỉ giải thích phần nhỏ mức urate. Ăn kiêng giúp, nhưng hiếm khi đủ để đưa người đã bị gout xuống dưới mục tiêu."
@@ -116,7 +116,7 @@ SELECT id, 1, 'PUBLISHED',
     { "id": "bia", "label": "Bia, rượu", "production": 0.1 },
     { "id": "nuoc-ngot", "label": "Nước ngọt, trà sữa", "production": 0.08 },
     { "id": "sua", "label": "Sữa ít béo", "production": -0.05 },
-    { "id": "dam-thuc-vat", "label": "Nhiều đạm từ đậu, trứng", "production": 0, "note": "Đạm từ đậu, trứng, sữa không làm tăng nguy cơ gout (Choi, NEJM 2004): đạm bị đổ oan." }
+    { "id": "dam-thuc-vat", "label": "Nhiều đạm từ đậu, trứng", "production": 0, "note": "Đạm từ đậu, trứng, sữa không làm tăng nguy cơ gout (Choi, NEJM 2004)." }
   ],
   "treatments": [
     { "id": "none", "label": "Không dùng", "how": "Không dùng thuốc hạ urate.", "productionFactor": 1 },
